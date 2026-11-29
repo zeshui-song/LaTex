@@ -92,8 +92,7 @@ fprintf('Steady state error for ramp input: %.4f\n', ess_ramp);
 fprintf('Closed loop phase margin: %.2f degrees\n', Pm);
 
 %% Part 2: motor position controller design
-P_p = P/s; %position transfer function
-L_p = C*P_p;
+P_p = P/s; %position transfer function: multiply by 1/s to get position from speed
 %open loop bode plot
 figure;
 bode(P_p);
@@ -105,5 +104,30 @@ xlim([-6 6]);
 ylim([-6 6]);
 
 %% Gain needed for PM=60 deg
-current = evalfr(P_p, i*13.9)
+%solve for required crossover frequency by finding the zero of the following equation:
+%angle(P_p(jw_gc)) + 120 = 0:  x = fzero(@(x) f(x), initial_guess);
+w_gc = fzero(@(w) angle(freqresp(P_p, w))*180/pi + 120, 5.9);
+K = 1/ abs(freqresp(P_p, w_gc));
+margin(K*P_p);
+%% PI controller bode plot
+Kc = 1;
+Tr = 0.01; %s
+C = (Kc/s)*(s+1/Tr);
+L_PI = C*P_p; %LOOP TF with PI controller
 
+% Plot both systems together
+figure;
+bode(L_PI, P_p);
+grid on;
+legend('Open Loop with PI Controller', 'Open Loop Position System');
+%% PI controller nyquist plot
+figure;
+nyquist(L_PI);
+xlim([-6 6]);
+ylim([-6 6]);
+
+%Nyquist stability
+pole(L_PI); %4 poles, none RHP
+
+%% Part 3: Controller Design using Control System Designer
+controlSystemDesigner(P_p); %open loop position (servo) system

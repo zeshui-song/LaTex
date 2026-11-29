@@ -9,6 +9,7 @@
 \usepackage[most]{tcolorbox}
 \tcbset{breakable}
 \usepackage{tikz}
+\usepackage{parskip} % Auto-manages paragraph spacing and removes indentations
 \usetikzlibrary{arrows.meta, positioning, calc}
 
 \lstset{
@@ -18,7 +19,11 @@
     keepspaces=true,
     showstringspaces=false
 }
-
+\newcommand{\img}[2][0.8]{%
+    \begin{center}
+        \includegraphics[width=#1\textwidth]{#2}
+    \end{center}
+}
 
 \title{\textbf{ME 352 QUBE Motor Freq Design}\\[0.5ex]\Large Final Workshop}
 \author{Zeshui Song}
@@ -45,7 +50,7 @@ Bandwidth is 10.0146 rad/s for the open loop system.
 \subsection*{Problem 5:}
 The crossover frequency is 238.6701 rad/s for the open loop system.
 \subsection*{Problem 6:}
-Since zeta = 13.441 so the open loop system is \textbf{overdamped}.
+Since $\zeta$ = 13.441 so the open loop system is \textbf{overdamped}.
 \subsection*{Problem 7:}
 The open loop system is overdamped so there would be two real poles. These two poles correspond to two different time constants:
 \[\tau_1 = -\frac{1}{s_1}=1.3829\times10^{-4}\]
@@ -62,6 +67,7 @@ The estimated time constant from the step response (time to reach 63.2\% of the 
 \subsection*{Problem 10+11:}
 By looking at the root locus plot, the system is critically damped when both poles are at the same location on the real axis. This occurs when the gain is $K = 7.54$
 \subsection*{Problem 12:}
+\img[0.7]{p12 block.png}
 The steady state error for a unit step input is 0.0055.
 \subsection*{Problem 13:}
 The steady state error for a unit ramp input is infinite.
@@ -86,5 +92,472 @@ The gain margin is 49.7 dB.
 \subsection*{Problem 19:}
 The phase margin is 35.7 degrees.
 \subsection*{Problem 20:}
-For a phase margin of 60 degrees, we would want a crossover gain of 5.67 rad/s. Thus, we will need to decrease the gain of the system to shift magnitude plot down so that the crossover frequency is lower.
+For a desired phase margin of 60 degrees, we will need a gain crossover frequency such that:
+\[
+\angle P_p(j\omega_{gc})=-180^\circ+60^\circ=-120^\circ
+\]
+From the bode plot, we can see that the required gain crossover frequency is $\omega_{gc} \approx 5.89$ rad/s.
+\img[0.8]{p20.png}
+Using \texttt{x = fzero(@(x) f(x), initial\_guess)} to find the exact value of $\omega_{gc}$ based on an initial guess of 5.9 rad/s by solving the equation:
+\[\angle P_p(j\omega_{gc}) + 120^\circ = 0\]
+\begin{lstlisting}
+w_gc = fzero(@(w) angle(freqresp(P_p, w))*180/pi + 120, 5.9)  
+\end{lstlisting}
+The exact value of $\omega_{gc}$ is 5.7850 rad/s.\\\\
+For the gain to equal a magnitude of 0 dB at this frequency, I will need to rescale the gain of the system by a factor of
+\[
+K=\frac{1}{|P_p(j\omega_{gc})|}
+\]
+such that
+\[K|P_p(j\omega_{gc})|=1\]
+I get $K = 0.2804$.
+\img[0.8]{cl bode position.png}
+\subsection*{Problem 21:}
+\img[0.8]{p21 block.png}
+Considering the controller above for $K_c=1$. Looking at its frequency response $s=j\omega$, for low and high frequencies, we have:
+\[C(s) = 1+\frac{1}{T_r s} = \frac{T_r s +1}{T_r s}\]
+Pole at $s=0$ and zero at $s=-\frac{1}{T_r}$.\\\\
+DC gain of the controller is infinite because of the integrator at the origin. Approximate the bode plot start point at a low frequency of $\omega = 0.1$ rad/s. The magnitude at this frequency is:
+\[C(j\omega) \approx \frac{1}{T_r j \omega } \implies |C(j\omega)| = \frac{1}{T_r \omega}\]
+Converting to dB:
+\[20\log_{10}\left(\frac{1}{T_r \omega}\right) = -20\log_{10} (T_r \omega) = -20\log_{10} (T_r) - 20\log_{10} (\omega)\]
+Phase at low frequency is:
+\[\angle C(j\omega) \approx \angle \frac{1}{T_r j \omega} = -90^\circ\]
+\newpage\noindent
+Bode plot sketch rules:
+\begin{itemize}
+    \item Pole at $s=0$ gives a slope of -20 dB/decade starting at an approx magnitude of $-20\log_{10} (T_r \omega)$ at $\omega = 0.1$ rad/s. It gives a phase of -90 degrees.
+    \item Zero at $s=-\frac{1}{T_r}$ is a LHP zero which gives a slope of +20 dB/decade starting at $\omega = \frac{1}{T_r}$ rad/s. It gives a phase of +90 degrees.
+\end{itemize}
+\img[0.6]{p21 bode.png}
+
+Transient response:\\
+The controller will increase the gain of the system at low frequencies up to $\omega = \frac{1}{T_r}$ rad/s, which will increase the gain crossover frequency. This will increase the bandwidth of the system and thus improve the tracking performance of the system over a wider range of frequencies.
+
+\textit{Note: $T = L/1+L$ for small frequencies, $L\gg 1$ thus $T \approx 1$ which indicates good tracking between output and input to the system. For high frequencies, $L\ll 1$ and thus $T\approx L$ which indicates poor tracking. By increasing the gain crossover frequency, we increase the range of frequencies over which $L\gg 1$!}\\\\
+The controller will also decrease the phase margin of the system because it adds a phase lag of -90 degrees at low frequencies. This would move the system closer toward oscillatory behavior and increase the overshoot of the system.
+
+Steady state response:\\
+The controller introduces an additional integrator into the loop transfer function. Since the plant already contains an integrator, the resulting loop transfer function will have two integrators. Therefore, assuming closed-loop stability, the steady-state error is zero for both step and ramp inputs.
+\subsection*{Problem 22:}
+\img[1]{PI compensation.png}
+\subsection*{Problem 23:}
+The system is unstable! The phase margin is always negative because the phase of the system is always less than -180 degrees. By decreasing the controller gain $K_c$, we can shift the gain crossover frequency to a lower frequency. However, the best we can do is a phase margin of 0 degree at a gain crossover frequency of $\omega_{gc} = 0$ rad/s.\\\\
+Thus, we will need to alter the integral time constant $T_r$ to shift the zero of the controller to a much lower frequency so that the -90 degree phase lag of the controller is mostly gone by the time we reach the gain crossover frequency. This would allow a stable system with a positive phase margin.
+\subsection*{Problem 24:}
+\img[1]{pi compensation nyquist.png}
+\subsection*{Problem 25:}
+By using the Nyquist stability criterion:
+\[
+\boxed{Z=N+P}
+\]
+Where:
+\begin{itemize}
+    \item $Z$: \# of RHP zeros of $1+L(s)$, which are the RHP poles of the closed-loop system
+    \item $N$: \# of clockwise encirclements of $(-1,0)$ by the Nyquist plot of $L(s)$. \textit{Counterclockwise encirclement adds -1}
+    \item $P$: \# of RHP poles of $L(s)$
+\end{itemize}
+For the system to be stable, we need $Z=0$.
+
+From the loop transfer function:
+\[L_{PI} (s) = \frac{0.042 s + 4.2}{2.43e-08 s^4 + 0.000176 s^3 + 0.001764 s^2}\]
+there are 4 poles: 
+\[
+\begin{aligned}
+s_1&=0\\
+s_2&=0\\
+s_3&=-7231.3\\
+s_4&=-10
+\end{aligned}
+\]
+but no RHP poles so $P=0$.\\\\
+Therefore, the number of encirclements of $(-1,0)$ by the Nyquist plot of $L(s)$ has to be zero for the closed-loop system to be stable.\\\\
+From the Nyquist plot, there is a clockwise encirclement of $(-1,0)$ which means $N=1$, and implies that $Z=1$. Thus, the closed-loop system is unstable. Changing $K_c$ only shifts the points on the plot radially away from the origin, but in this case it won't change the number of encirclements. Thus, the closed-loop system is unstable for any value of $K_c$.
+\newpage
+\section*{\LARGE Controller Design}
+\subsection*{Problem 26:}
+The \texttt{controlSystemDesigner(P\_p)} function builds a negative feedback control system with the plant $P_p$. With controller $K_p = 1$, the closed loop steady state error for a unit step input is 0. 
+\img[0.6]{p26.png}
+\subsection*{Problem 27:}
+Plotting the system response to a unit step disturbance input, there is a finite steady state error since the output equals the disturbance input at steady state instead of rejecting it.
+\img[0.6]{p27.png}
+\subsection*{Problem 28:}
+By adding an integrator, the system becomes unstable with a negative phase margin. Thus, the response to a unit step reference input is oscillatory and unstable. While the error from a unit step disturbance input is zero before also becoming oscillatory and unstable.
+\img[1]{p28.png}
+\subsection*{Problem 29:}
+Adding a lead compensator to try to recover the phase margin (to stabilize the system):
+\img[0.6]{p29.png}
+Steady state specs:
+\begin{itemize}
+    \item Rise time at least as good or better than the open loop system: $t_r \leq 0.1$ seconds
+    \item Overshoot less than 20\%: $M_p \leq 20\%$
+    \item No steady state error for a unit step reference input: $e_{ss} = 0$
+    \item Steady state error to a unit step disturbance input is less than 0.05 (for a 1 V disturbance input)
+\end{itemize}
+\textbf{Determine the requried Phase Margin (based on overshoot spec)}\\
+From the overshoot spec, I can determine the required damping ratio $\zeta$:
+\[M_p = e^{-(\zeta \pi)/\sqrt{1-\zeta^2}} \leq 0.2 \quad \implies \quad \zeta \geq \zeta_{min} = \frac{-\ln(0.2)}{\sqrt{\pi^2 + [\ln(0.2)]^2}}=0.4559\]
+\textit{Assuming a standard second order closed loop system behavior and small damping ratios:}
+\[\zeta \approx \frac{\text{PM}}{100}\quad \implies \quad \text{PM} \geq 45.59\]
+This is valid so long as the controller doesn't contribute any significant poles or zeros so that the resulting system is still dominated by a standard second order system.
+
+\textit{Note that Prof baglione suggested zeta$>$0.5 or PM$>$50 degrees which is what I found but rounded up.}
+
+It was also suggested to include some factor of safety to my PM requirements to account for the fact that the QUBE motor has unmodeled high order effects and noise which could cause the system be unstable. 
+
+For now, I will use a \hl{minimum desired phase margin of 75 degrees} to account for these effects.
+
+\textbf{Determine the desired gain crossover frequency}\\
+Set the maximum phase lead zero to occur at the desired gain crossover frequency $\omega_{gc}$ to maximize the phase lead contribution at this frequency and add to the phase margin.
+
+\textit{The desired crossover frequency somewhat corresponds to the natural frequency and rise time spec.}
+\[
+t_r=\frac{\pi-\phi}{\omega_d} = \frac{\pi - \arccos(\zeta)}{\omega_n \sqrt{1-\zeta^2}}
+\leq 0.1 \text{ seconds}
+\]
+\[\implies 
+\omega_n\geq\frac{\pi-\cos^{-1}(\zeta)}
+{t_r\sqrt{1-\zeta^2}} = \frac{\pi-\cos^{-1}(0.4559)}{0.1\sqrt{1-0.4559^2}}=22.967 \text{ rad/s}
+\]
+
+Estimating the desired gain crossover frequency to be around the desired natural frequency:
+\[\boxed{\omega_{gc} \approx \omega_n = 22.967 \text{ rad/s}}\]
+
+\textbf{Set max phase lead zero to be at the desired crossover freq}
+\[
+\omega_{\max}=\omega_{gc}=\sqrt{zp}
+\]
+\textit{Rule of thumb: lead pole should be around 5-20 times the zero location}
+
+\textbf{Determine pole and zero locations}\\
+It was given that:
+\[
+\boxed{\omega_{\max}=\sqrt{zp}=22.967 \text{ rad/s}}
+\]
+\[
+\boxed{\sin(\phi_{\max})=\frac{1-z/p}{1+z/p}}
+\]
+Finding the possible max phase lead $\phi_{\max}$ that can be added to the system for varying ratios of $p/z$ (since pole should be 5-20 times the zero location):
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \hline
+        $p/z$ & Maximum phase lead \\
+        \hline
+        5  & $41.8^\circ$ \\
+        10 & $54.9^\circ$ \\
+        20 & $64.8^\circ$ \\
+        \hline
+    \end{tabular}
+\end{table}
+\newpage
+Checking the required phase lead to meet the desired phase margin of 75 degrees:
+\begin{itemize}
+    \item Current phase of the system with integrator at the desired crossover frequency ($\omega_{gc} = 22.967$ rad/s): -246.57 degrees\\\\
+    Found using the \texttt{[mag, phase] = bode(P\_p/s, 22.967)} command
+    \item This corresponds to a current phase margin of:
+    \[
+    PM=180^\circ-246.5727^\circ=-66.5727^\circ
+    \]
+    \item To meet the desired phase margin of 75 degrees, we need to add a phase lead of:
+    \[
+\phi_{\mathrm{req}}=75^\circ-(-66.5727^\circ) = 141.57^\circ
+\]
+\end{itemize}
+This is impossible with just one lead compensator since the maximum possible amount of phase lead that can be added is 90 degrees, even less if we choose a reasonable ratio of $p/z$ (5-20).
+
+\textbf{First trial parameters}\\
+Testing the system response with the following parameters:
+\begin{itemize}
+    \item $K = 1$
+    \item $\phi_{\max} = 64.8^\circ$ (pole/zero ratio of 20)
+    \item $\omega_{\max} = 22.967$ rad/s
+\end{itemize}
+Solving for the pole and zero locations:
+\[p = 20z\]
+\[\implies \sqrt{20z^2} = 22.967\quad\implies z = 5.135\]
+\[\implies p = 20z = 102.711\]
+Results:
+\begin{lstlisting}
+stepinfo(feedback(C_lead*P_p,1))
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.1800
+    TransientTime: 4.6697
+     SettlingTime: 4.6697
+      SettlingMin: 0.5452
+      SettlingMax: 1.7537
+        Overshoot: 75.3707
+       Undershoot: 0
+             Peak: 1.7537
+         PeakTime: 0.5416
+\end{lstlisting}
+\img[1]{p29 lead comp.png}
+While the disturbance and reference tracking is good, the rise time and overshoot are not within the desired specifications. I will try to change the parameters to get a better rise time since overshoot is much higher than desired.
+
+\textbf{Second trial parameters}\\
+Keeping everything the same, I increased the controller gain to increase the bandwidth of the system and thus improve the rise time. With a final controller of:
+\[C(s) = \frac{60.006 (s+5.135)}{s (s+102.7)}\]
+I was able to satisfy 3 of the 4 specifications, failing the overshoot requirement. This is expected since the phase margin is so low.
+\begin{lstlisting}
+stepinfo(feedback(C*P_p,1))
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.0964
+    TransientTime: 3.2500
+     SettlingTime: 3.2500
+      SettlingMin: 0.4507
+      SettlingMax: 1.8281
+        Overshoot: 82.8094
+       Undershoot: 0
+             Peak: 1.8281
+         PeakTime: 0.3009
+\end{lstlisting}
+\img[1]{p29 trial 2.png}
+\subsection*{Problem 30:}
+Remove the integrator and add a lag compensator to the system to improve the phase margin and thus reduce the overshoot. 
+\img[0.6]{p30 block.png}
+Removing the integrator will now result in non-zero steady state error for disturbance inputs, but the phase margin would be much better because it is no longer contributing -90 degrees of phase lag.
+
+\textbf{Lead Compensator}\\
+Keeping the same pole and zero for the lead compensator as before:
+\[p_{lead} = 102.711, \quad z_{lead} = 5.135\]
+This is because we still want same desired gain crossover frequency (relating to rise time) and same desired phase margin (relating to overshoot). Since the plant is the same, I will only change the controller gain to try to meet the time specs first before adding a lag compensator.
+
+With a controller of
+\[C(s) = \frac{64.407 (s+5.135)}{(s+102.7)}\]
+I was able to meet 3 of the 4 specifications, failing the disturbance rejection requirement.
+\begin{lstlisting}
+stepinfo(feedback(C*P_p,1))
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.0123
+    TransientTime: 0.1171
+     SettlingTime: 0.1171
+      SettlingMin: 0.9149
+      SettlingMax: 1.1989
+        Overshoot: 19.8902
+       Undershoot: 0
+             Peak: 1.1989
+         PeakTime: 0.0279
+\end{lstlisting}
+\img[1]{p30 lead.png}
+\textbf{Lag compensator design}\\
+The lag compensator will be designed to provide a low frequency gain to reduce the steady state error for a unit step disturbance input. However, I need to be careful to place the poles and the zeros of the lag compensator at a low enough frequency so that it doesn't affect the phase margin of the system at the desired gain crossover frequency.
+
+\underline{Finding the gain required to satisfy disturbance rejection}\\
+The lag compensator has the form:
+\[
+C_{\mathrm{lag}}(s)=\frac{s+z_{\mathrm{lag}}}{s+p_{\mathrm{lag}}}
+\]
+At low frequencies, the lag compensator has a DC gain of:
+\[C_{\mathrm{lag}}(0) = \frac{z_{\mathrm{lag}}}{p_{\mathrm{lag}}}\]
+Currently the steady state disturbance response is 0.311, and we need to meet the requirement of less than 0.05.
+
+FVT of the disturbance transfer function:
+\img[0.6]{disturbance.png}
+\textit{du to y represents a plant input disturbance}
+\[G_d (s) = \frac{D}{Y} = \frac{G}{1 + CG}\]
+\[\implies G_d(s) = \frac{P_p(s)}{1 + C_{\mathrm{lag}}(s)C_{\mathrm{lead}}(s)P_p(s)}\]
+\[
+e_{ss,d}=
+\lim_{s\to0}\left|\frac{P_p(s)}{1 + C_{\mathrm{lag}}(s)C_{\mathrm{lead}}(s)P_p(s)}
+\right|
+=\lim_{s\to0}\left|
+\frac{1}{\frac{1}{P_p(s)}+C_{\mathrm{lag}}(s)C_{\mathrm{lead}}(s)}
+\right|
+\]
+Since the position plant contains an integrator,
+\[
+\lim_{s\to0}|P_p(s)|=\infty
+\quad\Rightarrow\quad
+\lim_{s\to0}\frac{1}{P_p(s)}=0
+\]
+Therefore,
+\[
+e_{ss,d}=\frac{1}{|C_{\mathrm{lag}}(0)C_{\mathrm{lead}}(0)|}
+\]
+From the plot of the disturbance response with only the lead compensator, we know that
+\[\frac{1}{|C_{\mathrm{lead}}(0)|} = 0.311\]
+Therefore, for $e_{ss,d} < 0.05$, we need:
+\[\frac{1}{|C_{\mathrm{lag}}(0)C_{\mathrm{lead}}(0)|} = \frac{1}{|C_{\mathrm{lag}}(0)|} (0.311) < 0.05\]
+\[
+|C_{\mathrm{lag}}(0)|>\frac{0.311}{0.05}\quad \implies\boxed{\frac{z_{\mathrm{lag}}}{p_{\mathrm{lag}}}>6.22}
+\]
+Picking $\frac{z_{\mathrm{lag}}}{p_{\mathrm{lag}}}>6.5$ for some margin.
+\newpage
+\underline{Picking the lag pole and zero}\\
+\begin{itemize}
+    \item Do not place the lag zero and pole too close to each other (so they don't cancel each other out)
+    \item Do not place the lag zero and pole too close to the lead and plant poles and zeros either (as far away from the desired gain crossover frequency as possible)
+\end{itemize}
+Matlab gives the poles of the lead and plant loop transfer function as:
+\begin{lstlisting}
+pole(C*P_p)
+
+ans =
+
+                  -102.711
+                         0
+         -7231.34083897527
+         -10.0384713695562
+\end{lstlisting}
+For a lag controller, the pole goes first, so picking a pole that is much smaller than the smallest existing pole:
+\[p_{\mathrm{lag}} = 0.1 \]
+This gives a lag zero of:
+\[z_{\mathrm{lag}} = 6.5 p_{\mathrm{lag}} = 0.65\]
+
+\textbf{First Trial Parameters}\\
+Adding the lag compensator to the lead compensator, I get a controller of:
+\[C(s) = \frac{64.407 (s+5.135) (s+0.65)}{(s+102.7) (s+0.1)}\]
+This gets us very close to meeting all of the specifications, failing only the overshoot requirement slightly:
+\begin{lstlisting}
+stepinfo(feedback(C*P\_p,1))
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.0122470207203558
+    TransientTime: 0.0719683686654994
+     SettlingTime: 0.0719683686654994
+      SettlingMin: 0.9224196376801
+      SettlingMax: 1.20471689812756
+        Overshoot: 20.4716898127562
+       Undershoot: 0
+             Peak: 1.20471689812756
+         PeakTime: 0.0280481778358877
+\end{lstlisting}
+With a disturbance steady state error of 0.0478.
+\img[1]{p30 lead lag 1.png}
+
+\textbf{Second Trial Parameters}\\
+Since everything else is good except for the overshoot, I will try to change the controller gain slightly to try to reduce the overshoot. 
+
+\underline{Controller that satisfies all specifications}
+\[C(s) = \frac{63 (s+5.135) (s+0.65)}{(s+102.7) (s+0.1)}\]
+\[\boxed{p_{\mathrm{lead}} = 102.7,\quad z_{\mathrm{lead}} = 5.135,\quad p_{\mathrm{lag}} = 0.1,\quad z_{\mathrm{lag}} = 0.65,\quad K = 63}\]
+\begin{lstlisting}
+stepinfo(feedback(C*P\_p,1))
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.0124489616662538
+    TransientTime: 0.0730443688228266
+     SettlingTime: 0.0730443688228266
+      SettlingMin: 0.908004128237862
+      SettlingMax: 1.19980285618354
+        Overshoot: 19.9802856183533
+       Undershoot: 0
+             Peak: 1.19980285618354
+         PeakTime: 0.028034549744697   
+\end{lstlisting}
+\img[1]{p30 final.png}
+
+\subsection*{Problem 32:}
+Symbolically finding the steady state error for a unit step disturbance input:
+
+Using the same approach from previously, the transfer function from the disturbance input to the output is:
+\[G_d(s) = \frac{P_p(s)}{1 + C(s)P_p(s)}\]
+Applying the final value theorem with unit step disturbance input ($D(s) = 1/s$):
+\[
+e_{ss,d}=
+\lim_{s\to0}\left|\frac{P_p(s)}{1 + C(s)P_p(s)}
+\right|
+=\lim_{s\to0}\left|
+\frac{1}{\frac{1}{P_p(s)}+C(s)}
+\right|
+\]
+Where the position motor plant is:
+\[P_p(s) = \frac{\theta (s)}{V(s)} = \frac{k_m}{s[JLs^2 + (JR+BL)s+(BR + k_mk_b)]}\]
+Since the position plant contains an integrator,
+\[
+\lim_{s\to0}|P_p(s)|=\infty
+\quad\Rightarrow\quad
+\lim_{s\to0}\frac{1}{P_p(s)}=0
+\]
+Therefore,
+\[
+e_{ss,d}=\frac{1}{|C(0)|}
+=\frac{1}{\left|K_c
+\left(\frac{z_{\mathrm{lead}}}{p_{\mathrm{lead}}}\right)
+\left(\frac{z_{\mathrm{lag}}}{p_{\mathrm{lag}}}\right)\right|}
+=\frac{p_{\mathrm{lead}}p_{\mathrm{lag}}}
+{K_c z_{\mathrm{lead}}z_{\mathrm{lag}}}
+\]
+\[\boxed{e_{ss,d} = \frac{p_{\mathrm{lead}}p_{\mathrm{lag}}}{K_c z_{\mathrm{lead}}z_{\mathrm{lag}}}}\]
+
+\textbf{Third Trial Parameters}\\
+While the previous controller met all the specifications, I noticed 
+that the gain crossover frequency was much higher than the desired gain crossover frequency of 22.967 rad/s calculated earlier. This was because I didn't account for the gain of $K= 63$ when calculating the lead pole and zero locations. For that trial, the large gain increased the crossover frequency to around 105 rad/s. This explains why the rise time was so fast while barely meeting the overshoot and disturbance error requirements.
+
+For this trial I will try to use the equation derived for the steady state disturbance error to find a lower gain that still meets the disturbance rejection requirement. I will keep the same lead pole and zero locations as before but move the lag pole and zero to a slightly higher frequency (since there's still a lot of room to move them up before it overlaps with one of the other poles or zeros).
+\[e_{ss,d} = \frac{p_{\mathrm{lead}}p_{\mathrm{lag}}}{K_c z_{\mathrm{lead}}z_{\mathrm{lag}}}\]
+Varying the gain $K_c$ with ONLY the lead compensator, I tried to find the smallest gain that gets the crossover frequency to be around the desired 22.967 rad/s and the phase margin around 75-80 degrees. I found that a gain of $K_c = 18$ works.
+
+Using the formula then to find the lag zero and pole locations:
+\[e_{ss,d} = \frac{p_{\mathrm{lead}}p_{\mathrm{lag}}}{K_c z_{\mathrm{lead}}z_{\mathrm{lag}}} < 0.04\]
+\textit{Setting it less than 0.04 instead of 0.05 for some margin.}
+\[
+\frac{102.7p_{\mathrm{lag}}}{18(5.135)z_{\mathrm{lag}}}
+< 0.04
+\]
+\[
+\implies \frac{z_{\mathrm{lag}}}{p_{\mathrm{lag}}}
+> \frac{102.7}{0.04(18)(5.135)} = 27.778
+\]
+\textit{Picking the lag zero ($z_{\mathrm{lag}}=0.8$) so that it is far away from the existing poles and zeros, since the lag pole will be smaller than the lag zero.}
+\[z_{\mathrm{lag}}=0.8,\quad
+p_{\mathrm{lag}}=\frac{0.8}{27.778}=0.0287
+\]
+Checking the theoretical steady state error for a unit step disturbance input:
+\[
+e_{ss,d}=\frac{102.7(0.0287)}
+{18(5.135)(0.8)}=0.0398<0.05\text{ rad}
+\]
+\underline{Final controller?}
+\[
+\colorbox{yellow}{$\displaystyle
+C(s) = \frac{18(s+5.135)(s+0.8)}{(s+102.7)(s+0.0287)}
+$}
+\]
+\[\boxed{p_{\mathrm{lead}} = 102.7,\quad z_{\mathrm{lead}} = 5.135,\quad p_{\mathrm{lag}} = 0.0287,\quad z_{\mathrm{lag}} = 0.8,\quad K = 18}\]
+\newpage
+This controller satisfies all of the specifications:
+\begin{lstlisting}
+>> stepinfo(feedback(C*P_p,1))
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.0437258247610378
+    TransientTime: 0.226197035483026
+     SettlingTime: 0.226197035483026
+      SettlingMin: 0.9000470098461
+      SettlingMax: 1.01849307858223
+        Overshoot: 1.84930785822341
+       Undershoot: 0
+             Peak: 1.01849307858223
+         PeakTime: 0.808219366719865
+
+>> dcgain(feedback(C*P_p,1))
+
+ans =
+
+         0.999999999999998
+\end{lstlisting}
+\img[1]{final controller.png}
+Compared the trial 2, this controller gives much better factor of safety for the overshoot and disturbance rejection requirements which was the goal. Additionally, the gain crossover frequency is much lower and the phase margin is much higher which should make the system more robust to unmodeled effects and noise.
 \end{document}
