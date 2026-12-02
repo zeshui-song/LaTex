@@ -150,13 +150,29 @@ Find the phase of $L(j\omega)$ for $K>0$:
 \[
 L(j\omega)\approx K(j\omega)^{-r} = \angle K\omega^{-r} + \angle (j^{-r}) = 0 - r\angle j = \boxed{-r(90^\circ)}
 \]
-Since the nyquist plot approaches $+90^\circ$ as $\omega\to\infty$, the relative degree is $r=3$ (the dotted line is for negative $\omega$, following the solid line, it asymptotes near the origin).\\\\
-Since the relative degree is $3$, the root locus must have $3$ asymptotes, and so the \textbf{correct root locus is $A$.}
+The points on the Nyquist plot approaches $-90^\circ$ as $\omega\to\infty$ (although direction of travel is towards $+90^\circ$), so the relative degree is $r=1$ (the dotted line is for negative $\omega$, following the solid line, it asymptotes near the origin).\\\\
+Since the relative degree is $1$, the root locus must have $1$ asymptote, which is true for both (b) and (c).\\\\
+Comparing (b) and (c), (b) has marginally stable poles on the imaginary axis, while (c) only has stable poles in the LHP.\\\\
+Referring to the Nyquist plot, it crosses the negative real axis at two points for a fixed gain. Note that if we vary the gain, then these crossings will move along the negative real axis until they intersect the $(-1,0)$ point. Therefore, on the root locus, we should expect there to be two pairs of complex conjugate poles that cross the imaginary axis each at a different gain. This is consistent with (b) but not (c).
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{rl.png}
+\end{center}
+\textbf{Thus, the correct root locus is (b).}
 \paragraph{Part (d): Bode sketch (4 points)}
-Sketch the corresponding Bode plot. Label key frequencies using pole and zero locations; numerical frequency values are not required.
-
-\textbf{Solution}\par
-
+Sketch the corresponding Bode plot. Label key frequencies using pole and zero locations; numerical frequency values are not required.\\\\
+\textbf{Solution}\\
+From the root locus, we can see that each colored branch corresponds to an individual pole, therefore there are 3 poles, and 2 zeros. From the Nyquist plot, one of the poles is at the origin, while the pole at $s=-p$ has an apparent multiplicity of 2 (green goes to zero, red goes to infinity).\\\\
+So the open loop transfer function has the form:
+\[
+L(s)=K\frac{(s+z)^2}{s(s+p)^2}
+\]
+Where $z>p>0$.\\\\
+\textit{Note: Corner frequencies correspond to the pole and zero locations, with complex conjugate poles of second-order systems treated as two poles at $\omega_n$ for asymptotic sketching. However, the gain crossover frequency must be determined by solving for $|L(j\omega_{gc})|=1$ and cannot generally be inferred from the corner frequencies alone.}\\\\
+Now we can use bode plot rules to sketch:
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{d bode.png}
+\end{center}
+This is consistent with the Nyquist plot since the phase (represented by the angle between the Nyquist plot and the positive real axis) goes from below $-180^\circ$ to above $-180^\circ$ 2 times as $\omega$ increases, which corresponds to the two crossings of the negative real axis in the Nyquist plot.
 \subsection*{Exercise 3: Controller design}
 Consider a satellite attitude plant modeled by a double integrator:
 \[
@@ -168,38 +184,83 @@ The feedback loop tracks a reference angle, and the output may contain noise as 
 \end{center}
 
 \paragraph{Part (a): Proportional feedback (2 points)}
-Can proportional feedback stabilize the system? Justify with root-locus and Bode sketches (hand sketches preferred).
-
-\textbf{Solution}\par
+Can proportional feedback stabilize the system? Justify with root-locus and Bode sketches (hand sketches preferred).\\\\
+\textbf{Solution}\\
+With proportional feedback, the loop transfer function is
 \[
-C(s)=K_p.
+L(s)=\frac{K_p}{s^2}
 \]
+Root locus:\\
+Factoring out the gain $K_p$, we have
+\[L_0(s)=\frac{1}{s^2}\]
+With 2 poles at the origin, no zeros, and relative degree 2. This means that the root locus has 2 asymptotes, which are at angles of $\pm 90^\circ$ and intersect at the centroid $0$.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{3a rl.png}
+\end{center}
+Bode plot:\\
+There is a double integrator, thus
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{3a bodi.png}
+\end{center}
+Therefore, regardless of the gain $K_p$, the system will always be marginally stable and cannot be stabilized with proportional feedback alone.
 
 \paragraph{Part (b): Proportional-derivative feedback (4 points)}
-Can a PD controller stabilize the system? Justify with root-locus and Bode sketches.
-
-\textbf{Solution}\par
+Can a PD controller stabilize the system? Justify with root-locus and Bode sketches.\\\\
+\textbf{Solution}\\
+For a PD controller,
 \[
-C(s)=K_p+K_d s.
+C(s)=K_p+K_d s
 \]
+Factor out a gain since we can only vary one gain at a time for root locus:
+\[
+C(s)=K_d\left(s+z\right), \quad z = \frac{K_p}{K_d}
+\]
+Then the loop transfer function for the root locus is:
+\[L_0(s)=\frac{(s+z)}{s^2}\]
+This has 2 poles at the origin, 1 zero at $-z$, and relative degree 1. This means that the root locus has 1 asymptote, which is at an angle of $180^\circ$ and intersects at the centroid $-z$.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{3b rl.png}
+\end{center}
+For the Bode plot, we have a zero at $-z$ and a double integrator, thus
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{3b bode.png}
+\end{center}
+Thus, a PD controller can stabilize the system since the closed-loop poles move into the LHP for any positive gain. Additionally, the Bode plot shows that the added zero at \(s=-z\) introduces positive phase, increasing the phase margin.
 
 \paragraph{Part (c): Proportional-integral feedback (4 points)}
-Can a PI controller stabilize the system? Justify with root-locus and Bode sketches.
-
-\textbf{Solution}\par
+Can a PI controller stabilize the system? Justify with root-locus and Bode sketches.\\\\
+\textbf{Solution}\\
+For a PI controller,
 \[
 C(s)=K_p+\frac{K_i}{s}.
 \]
-
+Same as before, we can factor out a gain:
+\[
+C(s)=K_p\frac{s+z}{s},\quad z = \frac{K_i}{K_p}
+\]
+Then the loop transfer function for the root locus is:
+\[L_0(s)=\frac{s+z}{s^3}\]
+This has 3 poles at the origin, 1 zero at $-z$, and relative degree 2. This means that the root locus has 2 asymptotes, which are at angles of $\pm 90^\circ$ and intersect at the centroid $+z/2$.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{3c rl.png}
+\end{center}
+For the Bode plot, we have a zero at $-z$ and a triple integrator, thus
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{3c bode.png}
+\end{center}
+For any positive gain, the system will be unstable.
+\newpage
 \paragraph{Part (d): Lead and lag compensation (4 points)}
 For
 \[
 C(s)=k\frac{s+z}{s+p},
 \]
-with $k,z,p$ real (usually positive), compare a lead compensator ($0<z<p$) and a lag compensator ($0<p<z$). Sketch root locus and Bode plots for each and determine which can stabilize the plant.
-
-\textbf{Solution}\par
-
+with $k,z,p$ real (usually positive), compare a lead compensator ($0<z<p$) and a lag compensator ($0<p<z$). Sketch root locus and Bode plots for each and determine which can stabilize the plant.\\\\
+\textbf{Solution}
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{3d.png}
+\end{center}
+The lead compensator can stabilize the plant but the lag compensator cannot. This is because the lag compensator results in an asymptote in the RHP, which means that the root locus will always have a branch in the RHP for any positive gain.
 \paragraph{Part (e): Frequency-domain design constraints (6 points)}
 Sketch the constraints imposed on the loop-transfer-function Bode plot by:
 \begin{enumerate}
@@ -207,16 +268,67 @@ Sketch the constraints imposed on the loop-transfer-function Bode plot by:
     \item[(ii)] less than $5\%$ steady-state error for sinusoidal reference inputs up to $1\,\mathrm{rad/s}$;
     \item[(iii)] output attenuation of noise above $100\,\mathrm{rad/s}$ by at least a factor of $10$.
 \end{enumerate}
-
-\textbf{Solution}\par
-
-\paragraph{Part (f): Compensator design (8 points)}
-Design a compensator meeting Part (e), with gain margin at least $2$ and phase margin at least $45^\circ$. Verify the design using Bode and Nyquist plots.
-
-\textbf{Solution}\par
-\[
-C(s)=\boxed{\phantom{\dfrac{(s+1)(s+2)}{s(s+3)}}}.
+\textbf{Solution}
+\begin{itemize}
+    \item \textbf{Zero steady state error}\\
+    Using the final value theorem on the error transfer function, we have:
+    \[
+e_{ss}=\lim_{s\to0}sE(s)
+=\lim_{s\to0}\frac{1}{s(1+L(s))}
 \]
+For zero steady-state error, the system must have at least two integrators, which means that the loop transfer function must have at least two poles at the origin. This is satisfied by the double integrator plant.\\\\
+On a Bode plot, this means the low frequency slope must be at least $-40\,\mathrm{dB/decade}$.
+\item \textbf{Less than 5\% steady state error for sinusoidal inputs up to $\omega=1$ rad/s}\\
+Using the magnitude of the error transfer function, this requirement means that 
+\[
+\left|\frac{1}{1+L(j\omega)}\right|<0.05
+\]
+Assuming high loop gain, \(|L(j\omega)|\gg1\),
+\[
+\frac{1}{|L(j\omega)|}<0.05
+\quad\implies \quad
+|L(j\omega)|>20
+\]
+Converting to dB,
+\[
+20\log_{10}(20)=26.02\text{ dB}
+\]
+Approximate Bode constraint:
+\[
+\boxed{|L(j\omega)|>26.02 \text{ dB}
+\quad\text{for }\omega\leq1}
+\]
+\item \textbf{Noise attenuation by a factor of 10 above 100 rad/s}
+From output noise to system output, we have the transfer function:
+\[
+\frac{Y(s)}{N(s)}=-\frac{L(s)}{1+L(s)}
+\]
+Therefore,
+\[
+\left|\frac{L(j\omega)}{1+L(j\omega)}\right|
+\leq0.1
+\]
+Assuming low loop gain, \(|L(j\omega)|\ll1\),
+\[
+|L(j\omega)|\leq0.1
+\]
+Converting to dB,
+\[
+20\log_{10}(0.1)=-20\text{ dB}
+\]
+Approximate Bode constraint:
+\[
+\boxed{|L(j\omega)|_{\mathrm{dB}}\leq-20
+\quad\text{for }\omega\geq100}
+\]
+\end{itemize}
+On a Bode plot, the constraints are as follows:
+\begin{center}
+    \includegraphics[width=0.6\linewidth]{3d bode.png}
+\end{center}
+\paragraph{Part (f): Compensator design (8 points)}
+Design a compensator meeting Part (e), with gain margin at least $2$ and phase margin at least $45^\circ$. Verify the design using Bode and Nyquist plots.\\\\
+\textbf{Solution}\\
 
 \paragraph{Part (g): Ramp simulation (2 points)}
 Simulate the closed-loop response to a ramp and verify zero steady-state tracking error (Matlab \texttt{lsim} may be used).
