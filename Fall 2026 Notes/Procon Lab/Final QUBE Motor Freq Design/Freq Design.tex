@@ -205,7 +205,7 @@ This is valid so long as the controller doesn't contribute any significant poles
 
 It was also suggested to include some factor of safety to my PM requirements to account for the fact that the QUBE motor has unmodeled high order effects and noise which could cause the system be unstable. 
 
-For now, I will use a \hl{minimum desired phase margin of 75 degrees} to account for these effects.
+For now, I will use a \hl{minimum desired phase margin of 75 degrees} (to satisfy the overshoot spec) to account for these effects.
 
 \textbf{Determine the desired gain crossover frequency}\\
 Set the maximum phase lead zero to occur at the desired gain crossover frequency $\omega_{gc}$ to maximize the phase lead contribution at this frequency and add to the phase margin.
@@ -560,4 +560,53 @@ ans =
 \end{lstlisting}
 \img[1]{final controller.png}
 Compared the trial 2, this controller gives much better factor of safety for the overshoot and disturbance rejection requirements which was the goal. Additionally, the gain crossover frequency is much lower and the phase margin is much higher which should make the system more robust to unmodeled effects and noise.
+
+\newpage
+\section*{\LARGE Controller Implementation}
+Implementing the controller:
+\[
+C(s) = \frac{18(s+5.135)(s+0.8)}{(s+102.7)(s+0.0287)}
+\]
+Gives the following step response:
+\img[0.8]{actual 1.png}
+For a unit step disturbance input, the steady state error is:
+\img[0.8]{actual 1 dist.png}
+It had the specifications:
+\begin{itemize}
+    \item Overshoot: 5.96\% (PASS)
+    \item Rise time: 0.27 s (FAIL)
+    \item Steady state error: approx 0 rad (PASS)
+    \item Steady state error to a unit step disturbance input: 0.47 rad (PASS)
+\end{itemize}
+After some tuning, the final controller that met all specifications was found.
+\subsection*{Final Controller}
+\[
+\boxed{C(s) = 48\left(\frac{s+14.57}{s+290.7}\right)\left(\frac{s+5}{s+0.35}\right)}
+\]
+The simulink model of the final controller is shown below:
+\img[1]{final simlink.png}
+For a unit step reference input:
+\img[0.8]{final step.png}
+\newpage
+For a unit step disturbance input:
+\img[0.8]{final dist.png}
+It met all of the specifications:
+\begin{itemize}
+    \item Overshoot: 20.7\% (PASS)
+    \item Rise time: 0.072 s (PASS)
+    \item Steady state error: approx 0 rad (PASS)
+    \item Steady state error to a unit step disturbance input: 0.033 rad (PASS)
+\end{itemize}
+The first thing I did was to decrease the rise time.
+\begin{itemize}
+    \item I found that the rise time was high because the zeros of the lead and lag compensators were too close to the origin. Thus, as gain increases, the poles will move closer to the zeros and the rise time will increase.
+    \item Starting with only the lag compensator, I increased the gain to around 35 and defined the lag zero to be at 5 rad/s. Using the formula (with the original lead pole and zeros):
+    \[e_{ss,d} = \frac{p_{\mathrm{lead}}p_{\mathrm{lag}}}{K_c z_{\mathrm{lead}}z_{\mathrm{lag}}}\]
+    I got a lag pole of 0.35 rad/s to meet the disturbance rejection requirement.
+    \item I then found that with only the lag compensator, the gain crossover frequency was around 65 rad/s. Setting this as the max phase lead frequency ($\omega_{\text{max}}=\sqrt{zp}$), with the condition $p/z=20$, I got a lead zero of 14.57 rad/s and a lead pole of 290.7 rad/s.
+    \item These values satisfied all the specs except for overshoot. By finally increasing the gain to 48, I was able to meet all of the specifications.
+\end{itemize}
+Overall, I found that keeping zeros close to the origin results in a slower system. This can be seen on the Root Locus plot where the CL poles will move towards the zeros as gain increases, thus introducing slower, dominant poles into the system. By moving the zeros further away from the origin, the CL poles will away from the origin, thus resulting in a faster system. 
+
+Another thing I found was that we had a trade-off between the disturbance error rejection and overshoot. We had to have a high low frequency gain to meet the disturbance rejection requirement, but this resulted in a lower phase margin and thus higher overshoot. This is why my error rejection was well below the requirement while my overshoot was just barely meeting the requirement.
 \end{document}
