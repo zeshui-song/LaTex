@@ -7,7 +7,11 @@
 \usepackage{amsthm,tikz}
 \usepackage[most]{tcolorbox}
 \usepackage[hidelinks]{hyperref}
-
+\newcommand{\img}[2][0.8]{%
+    \begin{center}
+        \includegraphics[width=#1\textwidth]{#2}
+    \end{center}
+}
 \geometry{margin=1in}
 \newtcolorbox{definition}[1]{
     enhanced,
@@ -1604,4 +1608,339 @@ If the c.d.f. is strictly increasing, we can solve for the percentile using its 
 \boxed{\pi_p=F^{-1}(p)}
 \]
 \textit{Note that sample percentiles from section 3.2 are estimated from ordered observations while here we can derive them directly from the c.d.f.}
+\section*{\fbox{Distributions of Continuous Random Variables}}
+\subsection*{\underline{Continuous Uniform Distribution (3.4)}}
+\addcontentsline{toc}{section}{Continuous Uniform Distribution (3.4)}
+\begin{definition}{Continuous Uniform Distribution}
+A continuous random variable \(X\) has a uniform distribution if its p.d.f. is constant over its support. \textit{It represents an equal likelihood of occurrence anywhere within a given interval.}\\\\
+For a uniform distribution over the interval \([a,b]\), where \(a<b\), we denote:
+\[
+X\sim U(a,b)
+\]
+The p.d.f. is given by:
+\[
+\boxed{
+f(x)=
+\begin{cases}
+\dfrac{1}{b-a},&a\leq x\leq b\\
+0,&\text{otherwise}
+\end{cases}}
+\]
+Intuitively, all values within the interval \([a,b]\) are equally likely, and the total area under the p.d.f. must equal 1. Thus, the probability density would have to be \(\frac{1}{b-a}\) over that interval.
+\end{definition}
+\textbf{Cumulative distribution function (c.d.f.)}
+
+Recall the definition of the c.d.f. For \(a\leq x\leq b\):
+\[
+F(x)=\int_a^x f(u)\,du
+=\int_a^x\frac{1}{b-a}\,du
+=\frac{x-a}{b-a}
+\]
+Thus,
+\[
+\boxed{
+F(x)=
+\begin{cases}
+0,&x<a\\
+\dfrac{x-a}{b-a},&a\leq x<b\\
+1,&x\geq b
+\end{cases}}
+\]
+\underline{Example:} For a random variable \(X\sim U(0.3,1.55)\):
+\[
+f(x)=
+\begin{cases}
+0.8, & 0.3\leq x\leq 1.55\\
+0, & \text{elsewhere}
+\end{cases}
+\]
+\[
+F(x)=
+\begin{cases}
+0, & x<0.3\\
+\dfrac{x-0.3}{1.25}, & 0.3\leq x<1.55\\
+1, & x\geq1.55
+\end{cases}
+\]
+\img[0.8]{uniform dist.png}
+\textbf{Expected value (mean)}\\
+Recall the definition of the expected value of a continuous random variable:
+\[
+E(X)=\int_S xf(x)\,dx
+\]
+Substituting the p.d.f. of the uniform distribution:
+\[
+E(X)=\frac{1}{b-a}\int_a^b x\,dx
+=\frac{b^2-a^2}{2(b-a)}
+=\frac{a+b}{2}
+\]
+Thus,
+\[
+\boxed{\mu=E(X)=\frac{a+b}{2}}
+\]
+\textbf{Variance}\\
+Recall that the variance is given by:
+\[
+\operatorname{Var}(X)=E(X^2)-[E(X)]^2
+\]
+First, find the second moment about the origin:
+\[
+E(X^2)=\frac{1}{b-a}\int_a^b x^2\,dx
+=\frac{b^3-a^3}{3(b-a)}
+\]
+\[
+E(X^2)=\frac{a^2+ab+b^2}{3}
+\]
+Substituting into the variance formula:
+\[
+\operatorname{Var}(X)=
+\frac{a^2+ab+b^2}{3}
+-\left(\frac{a+b}{2}\right)^2
+\]
+Thus,
+\[
+\boxed{\sigma^2=\operatorname{Var}(X)=\frac{(b-a)^2}{12}}
+\]
+\textbf{Moment generating function (m.g.f.)}\\
+Recall the definition of the m.g.f. of a continuous random variable:
+\[
+M(t)=E(e^{tX})=\int_S e^{tx}f(x)\,dx
+\]
+Substituting the p.d.f. of the uniform distribution:
+\[
+M(t)=\frac{1}{b-a}\int_a^b e^{tx}\,dx
+=\frac{1}{b-a}\left[\frac{e^{tx}}{t}\right]_a^b
+\]
+For \(t\neq0\),
+\[
+M(t)=\frac{e^{bt}-e^{at}}{t(b-a)}
+\]
+Recall that \(M(0)=E(e^{0X})=1\) for any valid m.g.f. Thus,
+\[
+\boxed{
+M(t)=
+\begin{cases}
+\dfrac{e^{bt}-e^{at}}{t(b-a)},&t\neq0\\[6pt]
+1,&t=0
+\end{cases}
+}
+\]
+\textit{Note: to use the m.g.f. to obtain moments, we would differentiate $M(t)$ for $t\neq0$ then take the limit as $t\to0$.}
+\[
+E(X^n)=\lim_{t\to0}M^{(n)}(t)
+\]
+\newpage
+\subsection*{\underline{Continuous Exponential Distribution (3.4)}}
+\addcontentsline{toc}{section}{Continuous Exponential Distribution (3.4)}
+\begin{definition}{Continuous Exponential Distribution}
+While a discrete Poisson random variable counts the number of occurrences within a fixed interval, a continuous exponential random variable counts the "waiting time until the next occurance" of a Poisson process.\\\\
+The exponential distribution is defined by the parameter $\lambda>0$, where:
+\begin{itemize}
+    \item \(\lambda\): mean number of occurrences per unit time (rate).
+    \item \(\mu=1/\lambda\): mean waiting time between occurrences.
+\end{itemize}
+We first define the c.d.f. of the exponential distribution, then differentiate to obtain the p.d.f.
+\[
+F(x)=
+\begin{cases}
+0,&x\leq0\\
+1-e^{-\lambda x},&x>0
+\end{cases}
+\]
+Differentiating the c.d.f. with respect to the random variable $x$
+\(x>0\):
+\[
+f(x)=\frac{d}{dx}(1-e^{-\lambda x})
+=\lambda e^{-\lambda x}
+\]
+Thus,
+\[
+\boxed{
+f(x)=
+\begin{cases}
+0,&x\leq0\\
+\lambda e^{-\lambda x},&x>0
+\end{cases}}
+\]
+\end{definition}
+\textbf{Cumulative distribution function (c.d.f.)}\\
+As stated earlier, the c.d.f. of the exponential distribution is:
+\[
+\boxed{
+F(x)=
+\begin{cases}
+0,&x\leq0\\
+1-e^{-\lambda x},&x>0
+\end{cases}}
+\]
+\underline{Example:} For a random variable \(X\sim \text{Exp}(5)\):
+\[
+f(x)=\frac{1}{5}e^{-x/5},\qquad x\geq0
+\]
+\[
+F(x)=1-e^{-x/5},\qquad x\geq0
+\]
+\img[0.8]{exponential dist.png}
+Where the median $m$ is found by solving
+\[P(x<m)=0.5 \quad \implies\quad F(m)=0.5\]
+\[
+1-e^{-m/5}=0.5\quad\implies\quad m=-5\ln(0.5)=3.466\]
+\textbf{Moments of an Exponential Distribution}\\
+The exponential distribution is one of the distributions where it is easier to derive a general expression for the $n-th$ moment about the origin instead of individually calculating each moment.
+
+Recall:
+\[
+E(X^n)=\int_S x^nf(x)\,dx
+\]
+Substituting the p.d.f.:
+\[
+E(X^n)=\lambda\int_0^\infty x^ne^{-\lambda x}\,dx
+\]
+Using integration by parts:
+\[
+u=x^n,\qquad dv=e^{-\lambda x}\,dx
+\]
+\[
+du=nx^{n-1}\,dx,\qquad v=-\frac{1}{\lambda}e^{-\lambda x}
+\]
+Thus,
+\[
+E(X^n)=-\left[x^ne^{-\lambda x}\right]_0^\infty
++n\int_0^\infty x^{n-1}e^{-\lambda x}\,dx
+\]
+For any positive integer \(n\), the first term vanishes since exponential decay dominates polynomial growth:
+\[
+\lim_{x\to\infty}x^ne^{-\lambda x}=0
+\]
+Rewriting the remaining integral in terms of the expected value of \(X^{n-1}\):
+\[
+E(X^n)=\frac{n}{\lambda}
+\underbrace{\int_0^\infty x^{n-1}\lambda e^{-\lambda x}\,dx}_{E(X^{n-1})}
+\]
+This gives us the recurrence relation:
+\[
+\boxed{E(X^n)=\frac{n}{\lambda}E(X^{n-1})}
+\]
+Recall that \(E(X^0)=E(1)=1\). Applying the recurrence relation repeatedly:
+\[
+E(X)=\frac{1}{\lambda}(1)=\frac{1}{\lambda}\quad\rightarrow\quad
+E(X^2)=\frac{2}{\lambda}\frac{1}{\lambda}=\frac{2}{\lambda^2}\quad\rightarrow\quad
+E(X^3)=\frac{3}{\lambda}\frac{2}{\lambda^2}=\frac{3!}{\lambda^3}
+\]
+Generalizing, we obtain:
+\[
+\boxed{E(X^n)=\frac{n!}{\lambda^n}}
+\]
+\hl{This gives us a way to calculate any momentum of an exponential distribution without integration of the p.d.f. or differentiation of the m.g.f.!}
+\newpage
+\textbf{Expected value (mean)}\\
+Applying the formula for the first moment:
+\[
+E(X)=\frac{1!}{\lambda^1}
+\]
+Thus,
+\[
+\boxed{\mu=E(X)=\frac{1}{\lambda}}
+\]
+\textbf{Variance}\\
+Applying the formula for the second moment:
+\[
+\operatorname{Var}(X)=E(X^2)-[E(X)]^2
+\]
+Using the general expression for the moments:
+\[
+\operatorname{Var}(X)=\frac{2!}{\lambda^2}
+-\left(\frac{1}{\lambda}\right)^2
+=\frac{1}{\lambda^2}
+\]
+Thus,
+\[
+\boxed{\sigma^2=\operatorname{Var}(X)=\frac{1}{\lambda^2}=\theta^2}
+\]
+\begin{notebox}[Standard Deviation is equal to the mean]
+An interesting property of the exponential distribution is that its standard deviation is equal to its mean:
+\[
+\boxed{\sigma=\mu=\frac{1}{\lambda}}
+\]
+\end{notebox}
+\textbf{Moment generating function (m.g.f.)}\\
+Recall the definition of the m.g.f.:
+\[
+M(t)=E(e^{tX})=\int_S e^{tx}f(x)\,dx
+\]
+Substituting the p.d.f.:
+\[
+M(t)=\lambda\int_0^\infty e^{tx}e^{-\lambda x}\,dx
+=\lambda\int_0^\infty e^{(t-\lambda)x}\,dx
+\]
+Evaluating the integral:
+\[
+M(t)=\lambda\left[\frac{e^{(t-\lambda)x}}{t-\lambda}\right]_0^\infty
+=\frac{\lambda}{\lambda-t}
+\]
+For the integral to converge, \(t<\lambda\). Thus,
+\[
+\boxed{M(t)=\frac{\lambda}{\lambda-t},\quad t<\lambda}
+\]
+\begin{notebox}[Relationship to Poisson Distribution (Origins of the Exponential Distribution)]
+Let \(X\) represent the waiting time until the first occurrence and \(Y\) represent the number of occurrences within an interval of length \(x\).\\\\
+For a Poisson process with rate \(\lambda\):
+\[
+Y\sim\operatorname{Poisson}(\lambda x)
+\]
+For the waiting time to exceed \(x\), there must be zero occurrences within that interval. Thus,
+\[
+P(X>x)=P(Y=0)
+\]
+Using the Poisson p.m.f.:
+\[
+P(X>x)=\frac{(\lambda x)^0e^{-\lambda x}}{0!}
+=e^{-\lambda x}
+\]
+Therefore,
+\[
+F(x)=1-P(X>x)=1-e^{-\lambda x}
+\]
+This explains where the c.d.f. of the exponential distribution comes from.
+\end{notebox}
+\begin{theorem}{Memoryless Property of the Exponential Distribution}
+The probability of waiting an additional time \(S\) given that we have already waited \(t\) is the same as the probability of waiting \(S\) from the start:
+\[\boxed{P(X>S+t\mid X>t)=P(X>S),\quad S,t\geq0}\]
+In other words, \textit{the distribution does not remember what happens before time $t$ (the elapsed time from \(0\) to \(t\)).} Essentially, it is the same as if we are starting over at time $t$.\\\\
+\underline{Example:} Given that $X$ is an exponential random variable that represents the number of years a computer has worked, and that it has already worked for 3 years, what is the probability that it will work for at least 2 more years?\\\\
+This is the same as saying:
+\[P(X>2+3\mid X>3)\]
+Since it is an exponential random variable, we can use the memoryless property:
+\[P(X>2+3\mid X>3) = P(X>2)=e^{-2\lambda}\]
+\textit{Its like treating the 3-year-old computer as if it's a new computer.}
+\end{theorem}
+\begin{notebox}[Percentiles of the Exponential Distribution]
+    Recall that the \(100p\)-th percentile \(\pi_p\) satisfies:
+\[
+F(\pi_p)=p
+\]
+Substituting the c.d.f.:
+\[
+1-e^{-\lambda\pi_p}=p
+\]
+Solving for \(\pi_p\):
+\[
+\boxed{\pi_p=-\frac{\ln(1-p)}{\lambda}}
+\]
+\end{notebox}
+
+
+\subsection*{\underline{Continuous Standard Normal Distribution (3.5)}}
+\addcontentsline{toc}{section}{Continuous Standard Normal Distribution (3.5)}
+\textbf{Cumulative distribution function (c.d.f.)}
+
+\textbf{Expected value (mean)}
+
+\textbf{Variance}
+
+\textbf{Moment generating function (m.g.f.)}
+
+
+
+
 \end{document}
