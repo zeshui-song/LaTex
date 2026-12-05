@@ -544,5 +544,66 @@ Frequency response
 \end{tikzpicture}
 \end{center}
 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth,
+        block/.style={
+            draw, rectangle,
+            minimum width=1.8cm,
+            minimum height=1cm
+        },
+        sum/.style={
+            draw, circle,
+            minimum size=0.65cm,
+            inner sep=0pt
+        }
+    ]
 
+    % Nodes
+    \node[sum] (sum1) at (0,0) {};
+    \node[block] (controller) at (2.5,0) {$C(s)$};
+    \node[block] (plant) at (5.5,0) {$G(s)$};
+    \node[sum] (sum2) at (7.5,-2) {};
+
+    \coordinate (pick) at (7.5,0);
+    \coordinate (output) at (9.5,0);
+
+    % Forward path
+    \draw[->] (-2,0)
+        -- node[above] {$R(s)$} (sum1.west);
+
+    \draw[->] (sum1.east)
+        -- node[above] {$E(s)$} (controller.west);
+
+    \draw[->] (controller.east)
+        -- node[above] {$U(s)$} (plant.west);
+
+    \draw[->] (plant.east)
+        -- node[above,pos=0.85] {$Y(s)$} (output);
+
+    % Output measurement noise
+    \draw[->] (pick) -- (sum2.north);
+
+    \draw[->] (9.5,-2)
+        -- node[above] {$N(s)$} (sum2.east);
+
+    % Negative feedback path
+    \draw[->] (sum2.west)
+        -- node[below] {$Y(s)+N(s)$} (0,-2)
+        -- (sum1.south);
+
+    % Branch point
+    \fill (pick) circle (1.5pt);
+
+    % Summing junction signs
+    \node at ($(sum1.west)+(0.15cm,0)$) {\tiny $+$};
+    \node at ($(sum1.south)+(0,0.15cm)$) {\tiny $-$};
+
+    \node at ($(sum2.north)+(0,-0.15cm)$) {\tiny $+$};
+    \node at ($(sum2.east)+(-0.15cm,0)$) {\tiny $+$};
+
+    \end{tikzpicture}
+    \caption{Closed-loop control system with output measurement noise.}
+\end{figure}
 \end{document}
