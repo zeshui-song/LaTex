@@ -570,6 +570,7 @@ Thus:
     and the p.m.f., c.d.f., expected value, variance, and m.g.f. of $I_A$ are the same as those of a Bernoulli random variable with probability of success $p$.
 \end{definition}
 \subsection*{\underline{Binomial Distribution (2.4)}}
+\addcontentsline{toc}{section}{Binomial Distribution (2.4)}
 \begin{definition}{Binomial Distribution}
     A binomial experiment satisfies the following conditions:
     \begin{enumerate}
@@ -584,7 +585,6 @@ Thus:
     The p.m.f. of a binomial random variable is given by:
     \[\boxed{f(x) = P(X=x) = \binom{n}{x} p^x (1-p)^{n-x}, \quad x=0,1,2,\ldots,n}\]
 \end{definition}
-\addcontentsline{toc}{section}{Binomial Distribution (2.4)}
 \textbf{Cumumlative distribution function (c.d.f.)}\\
 \[
 F(x)=P(X\leq x)=\sum_{k=0}^{\lfloor x \rfloor}f(k) = \sum_{k=0}^{\lfloor x \rfloor}\binom{n}{k} p^k (1-p)^{n-k}
@@ -960,10 +960,10 @@ Therefore:
 \[
 \boxed{M(t)=e^{\lambda(e^t-1)}}
 \]
-\subsection*{\underline{Summary and Distribution Identification Guide}}
-\addcontentsline{toc}{section}{Summary and Distribution Identification Guide}
+\subsection*{\underline{Summary of Discrete Distributions}}
+\addcontentsline{toc}{section}{Summary of Discrete Distributions}
 
-\subsubsection*{Distribution Identification and PMFs}
+\subsubsection*{Distribution Identification and p.m.f.s}
 
 \renewcommand{\arraystretch}{1.6}
 \setlength{\tabcolsep}{5pt}
@@ -1928,19 +1928,341 @@ Solving for \(\pi_p\):
 \boxed{\pi_p=-\frac{\ln(1-p)}{\lambda}}
 \]
 \end{notebox}
+\subsection*{\underline{Continuous Normal Distribution (3.6)}}
+\addcontentsline{toc}{section}{Continuous Normal Distribution (3.6)}
+\begin{definition}{Continuous Normal Distribution}
+A continuous random variable \(X\) is normally distributed with mean \(\mu\) and standard deviation \(\sigma\) if its p.d.f. is given by:
+\[
+\boxed{f(x)=\frac{1}{\sigma\sqrt{2\pi}}
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)}
+\]
+where \(-\infty<x<\infty\) and \(\sigma>0\).\\\\
+A normally distributed random variable is denoted by:
+\[
+\boxed{X\sim N(\mu,\sigma^2)}
+\]
+The normal distribution is symmetric about its mean due to the squared term \((x-\mu)^2\) in the exponent.
+\img[0.6]{normal dist.png}
+\textit{The mean determines the center of the distribution, while the standard deviation determines its spread.}
+\end{definition}
+\begin{notebox}[Proof for the Normal Distribution p.d.f. being a valid p.d.f.]
+Since \(f(x)>0\) for all real values of \(x\), we only need to show that its integral is equal to 1.\\\\
+Let
+\[
+I=\int_{-\infty}^{\infty}
+\frac{1}{\sqrt{2\pi}\sigma}
+e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx
+\]
+Using the substitution:
+\[
+u=\frac{x-\mu}{\sigma},\qquad du=\frac{dx}{\sigma}
+\]
+we obtain:
+\[
+I=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-u^2/2}\,du
+\]
+Since the integrand does not have an elementary antiderivative, we instead evaluate \(I^2\):
+\[
+I^2=\frac{1}{2\pi}\int_{-\infty}^{\infty}
+\int_{-\infty}^{\infty}e^{-\frac{u^2+w^2}{2}}\,du\,dw
+\]
+Converting to polar coordinates:
+\[
+u^2+w^2=r^2,\qquad du\,dw=r\,dr\,d\theta
+\]
+Thus,
+\[
+I^2=\frac{1}{2\pi}\int_0^\infty
+\int_0^{2\pi}e^{-r^2/2}r\,d\theta\,dr
+=\int_0^\infty e^{-r^2/2}r\,dr
+\]
+Using the substitution \(a=r^2/2\), \(da=r\,dr\):
+\[
+I^2=\int_0^\infty e^{-a}\,da
+=\left[-e^{-a}\right]_0^\infty=1
+\]
+Since the integrand is positive, \(I>0\). Therefore,
+\[
+\boxed{I=1}
+\]
+Thus, \(f(x)\) is a valid p.d.f.\\\\
+\textit{This is just included for completeness, and it is not expected to come up for an exam problem.}
+\end{notebox}
+\textbf{Moment generating function (m.g.f.)}\\
+The textbook derives the m.g.f. by completing the square in the exponent:
+\[
+M(t)=\int_{-\infty}^{\infty}
+\frac{1}{\sqrt{2\pi}\sigma}
+e^{tx-\frac{(x-\mu)^2}{2\sigma^2}}\,dx
+\]
+Completing the square and using the fact that a normal p.d.f. integrates to 1 gives:
+\[
+\boxed{M(t)=e^{\mu t+\frac{\sigma^2t^2}{2}}}
+\]
+\textbf{Expected value (mean)}\\
+Using the m.g.f.:
+\[
+M'(t)=(\mu+\sigma^2t)e^{\mu t+\frac{\sigma^2t^2}{2}}
+\]
+Thus,
+\[
+\boxed{E(X)=M'(0)=\mu}
+\]
+\textbf{Variance}\\
+Differentiating the m.g.f. a second time:
+\[
+M''(t)=[\sigma^2+(\mu+\sigma^2t)^2]M(t)
+\]
+Evaluating at \(t=0\):
+\[
+E(X^2)=M''(0)=\sigma^2+\mu^2
+\]
+Thus,
+\[
+\boxed{\operatorname{Var}(X)=\sigma^2+\mu^2-\mu^2=\sigma^2}
+\]
+\hl{This confirms that the parameters \mbox{$\mu$} and \mbox{$\sigma^2$} correspond to the mean and variance, respectively.}
+\begin{theorem}{Normal Approximation to the Binomial Distribution}
+Recall that for a binomial random variable:
+\[
+X\sim\operatorname{Bin}(n,p)
+\]
+the mean and variance are given by:
+\[
+\mu=np,\qquad \sigma^2=np(1-p)
+\]
+As \(n\) becomes sufficiently large, the binomial distribution can be approximated by a normal distribution with the same mean and variance:
+\[
+\boxed{X\approx N(np,np(1-p))}
+\]
+More formally, for a fixed \(0<p<1\):
+\[
+\boxed{
+\lim_{n\to\infty}P\left(
+a\leq\frac{X-np}{\sqrt{np(1-p)}}\leq b
+\right)=\Phi(b)-\Phi(a)}
+\]
+Thus, instead of summing individual binomial probabilities, we can approximate them using the standard normal c.d.f.\\\\
+\textit{Note: The normal approximation improves as \(n\) increases and is generally more accurate when \(p\) is not too close to 0 or 1.}\\\\
+\textbf{Continuity Correction}\\
+The binomial distribution is discrete and the normal distribution is continuous, so we must account for the width associated with each integer value.\\\\
+Since a binomial random variable takes on consecutive integer values spaced one unit apart, the probability mass at \(X=k\) is approximated by the area under the normal p.d.f. over an interval of width 1 centered at \(k\).
+\[
+\boxed{P(X=k)\approx P(k-0.5<Y<k+0.5)}
+\]
+\img[0.6]{approx bernoulli.png}
+However, when calculating the probability of multiple integer values, the interval will be wider than 1.\\\\
+For example:
+\[
+P(3\leq X\leq5)\approx P(2.5<Y<5.5)
+\]
+The interval has a width of 3 because it accounts for three possible integer values.\\\\
+\textit{Note: apply the approximation as a normal r.v. before standardizing!}\\\\
+\textit{Some other approximations:}
+\begin{itemize}
+    \item $P(X\geq k) \approx P(Y>k-0.5)$
+    \item $P(X>k) \approx P(Y>k+0.5)$
+    \item $P(a\leq X\leq b) \approx P(a-0.5<Y<b+0.5)$
+\end{itemize}
+\textit{Don't memorize the signs blindly. Determine which integers are included, then extend the interval by 0.5 beyond the outermost included integers.}
+\end{theorem}
+\newpage
+\subsection*{\underline{Continuous Standard Normal Distribution (3.6)}}
+\addcontentsline{toc}{section}{Continuous Standard Normal Distribution (3.6)}
+\begin{definition}{Continuous Standard Normal Distribution}
+A \textit{standard} normal random variable \(X\) is a normally distributed random variable with \hl{\mbox{$\mu=0$} and \mbox{$\sigma=1$}}:
+\[
+\boxed{X\sim N(0,1)}
+\]
+Substituting \(\mu=0\) and \(\sigma=1\) into the normal p.d.f.:
+\[
+\boxed{f(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}}
+\]
+The standard normal distribution is symmetric about the \(y\)-axis.
+\end{definition}
+\begin{theorem}{Transformation to a Standard Normal Random Variable}
+Recall that we can transform a random variable by taking a function of it.\\\\
+Given a normally distributed random variable \(Y\) with mean \(\mu\) and standard deviation \(\sigma\):
+\[
+Y\sim N(\mu,\sigma^2)
+\]
+We can define a new random variable \(X\) as follows:
+\[
+\boxed{X=\frac{Y-\mu}{\sigma}}
+\]
+Recall the properties of expectation and variance:
+\[
+E(aY+b)=aE(Y)+b
+\]
+\[
+\operatorname{Var}(aY+b)=a^2\operatorname{Var}(Y)
+\]
+Thus, the mean of the transformed random variable is:
+\[
+E(X)=\frac{E(Y)-\mu}{\sigma}
+=\frac{\mu-\mu}{\sigma}=0
+\]
+Similarly, the variance is:
+\[
+\operatorname{Var}(X)=\frac{1}{\sigma^2}\operatorname{Var}(Y)
+=\frac{\sigma^2}{\sigma^2}=1
+\]
+Since a linear transformation of a normal random variable remains normally distributed, \hl{the resulting random variable is a standard normal random variable}:
+\[
+\boxed{X\sim N(0,1)}
+\]
+This transformation is useful because we can convert probability calculations involving any normal random variable into probability calculations involving a standard normal random variable, whose c.d.f. values are tabulated.\\\\
+\underline{For example:}
+\[
+P(Y\leq y)=P\left(X\leq\frac{y-\mu}{\sigma}\right)
+\]
+\textit{Note: Subtracting the mean shifts the distribution to be centered at zero, while dividing by the standard deviation scales the distribution to have unit variance.}
+\end{theorem}
+\textbf{Cumulative distribution function (c.d.f.)}\\
+The c.d.f. of the standard normal distribution is denoted by \(\Phi(x)\):
+\[
+\boxed{\Phi(x)=P(X\leq x)=
+\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{x}e^{-u^2/2}\,du}
+\]
+Since the integrand does not have an elementary antiderivative, values of the c.d.f. must be obtained numerically or from standard normal probability tables.
+\begin{notebox}[Symmetry of the Standard Normal Distribution]
+Since the standard normal p.d.f. is symmetric about zero:
+\[
+f(x)=f(-x)
+\]
+Therefore,
+\[
+P(X\leq-x)=P(X\geq x)
+\]
+Using the complement rule:
+\[
+\boxed{\Phi(-x)=1-\Phi(x)}
+\]
+\hl{This property allows us to calculate the c.d.f. for negative values of \mbox{\(x\)} using probability tables that only provide values for \mbox{\(x\geq0\)}.}
+\img[0.6]{ normal std symmetry.png}
+\end{notebox}
+\textbf{Using Standard Normal Probability Tables}\\
+As previously mentioned, the c.d.f. of the standard normal distribution is given only numerically. The standard normal table gives values of:
+\[
+\Phi(x)=P(X\leq x)
+\]
+To read the table, first find the vertical row corresponding to the tenths place of \(x\), then find the horizontal column corresponding to the hundredths place of \(x\). The intersection of the row and column gives the value of \(\Phi(x)\).
+\subsection*{\underline{Summary of Continuous Distributions}}
+\addcontentsline{toc}{section}{Summary of Continuous Distributions}
+\subsubsection*{Distribution Identification and PDFs}
+\renewcommand{\arraystretch}{2.2}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{2.5cm} p{5.5cm} c c}
+\hline
+\textbf{Distribution} & \textbf{What $X$ Represents} 
+& \textbf{PDF $f(x)$} & \textbf{Support} \\
+\hline
 
+Uniform &
+A value within a continuous interval with constant probability density &
+$\displaystyle \frac{1}{b-a}$ &
+$a\leq x\leq b$ \\
 
-\subsection*{\underline{Continuous Standard Normal Distribution (3.5)}}
-\addcontentsline{toc}{section}{Continuous Standard Normal Distribution (3.5)}
-\textbf{Cumulative distribution function (c.d.f.)}
+Exponential &
+Waiting time until the next occurrence of an event at a constant average rate $\lambda$ &
+$\displaystyle \lambda e^{-\lambda x}$ &
+$x\geq 0$ \\
 
-\textbf{Expected value (mean)}
+Normal &
+A continuous quantity distributed symmetrically about its mean &
+$\displaystyle \frac{1}{\sigma\sqrt{2\pi}}
+e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ &
+$x\in\mathbb{R}$ \\
 
-\textbf{Variance}
+Standard normal &
+A normally distributed quantity standardized to zero mean and unit variance &
+$\displaystyle \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ &
+$x\in\mathbb{R}$ \\
 
-\textbf{Moment generating function (m.g.f.)}
+\hline
+\end{tabular*}
+\end{center}
+\renewcommand{\arraystretch}{1}
 
+\subsubsection*{Mean and Variance}
 
+\begin{center}
+\begin{tabular}{l c c}
+\hline
+\textbf{Distribution} & \textbf{Mean $\mu=E(X)$} 
+& \textbf{Variance $\sigma^2$} \\
+\hline
 
+Uniform & 
+$\displaystyle \frac{a+b}{2}$ &
+$\displaystyle \frac{(b-a)^2}{12}$ \\
+
+Exponential &
+$\displaystyle \frac{1}{\lambda}$ &
+$\displaystyle \frac{1}{\lambda^2}$ \\
+
+Normal & $\mu$ & $\sigma^2$ \\
+
+Standard normal & $0$ & $1$ \\
+
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Cumulative Distribution Functions}
+
+\begin{center}
+\begin{tabular}{l c}
+\hline
+\textbf{Distribution} & \textbf{CDF $F(x)=P(X\leq x)$} \\
+\hline
+
+Uniform &
+$\displaystyle \frac{x-a}{b-a}, \quad a\leq x\leq b$ \\
+
+Exponential &
+$1-e^{-\lambda x}, \quad x\geq 0$ \\
+
+Normal &
+$\displaystyle \Phi\left(\frac{x-\mu}{\sigma}\right)$ \\
+
+Standard normal &
+$\displaystyle \Phi(x)=\frac{1}{\sqrt{2\pi}}
+\int_{-\infty}^{x}e^{-u^2/2}\,du$ \\
+
+\hline
+\end{tabular}
+\end{center}
+Note that the c.d.f. of the standard normal distribution is given numerically and provided in tables. The c.d.f. of any normal distribution can then be found by transforming the random variable $X$ into a standard normal random variable $Z$:
+\[
+Z=\frac{X-\mu}{\sigma}
+\]
+\subsubsection*{Moment Generating Functions}
+
+\begin{center}
+\begin{tabular}{l c}
+\hline
+\textbf{Distribution} & \textbf{MGF $M(t)=E(e^{tX})$} \\
+\hline
+
+Uniform &
+$\displaystyle \frac{e^{bt}-e^{at}}{t(b-a)}, \quad t\neq 0$ \\
+
+Exponential &
+$\displaystyle \frac{\lambda}{\lambda-t}, \quad t<\lambda$ \\
+
+Normal &
+$\displaystyle e^{\mu t+\frac{\sigma^2t^2}{2}}$ \\
+
+Standard normal &
+$\displaystyle e^{t^2/2}$ \\
+
+\hline
+\end{tabular}
+\end{center}
+
+Recall that $M(0)=1$ for all valid m.g.f.s.
+
+\renewcommand{\arraystretch}{1}
 
 \end{document}
