@@ -6,6 +6,8 @@
 \usepackage{listings}
 \usepackage{hyperref}
 \usepackage{listings}
+\usepackage{xcolor}
+\usepackage{soul}
 \lstset{
     language=Matlab,
     basicstyle=\ttfamily\small,
@@ -14,6 +16,12 @@
     showstringspaces=false
 }
 \setlength{\parindent}{0pt}
+
+\newcommand{\img}[2][0.8]{%
+    \begin{center}
+        \includegraphics[width=#1\textwidth]{#2}
+    \end{center}
+}
 % Header and Footer Setup
 \pagestyle{fancy}
 \fancyhf{}
@@ -248,5 +256,139 @@ Solving for the force on one hoop:
 \[\boxed{P_{yield}=\frac{260}{0.01597}=16280.5\ \mathrm{N}\approx16.28\ \mathrm{kN}}\]
 Since the total impact force is distributed equally among four hoops:
 \[\boxed{F_{impact,yield}=4P_{yield}=65.12\ \mathrm{kN}}\]
-
+\newpage
+\section*{Post-Yield Analysis}
+Assuming that the deformation of the hoop after yield occurs entirely through the rotation of a fully plastic hinge at the critical point (the top of the hoop), we can estimate the post-yield behavior of the hoop.\\\\
+\textit{Also assuming that the hoop cross-section does not deform after yield.}
+\img[1]{plastic hinge.png}
+\subsection*{Find the elastic deformation before yield}
+Using Castigliano's theorem from section 10.4 (eqn 10.3) of the textbook, the displacement at the point of application of a force, in the direction of that force, is
+\[
+\boxed{x=\frac{\partial U}{\partial P}}
+\]
+Where:
+\begin{itemize}
+    \item \(U\) is the total elastic strain energy stored in the hoop
+    \item \(P\) is the horizontal compressive force applied to one hoop
+    \item \(x\) is the horizontal displacement of the loaded end
+\end{itemize}
+From section 10.4.1, the total strain energy for a beam subjected to an axial force $N$, bending moment $M$, shear force $V$, and torsion $T$ is
+\[
+U=\int\frac{N^2}{2AE}\,ds
++\int\frac{M^2}{2EI}\,ds
++\int\frac{\alpha V^2}{2AG}\,ds
++\int\frac{T^2}{2JG}\,ds
+\]
+This can be simplified by neglecting the following contributions:
+\begin{itemize}
+    \item Axial and shear contributions are negligible for curbed beams when $R/c>4$\\\\
+    Where:
+    \begin{itemize}
+        \item $R$ is the radius from the center of curvature to the centroid of the cross-section
+        \item $c$ is the distance from the centroid to the outer surface of the cross-section
+    \end{itemize}
+    \[
+\frac{R}{c}=\frac{\bar{r}}{r_o-\bar{r}}=\frac{962.1}{57.2}=16.81>4
+\]
+\item Under the assumed planar loading conditions, there is no torsion in the hoop, so the torsional contribution is zero.
+\end{itemize}
+Thus, the total strain energy reduces to:
+\[
+U\approx\int\frac{M^2}{2EI}\,ds
+\]
+Substituting the derived internal bending moment distribution $M(\theta)=PR\sin\theta$ and the differential arc length $ds=R\,d\theta$, we get the total strain energy as a function of the applied force $P$:
+\[
+U(P)=\int_0^\pi\frac{(PR\sin\theta)^2}{2EI}R\,d\theta
+=\frac{P^2R^3}{2EI}\int_0^\pi\sin^2\theta\,d\theta
+\]
+Therefore,
+\[
+\boxed{U(P)=\frac{\pi P^2R^3}{4EI}}
+\]
+Where:
+\begin{itemize}
+    \item $R=\bar{r}=962.1\,\text{mm}$: radius from the center of curvature to the centroid of the cross-section
+    \item $E=70\,\text{GPa}$: Young's modulus of 6061-T6 aluminum
+    \item $I=\frac{\pi}{64}(d_o^4 - d_i^4)$: second moment of area of the hoop cross-section about the centroid
+\end{itemize}
+Applying Castigliano's theorem, the horizontal displacement of the loaded end as a function of the applied force $P$ is:
+\[
+x(P)=\frac{\partial}{\partial P}
+\left(\frac{\pi P^2R^3}{4EI}\right)
+\]
+\[
+x(P)=\frac{\pi PR^3}{2EI}
+\]
+Rearranging, we can express the applied force as a function of the horizontal displacement:
+\[
+\boxed{P(x)=\frac{2EI}{\pi R^3}x}
+\]
+Since we are assuming linear elastic behavior before yield, the force-displacement relationship takes the form of Hooke's law ($F=kx$), where the equivalent horizontal stiffness of the hoop is:
+\[
+\boxed{k=\frac{2EI}{\pi R^3}}
+\]
+\textbf{Horizontal deflection at yield:}\\
+Since there are four hoops in the attenuator, the total equivalent stiffness of the attenuator is modeled as four springs in parallel:
+\[k_{eq} = 4k = \frac{8EI}{\pi R^3}\]
+\img[0.4]{parallel springs.png}
+Therefore, the horizontal deflection of the attenuator at yield is:
+\[x_{\text{yield}} = \frac{P_\text{yield}}{k_{eq}} = \frac{\pi R^3 P_\text{yield}}{8EI}\]
+This results in a horizontal deflection of:
+\[\boxed{x_{\text{yield}} = 89.1 \text{ mm}}\]
+\subsection*{Find the plastic hinge deformation after yield}
+\textbf{Determine the ultimate moment $M_u$ of the cross-section at the plastic hinge}\\
+Assuming the hoop behaves as a fully plastic material after yield (no strain hardening) and the critical cross-section becomes fully plastic, the ultimate moment is given by:
+\[
+\boxed{M_u=\sigma_{\text{yield}}Z}
+\]
+Where:
+\begin{itemize}
+    \item $M_u$ is the ultimate or plastic moment 
+    \item $\sigma_{\text{yield}}$ is the yield strength of the material
+    \item $Z$ is the plastic section modulus of the cross-section
+\end{itemize}
+For a fully plastic cross-section under pure bending, the stress is assumed to be uniformly distributed at \(+\sigma_{\text{yp}}\) in tension and \(-\sigma_{\text{yp}}\) in compression, where \(\sigma_{\text{yp}}\) is the yield stress, which remains constant beyond yielding for a perfectly plastic material.\\\\
+Additionally, since the hollow circular cross-section is symmetric, the plastic neutral axis passes through the centroid.
+\img[0.6]{fully plastic.png}
+The plastic section modulus $Z$ is defined as the first moment of area of both halves of the cross-section about the plastic neutral axis:
+\[
+Z=\int_A |y|\,dA = 2\int_{A_{\text{upper}}}y\,dA
+\]
+For a solid circular cross-section of radius \(a\),
+\[
+dA=2\sqrt{a^2-y^2}\,dy
+\]
+Therefore,
+\[
+Z_{\text{solid circle}}=4\int_0^a y\sqrt{a^2-y^2}\,dy
+\]
+\[
+Z_{\text{solid circle}}=\frac{4a^3}{3}=\frac{d^3}{6}
+\]
+For a hollow circular cross-section, subtract the contribution of the inner circle from the outer circle:
+\[
+Z=\frac{d_o^3-d_i^3}{6}
+\]
+\[\boxed{z = 86867.83 \text{ mm}^3}\]
+Finally, using a yield stress of \( \sigma_{\text{yield}} = 260 \text{ MPa} \) in tension, the ultimate moment is:
+\[\boxed{M_u = 22.586 \text{ kN}\cdot\text{m}}\]
+\textbf{Determine the post yield force $P(x)$}\\
+After yielding, the hoop behaves as a rigid body with a plastic hinge at the top. Through geometry, we can relate the horizontal displacement of the loaded end to changes in the length of the moment arm of the applied force:
+\[h(x)=\sqrt{2R^2 - (R-x)^2}\]
+\img[1]{plastic hinge 2.png}
+Applying a moment balance about the plastic hinge, we can relate the applied force to the ultimate moment:
+\[\sum M_{\text{hinge}} = 0 = M_u - P(x)h(x)\]
+Since the ultimate moment is constant, there is purely a geometric relationship between the applied force and the horizontal displacement of the loaded end:
+\[
+\boxed{P(x)=\frac{M_u}{\sqrt{2R^2-(R-x)^2}}}
+\]
+\hl{Note this \mbox{\(x\)} represents the additional horizontal displacement measured relative to the displacement at initial yielding, \mbox{\(x_{\text{yield}}=89.1\text{ mm}\)}.}\\\\
+Finally, since the four hoops are modeled in parallel, the total force is
+\[
+\boxed{F_{\text{impact}}(x)=\frac{4M_u}{\sqrt{2R^2-(R-x)^2}}}
+\]
+\subsection*{Complete approximated behavior of the crash attenuator}
+Plotting the results from the elastic and plastic analyses, we can approximate the complete force-displacement behavior of the crash attenuator. Where the horizontal axis represents the \textit{total horizontal displacement} from the initial unloaded position, and the vertical axis represents the \textit{horizontal impact force} applied to the attenuator:
+\img[1]{output.png}
+\textit{Note: since the $x$ coordinate here represents the total horizontal displacement, the post-yield curve is shifted to the right by $x_{\text{yield}}=89.1\text{ mm}$.}
 \end{document}
