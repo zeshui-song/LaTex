@@ -12,6 +12,19 @@
         \includegraphics[width=#1\textwidth]{#2}
     \end{center}
 }
+\newtcolorbox{examplebox}[1][Example]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=black!30,
+    boxrule=0.4pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textbf{Example: #1}\par\smallskip}
+}
+
+
 \geometry{margin=1in}
 \newtcolorbox{definition}[1]{
     enhanced,
@@ -2264,5 +2277,389 @@ $\displaystyle e^{t^2/2}$ \\
 Recall that $M(0)=1$ for all valid m.g.f.s.
 
 \renewcommand{\arraystretch}{1}
+\section*{\fbox{Chapter 5: Functions of Random Variables}}
+\subsection*{\underline{5.1 Functions of One Random Variable}}
+\addcontentsline{toc}{section}{5.1 Functions of One Random Variable}
+Given a random variable \(X\) with a known probability distribution, we define a new random variable
+\[
+\boxed{Y=u(X)}
+\]
+\hl{The objective is to determine the probability distribution of \mbox{$Y$}.}
+\subsection*{Approach}
+For a \textit{continuous random variable} $X$, with a known p.d.f. $f_X(x)$, we can find the p.d.f. of $Y=u(X)$ by using two methods:
+\begin{itemize}
+    \item \textbf{Distribution function technique:} Find the c.d.f. of $Y$ in terms of the c.d.f. of $X$, then differentiate to obtain the p.d.f. of $Y$.
+    \item \textbf{Change of variable technique:} Determine the p.d.f. of $Y$ directly by using the inverse function of $u(X)$ and its derivative.
+\end{itemize}
+\subsection*{Distribution Function Technique}
+First determine the c.d.f. of the transformed random variable $Y=u(X)$:
+\[
+\boxed{F_Y(y)=P(Y\leq y)=P(u(X)\leq y)}
+\]
+For a continuous random variable, the corresponding p.d.f. is obtained by differentiating the c.d.f.:
+\[
+\boxed{f_Y(y)=\frac{d}{dy}F_Y(y)}
+\]
+\textbf{Approach:}
+\begin{enumerate}
+    \item Determine the transformed support of $Y$ ($S_Y$) by applying the transformation $u(X)$ to the support of $X$ ($S_X$).
+    \item Express the c.d.f. of $Y$ as \(F_Y(y)=P(u(X)\leq y)\)
+    \item Rearrange the inequality in terms of $X$ to express it as \(P(X\leq x)\) or \(P(X\geq x)\).
+    \item Evaluate the probability using the known c.d.f. of $X$ ($F_X(x)$) or integrate the p.d.f. of $X$ ($f_X(x)$) over its support.
+    \item Differentiate the c.d.f. of $Y$ ($F_Y(y)$) with respect to $y$ to obtain the p.d.f. of $Y$ ($f_Y(y)$).
+\end{enumerate}
+\begin{examplebox}[Cauchy Distribution]
+Let $X$ have a uniform distribution:
+\[
+X\sim U\left(-\frac{\pi}{2},\frac{\pi}{2}\right)
+\]
+Find the p.d.f. of \(Y=\tan X\).\\\\
+\textbf{Solution:}\\
+First determine the transformed support:
+\img[0.4]{cauchy dist.png}
+The support of $X$ is \([-{\pi}/{2},{\pi}/{2}]\). Thus, the support of $Y$ is \((-\infty,\infty)\).
+\[
+-\frac{\pi}{2}<x<\frac{\pi}{2}
+\quad\xrightarrow{y=\tan(x)}\quad
+-\infty<y<\infty
+\]
+Next determine the c.d.f. of $Y$:
+\[
+F_Y(y)= P(Y\leq y)= P(\tan X\leq y)
+\]
+Since $\tan(x)$ is strictly increasing over the interval of $S_X$, it is invertible, and we can rewrite the inequality in terms of $X$:
+\[
+F_Y(y)=P(X\leq\tan^{-1}y) = F_X(\tan^{-1}y)
+\]
+The c.d.f. of a uniform random variable is given by:
+\[F_X(x) = \frac{x-a}{b-a}, \quad a \leq x \leq b\]
+Thus, substituting \(a=-\frac{\pi}{2}\) and \(b=\frac{\pi}{2}\):
+\[
+F_Y(y)=\frac{\tan^{-1}y+\pi/2}{\pi}
+\]
+Finally, differentiate the c.d.f. of $Y$ to obtain the p.d.f. of $Y$:
+\[
+f_Y(y)=\frac{1}{\pi}\frac{d}{dy}(\tan^{-1}y)
+\]
+\[
+\boxed{f_Y(y)=\frac{1}{\pi(1+y^2)}}
+\]
+\end{examplebox}
+\subsection*{Change of Variable Technique}
+The change of variable technique is a shortcut to find the p.d.f. of a transformed random variable \(Y=u(X)\) without first finding the c.d.f. of \(Y\).\\\\
+\hl{This is only applicable when the transformation \mbox{\(u(X)\)} is invertible!}
+\begin{theorem}{Change of Variable}
+Let $X$ be a continuous random variable with p.d.f. \(f_X(x)\) and support \(S_X: x\in(a,b)\). Let \(Y=u(X)\) be a transformation of \(X\).\\\\
+\hl{If \mbox{\(u(x)\)} is strictly monotonic and differentiable on \mbox{\(S_X\)}, then it is invertible.} The p.d.f. of \(Y\) is given by
+\[
+\boxed{
+f_Y(y)=
+\begin{cases}
+f_X(u^{-1}(y))
+\left|\dfrac{d}{dy}u^{-1}(y)\right|,
+& u^{-1}(y)\in(a,b)\\[8pt]
+0,&\text{otherwise}
+\end{cases}
+}
+\]
+Strictly monotonic means that \(u(x)\) is either strictly increasing or strictly decreasing throughout \(S_X\), and therefore passes the horizontal line test.\\\\
+The formula can be written more conveniently for problem solving as
+\[
+\boxed{f_Y(y)=f_X(x)\left|\frac{dx}{dy}\right|,
+\qquad y\in S_Y}
+\]
+where \(x=u^{-1}(y)\).
+\end{theorem}
+\textbf{Approach}\\
+The approach is similar to the distribution function technique, but we skip the step of finding the c.d.f. of \(Y\):
+\begin{enumerate}
+    \item Determine the transformed support of $Y$ ($S_Y$)
+    \item Invert the transformation \(y=u(x)\) to express \(x\) in terms of \(y\): \(x=u^{-1}(y)\)
+    \item Differentiate to find \(\frac{dx}{dy}\)
+    \item Substitute into the change of variable formula to obtain the p.d.f. of \(Y\):
+\end{enumerate}
+\begin{examplebox}[]
+Let \(X\) have the p.d.f.
+\[
+f_X(x)=3(1-x)^2,\qquad 0<x<1
+\]
+Determine the p.d.f. of \(Y=(1-X)^3\).\\\\
+\textbf{Solution:}\\
+Determine the transformed support: since the transformation is decreasing, the inequality is reversed:
+\[
+0<x<1\quad\Rightarrow\quad 1>y>0
+\]
+Thus, $S_Y = (0,1)$. Next, invert the transformation:
+\[
+x=u^{-1}(y)=1-y^{1/3}
+\]
+Differentiate to find \(\frac{dx}{dy}\):
+\[
+\frac{dx}{dy}=-\frac{1}{3y^{2/3}}
+\]
+Apply the change of variable formula:
+\[
+\begin{aligned}
+f_Y(y) &= f_X(x)\left|\frac{dx}{dy}\right|\\
+&=3(1-(1-y^{1/3}))^2
+\left|-\frac{1}{3y^{2/3}}\right|\\
+&=3y^{2/3}\frac{1}{3y^{2/3}}\\
+&=1
+\end{aligned}
+\]
+\[
+\boxed{f_Y(y)=1,\qquad 0<y<1}
+\]
+Therefore,
+\[
+\boxed{Y\sim U(0,1)}
+\]
+\end{examplebox}
+\subsection*{Change of Variable Technique for Non-invertible Transformations}
+The change-of-variable technique requires the transformation \(Y=u(X)\) to be strictly monotonic and invertible on \(S_X\).\\\\
+If \(u(x)\) is not strictly monotonic over the entire support, we can split the transformation into strictly monotonic branches, each of which is individually invertible.\\\\
+For example, consider \(Y=X^2\).
+\img[0.5]{noninv.png}
+Even though the transformation is not invertible over the entire support, we can split it into two invertible branches:
+\[u_1(x) = x^2,\quad x<0\quad\implies\quad x_1 = u_1^{-1}(y) = -\sqrt{y}\]
+\[u_2(x) = x^2,\quad x>0\quad\implies\quad x_2 = u_2^{-1}(y) = \sqrt{y}\]
+We then apply the same change-of-variable formula to each branch individually and sum their contributions:
+\[
+\boxed{
+f_Y(y)=\sum_{i=1}^{n}f_X(x_i)
+\left|\frac{dx_i}{dy}\right|
+}
+\]
+where
+\[
+x_i=u_i^{-1}(y)
+\]
+and only branches for which \(x_i\in S_X\) are included.\\\\
+\textbf{Approach:}
+\begin{enumerate}
+    \item Split the transformation into strictly monotonic branches.
+    \item Determine the inverse and transformed support for each branch.
+    \item Apply the change-of-variable formula to each branch individually.
+    \item Sum the contributions from all branches to obtain the p.d.f. of \(Y\).
+\end{enumerate}
+\newpage
+\begin{examplebox}[Absolute Value Transformation]
+Let \(X\sim U(-1,3)\), with p.d.f.
+\[
+f_X(x)=
+\begin{cases}
+\dfrac14,&-1<x<3\\
+0,&\text{otherwise}
+\end{cases}
+\]
+Determine the p.d.f. of
+\[
+Y=|X|
+\]
+\textbf{Solution:}\\
+Split the transformation into invertible branches:
+\[
+y=u(x)=
+\begin{cases}
+-x,&-1<x<0\\
+x,&0\leq x<3
+\end{cases}
+\]
+\img[0.5]{abs val.png}
+Branch 1:
+\begin{itemize}
+    \item Original support: $-1<x<0$
+    \item Transformation: $y=-x$
+    \item Inverse: $x_1=-y$
+    \item Derivative: $\displaystyle\frac{dx_1}{dy}=-1$
+    \item Transformed support: $0<y<1$
+\end{itemize}
+Branch 2:
+\begin{itemize}
+    \item Original support: $0\leq x<3$
+    \item Transformation: $y=x$
+    \item Inverse: $x_2=y$
+    \item Derivative: $\displaystyle\frac{dx_2}{dy}=1$
+    \item Transformed support: $0\leq y<3$
+\end{itemize}
+\hl{Notice that both branches contribute when \mbox{$0<y<1$},
+but only Branch 2 contributes when \mbox{$1<y<3$}.}
+\newpage
+Apply the change of variable formula:\\
+For \(0<y<1\), both branches contribute:
+\[
+f_Y(y)=f_X(x_1)\left|\frac{dx_1}{dy}\right|
++f_X(x_2)\left|\frac{dx_2}{dy}\right|
+\]
+\[
+f_Y(y)=\frac14|-1|+\frac14|1|
+\]
+\[
+f_Y(y)=\frac12
+\]
+For \(1<y<3\), only Branch 2 contributes:
+\[
+f_Y(y)=f_X(x_2)\left|\frac{dx_2}{dy}\right|
+\]
+\[
+f_Y(y)=\frac14|1|=\frac14
+\]
+Therefore,
+\[
+\boxed{
+f_Y(y)=
+\begin{cases}
+\dfrac12,&0<y<1\\[6pt]
+\dfrac14,&1<y<3\\[6pt]
+0,&\text{otherwise}
+\end{cases}
+}
+\]
+\end{examplebox}
 
+\begin{theorem}{Inverse Distribution Function}
+Given a random variable \(X\sim U(0,1)\) and a desired continuous c.d.f. \(F(y)\) that is strictly increasing on its support, the transformation
+\[
+\boxed{Y=u(X)=F^{-1}(X)}
+\]
+produces a random variable \(Y\) with the desired c.d.f.
+\[
+\boxed{F_Y(y)=F(y)}
+\]
+\textit{Proof:}\\
+Using the distribution function technique,
+\[
+F_Y(y)=P(Y\leq y)=P(F^{-1}(X)\leq y)
+\]
+Since \(F\) is strictly increasing, applying \(F\) to both sides preserves the inequality:
+\[
+F_Y(y)=P(X\leq F(y))=F_X(F(y))
+\]
+Since \(X\sim U(0,1)\), its c.d.f. is \(F_X(x)=x\) for \(0\leq x\leq1\). Therefore,
+\[
+F_Y(y)=F_X(F(y))=F(y)
+\]
+Thus, the resulting c.d.f. \(F_Y(y)\) equals the desired c.d.f. \(F(y)\).\\\\
+\textbf{Intuition}\\
+Given a desired c.d.f. \(F_Y(y)\), we can construct a transformation of a uniform random variable \(X\sim U(0,1)\) to obtain a new random variable \(Y\) with the desired c.d.f. \(F_Y(y)\).
+\end{theorem}
+
+\begin{examplebox}[Generating an Exponential Random Variable]
+Given the random variable \(X\sim U(0,1)\) and the desired c.d.f. \(F(y)\) of an exponential random variable \(Y\) with mean \(\mu=10\):
+\[
+F(y)=1-e^{-y/10},\qquad y\geq0
+\]
+Find: The transformation \(u(x)\) such that
+\[
+Y=u(X)
+\]
+has the desired exponential distribution.\\\\
+\textbf{Solution:}\\
+According to the inverse distribution function theorem, the required transformation is
+\[
+\boxed{u(x)=F^{-1}(x)}
+\]
+To determine the inverse, let
+\[
+x=F(y)=1-e^{-y/10}
+\]
+Applying \(F^{-1}\) to both sides,
+\[
+F^{-1}(x)=F^{-1}(F(y))=y
+\]
+Solving for \(y\),
+\[
+1-x=e^{-y/10}
+\]
+\[
+\ln(1-x)=-\frac{y}{10}
+\]
+\[
+\boxed{F^{-1}(x)=-10\ln(1-x)}
+\]
+Therefore, the required transformation is
+\[
+\boxed{Y=-10\ln(1-X)}
+\]
+By the theorem, the resulting c.d.f. is
+\[
+\boxed{F_Y(y)=F(y)=1-e^{-y/10}}
+\]
+\end{examplebox}
+
+\begin{theorem}{Probability Integral Transformation}
+Given a continuous random variable \(Y\) with a known c.d.f. \(F_Y(y)\) that is strictly increasing on its support, suppose we wish to obtain a random variable \(X\) with the desired distribution \(U(0,1)\).\\\\
+The required transformation is
+\[
+\boxed{X=u(Y)=F_Y(Y)}
+\]
+which produces
+\[
+\boxed{X\sim U(0,1)}
+\]
+\textit{Proof:}\\
+Using the distribution function technique,
+\[
+F_X(x)=P(X\leq x)=P(F_Y(Y)\leq x)
+\]
+Since \(F_Y\) is strictly increasing, applying \(F_Y^{-1}\) to both sides preserves the inequality:
+\[
+F_X(x)=P(Y\leq F_Y^{-1}(x))
+\]
+Expressing this probability using the c.d.f. of \(Y\),
+\[
+F_X(x)=F_Y(F_Y^{-1}(x))=x
+\]
+for \(0<x<1\), which is precisely the c.d.f. of \(U(0,1)\).
+\end{theorem}
+\subsection*{Transformations of Discrete Random Variables}
+Given a discrete random variable \(X\) with p.m.f. \(f_X(x)\), consider the transformation
+\[
+Y=u(X)
+\]
+Unlike continuous transformations, the p.m.f. represents probability directly. Therefore, we simply map each value of \(X\) to its corresponding value of \(Y\), retaining its probability mass.\\\\
+If multiple values of \(x\) map to the same value of \(y\), their probability masses are summed.
+\begin{examplebox}[]
+Given the following p.m.f. of \(X\), determine the p.m.f. of \(Y=X^2\).
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c c c}
+\hline
+$x$ & $f_X(x)$ & $y=x^2$ \\
+\hline
+$-5$ & $1/6$ & $25$ \\
+$-2$ & $1/3$ & $4$  \\
+$2$  & $1/6$ & $4$  \\
+$5$  & $1/6$ & $25$ \\
+$7$  & $1/6$ & $49$ \\
+\hline
+\end{tabular}
+\end{center}
+Determine the transformed support:
+\[
+S_Y=\{4,25,49\}
+\]
+Sum the probability masses corresponding to each value of \(y\):
+\[
+f_Y(4)=f_X(-2)+f_X(2)=\frac12
+\]
+\[
+f_Y(25)=f_X(-5)+f_X(5)=\frac13
+\]
+\[
+f_Y(49)=f_X(7)=\frac16
+\]
+Therefore,
+\[
+\boxed{
+f_Y(y)=
+\begin{cases}
+1/2,&y=4\\
+1/3,&y=25\\
+1/6,&y=49\\
+0,&\text{otherwise}
+\end{cases}
+}
+\]
+\end{examplebox}
 \end{document}
