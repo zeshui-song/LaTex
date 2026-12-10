@@ -97,7 +97,7 @@ From geometry, the horizontal distance from the cut face to the line of action o
 \begin{center}
     \includegraphics[width=0.3\textwidth]{geometry.png}
 \end{center}
-\[\sum M_{\text{cut}} = M -P(R-R\cos\theta)\quad\implies\quad \boxed{M(\theta) = PR(1-\cos\theta)}\]
+\[\sum M_{\text{cut}} = M -P(R-R\cos\theta)=0\quad\implies\quad \boxed{M(\theta) = PR(1-\cos\theta)}\]
 \subsection*{Application to Crash Attenuator}
 Following the same approach, we can derive the internal load distributions for the crash attenuator hoop. The free body diagram is shown below:
 \begin{center}
@@ -106,7 +106,7 @@ Following the same approach, we can derive the internal load distributions for t
 Isolating a section of the hoop and applying the equilibrium conditions, we have:
 \[\sum F_t = N + P\sin\theta = 0\quad\implies\quad \boxed{N(\theta) = -P\sin\theta}\]
 \[\sum F_n = V-P\cos\theta = 0\quad\implies\quad \boxed{V(\theta) = P\cos\theta}\]
-\[\sum M_{\text{cut}} = M -P(R\sin\theta)\quad\implies\quad \boxed{M(\theta) = PR(\sin\theta)}\]
+\[\sum M_{\text{cut}} = M -P(R\sin\theta)=0\quad\implies\quad \boxed{M(\theta) = PR(\sin\theta)}\]
 \section*{Deriving the Stress Distribution}
 \subsection*{Textbook Case Study: 5.1}
 Like the previous section, I will first derive the stress distribution for a textbook example on page 296.\\\\
@@ -198,7 +198,7 @@ From \href{https://govtribe.com/file/government-file/7-2-dot-1-tma-mash-specific
         $\bar{r}$ & $\dfrac{D-d_o}{2}$ & $962.1 \ \mathrm{mm}$ \\
         $r_i$ & $\dfrac{D}{2}-d_o$ & $904.9 \ \mathrm{mm}$ \\
         $r_o$ & $\dfrac{D}{2}$ & $1019.3 \ \mathrm{mm}$ \\
-        $A$ & $\dfrac{\pi}{4}(d_o^2-d_i^2)$ & $2553.6 \ \mathrm{mm^2}$ \\
+        $A$ & $\dfrac{\pi}{4}(d_o^2-d_i^2)$ & $2553.8 \ \mathrm{mm^2}$ \\
         $d_o$ & Given & $114.3 \ \mathrm{mm}$ \\
         $d_i$ & $d_o-2t$ & $99.06 \ \mathrm{mm}$ \\
         $t$ & Given & $7.62 \ \mathrm{mm}$ \\
@@ -247,7 +247,7 @@ The maximum stress according to the stress distribution occurs at $\theta = \pi/
     \end{tabular}
 \end{table}
 Where $P$ is in N.\\\\
-\underline{Material of Hoop:} The website states that the hoop is an aluminum tube, but does not specify the alloy. Assuming that the hoop is made of 6061-T6 aluminum, the yield strength is $\sigma_{yield} = 260$ MPa in tension.\\\\
+\underline{Material of Hoop:} The website states that the hoop is an aluminum tube, but does not specify the alloy. Assuming that the hoop is made of 6061-T6 aluminum, the yield strength is $\sigma_{yield} = 260$ MPa in tension and compression.\\\\
 Thus, this corresponds to a max loading of:
 \[\left|\sigma_\theta(r_i,\pi/2)\right|=\sigma_{yield}\]
 Substituting:
@@ -281,7 +281,7 @@ U=\int\frac{N^2}{2AE}\,ds
 \]
 This can be simplified by neglecting the following contributions:
 \begin{itemize}
-    \item Axial and shear contributions are negligible for curbed beams when $R/c>4$\\\\
+    \item Axial and shear contributions are negligible for curved beams when $R/c>4$\\\\
     Where:
     \begin{itemize}
         \item $R$ is the radius from the center of curvature to the centroid of the cross-section
@@ -332,7 +332,7 @@ Since there are four hoops in the attenuator, the total equivalent stiffness of 
 \[k_{eq} = 4k = \frac{8EI}{\pi R^3}\]
 \img[0.4]{parallel springs.png}
 Therefore, the horizontal deflection of the attenuator at yield is:
-\[x_{\text{yield}} = \frac{P_\text{yield}}{k_{eq}} = \frac{\pi R^3 P_\text{yield}}{8EI}\]
+\[x_{\text{yield}} = \frac{F_\text{impact,yield}}{k_{eq}} = \frac{\pi R^3 F_\text{impact,yield}}{8EI}\]
 This results in a horizontal deflection of:
 \[\boxed{x_{\text{yield}} = 89.1 \text{ mm}}\]
 \subsection*{Find the plastic hinge deformation after yield}
@@ -347,7 +347,7 @@ Where:
     \item $\sigma_{\text{yield}}$ is the yield strength of the material
     \item $Z$ is the plastic section modulus of the cross-section
 \end{itemize}
-For a fully plastic cross-section under pure bending, the stress is assumed to be uniformly distributed at \(+\sigma_{\text{yp}}\) in tension and \(-\sigma_{\text{yp}}\) in compression, where \(\sigma_{\text{yp}}\) is the yield stress, which remains constant beyond yielding for a perfectly plastic material.\\\\
+For a fully plastic cross-section under pure bending, the stress is assumed to be uniformly distributed at \(+\sigma_{\text{yield}}\) in tension and \(-\sigma_{\text{yield}}\) in compression, where \(\sigma_{\text{yield}}\) is the yield stress, which remains constant beyond yielding for a perfectly plastic material.\\\\
 Additionally, since the hollow circular cross-section is symmetric, the plastic neutral axis passes through the centroid.
 \img[0.6]{fully plastic.png}
 The plastic section modulus $Z$ is defined as the first moment of area of both halves of the cross-section about the plastic neutral axis:
@@ -369,7 +369,7 @@ For a hollow circular cross-section, subtract the contribution of the inner circ
 \[
 Z=\frac{d_o^3-d_i^3}{6}
 \]
-\[\boxed{z = 86867.83 \text{ mm}^3}\]
+\[\boxed{Z = 86867.83 \text{ mm}^3}\]
 Finally, using a yield stress of \( \sigma_{\text{yield}} = 260 \text{ MPa} \) in tension, the ultimate moment is:
 \[\boxed{M_u = 22.586 \text{ kN}\cdot\text{m}}\]
 \textbf{Determine the post yield force $P(x)$}\\
@@ -390,5 +390,6 @@ Finally, since the four hoops are modeled in parallel, the total force is
 \subsection*{Complete approximated behavior of the crash attenuator}
 Plotting the results from the elastic and plastic analyses, we can approximate the complete force-displacement behavior of the crash attenuator. Where the horizontal axis represents the \textit{total horizontal displacement} from the initial unloaded position, and the vertical axis represents the \textit{horizontal impact force} applied to the attenuator:
 \img[1]{output.png}
-\textit{Note: since the $x$ coordinate here represents the total horizontal displacement, the post-yield curve is shifted to the right by $x_{\text{yield}}=89.1\text{ mm}$.}
+\textit{Note: since the $x$ coordinate here represents the total horizontal displacement, the post-yield curve is shifted to the right by $x_{\text{yield}}=89.1\text{ mm}$.}\\\\
+Assuming a perfectly plastic material with no strain hardening, we simplify the elastic-to-plastic transition by neglecting progressive yielding and assuming that the critical cross-section becomes fully plastic immediately upon initial yielding. Also assuming that there is no local buckling or cross-sectional distortion, and is only applicable until the two internal blocks come into contact.
 \end{document}
