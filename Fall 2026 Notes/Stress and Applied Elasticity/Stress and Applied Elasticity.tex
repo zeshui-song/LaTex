@@ -9,6 +9,11 @@
 \usepackage{parskip} % Auto-manages paragraph spacing and removes indentations
 \usepackage{siunitx}  % Eases typesetting of numbers and units
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+    bookmarksopen=true,
+    bookmarksopenlevel=99,
+    pdfpagemode=UseOutlines
+}
 \usepackage{xcolor}
 
 % US customary units
@@ -308,9 +313,9 @@ Shear stress magnitude:
 \textbf{Summary}\\
 The stress tensor $[\tau]$ describes the complete state of stress at a point within a material. The traction vector $\vec p$ describes the force per unit area acting on a specific plane that passes through that point with outward normal vector $\hat n$. 
 \section*{\fbox{\parbox{0.95\linewidth}{1.2 Stress Transformations, Principal Stresses, and Stress Invariants}}}
+\addcontentsline{toc}{section}{1.2 Stress Transformations, Principal Stresses, and Stress Invariants}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 1.9--1.15}}
-\addcontentsline{toc}{section}{1.2 Stress Transformations, Principal Stresses, and Stress Invariants}\\
+{\small\textit{Ugural and Fenster 1.9--1.15}}\\
 Recall that the stress tensor describes the complete state of stress at a point within a material:
 \[
 [\tau]=
