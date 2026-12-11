@@ -1000,7 +1000,7 @@ $\displaystyle\frac{\sigma_1}{\sigma_{UT}}
 \hline
 \end{tabular}
 \end{center}
-\textit{Note that the intermediate principal stress $\sigma_2$ does matter for the criterion.}
+\textit{Note that the intermediate principal stress $\sigma_2$ does not matter for the criterion.}
 \newpage
 For plane stress, taking $\sigma_c=0$ and using the unordered principal stresses $\sigma_a$ and $\sigma_b$, the criterion defines a hexagonal failure envelope in the $\sigma_a$-$\sigma_b$ plane:
 \img[0.4]{mohrs.png}
@@ -1257,7 +1257,7 @@ In Part I, we established the mathematical framework for describing the state of
 \vspace{-0.5em}
 {\small\textit{Ugural and Fenster 2.4}}
 \addcontentsline{toc}{section}{2.1 Equations of Strain Compatibility}\\
-Recall that the stress-displacement relations establish a relationship between six stress components as functions of only three displacement components $u,v,w$. This implies that the six strain components are not independent, and must satisfy certain compatibility conditions to ensure that the resulting strain field is physically possible. 
+Recall that the strain-displacement relations establish a relationship between six strain components as functions of only three displacement components $u,v,w$. This implies that the six strain components are not independent, and must satisfy certain compatibility conditions to ensure that the resulting strain field is physically possible. 
 
 Therefore, the strain compatibility equations are necessary to ensure that the strain field corresponds to a continuous and single-valued displacement field.
 
@@ -1411,133 +1411,2038 @@ These three properties are related to each other in linear isotropic materials b
 \]
 \textit{Note that due to the Poisson effect, a zero normal stress in a direction does not imply a zero normal strain in that direction. Likewise, zero strain does not imply zero stress.}
 
+\textbf{Generalized Hooke's Law (Stress in terms of Strain)}\\
+Rearranging the pervious equations gives:
+\[
+\boxed{
+\begin{aligned}
+\sigma_x &= 2G\epsilon_x+\lambda e
+&\qquad \tau_{xy} &= G\gamma_{xy} \\
+\sigma_y &= 2G\epsilon_y+\lambda e
+&\qquad \tau_{yz} &= G\gamma_{yz} \\
+\sigma_z &= 2G\epsilon_z+\lambda e
+&\qquad \tau_{xz} &= G\gamma_{xz}
+\end{aligned}
+}
+\]
+where $G$ and $\lambda$ are the Lamé constants, and $e$ is the volumetric strain:
+\[
+\boxed{
+G=\frac{E}{2(1+\nu)},\qquad
+\lambda=\frac{\nu E}{(1+\nu)(1-2\nu)}
+}
+\]
+\[
+\boxed{e=\varepsilon_x+\varepsilon_y+\varepsilon_z}
+\]
+\subsection*{Matrix Representation}
+The constitutive equations can also be expressed in matrix form.
 
+\textbf{Stiffness matrix $[C]$}\\
+The stiffness matrix relates strains to stresses:
+\[
+\boxed{\{\tau_{ij}\}=[C]\{\varepsilon_i,\gamma_{ij}\}}
+\]
+Where:
+\[
+[C]=
+\begin{bmatrix}
+\lambda+2G&\lambda&\lambda&0&0&0\\
+\lambda&\lambda+2G&\lambda&0&0&0\\
+\lambda&\lambda&\lambda+2G&0&0&0\\
+0&0&0&G&0&0\\
+0&0&0&0&G&0\\
+0&0&0&0&0&G
+\end{bmatrix}
+\]
+\textbf{Compliance matrix [S]}\\
+The compliance matrix relates stresses to strains (the inverse of the stiffness matrix):
+\[
+\boxed{\{\varepsilon_i,\gamma_{ij}\}=[S]\{\tau_{ij}\}}
+\]
+Where:
+\[
+[S]=\frac{1}{E}
+\begin{bmatrix}
+1&-\nu&-\nu&0&0&0\\
+-\nu&1&-\nu&0&0&0\\
+-\nu&-\nu&1&0&0&0\\
+0&0&0&2(1+\nu)&0&0\\
+0&0&0&0&2(1+\nu)&0\\
+0&0&0&0&0&2(1+\nu)
+\end{bmatrix}
+\]
 \section*{\fbox{\parbox{0.95\linewidth}{2.3 Differential Equations of Stress Equilibrium}}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 1.8}}
+{\small\textit{Ugural and Fenster 1.8}}\\
 \addcontentsline{toc}{section}{2.3 Differential Equations of Stress Equilibrium}
+Recall that the stress components generally vary from point to point within a body. By applying Newton's second law to an infinitesimal material element, we can derive the governing equations of stress equilibrium. 
 
+Unlike in MechMat, where equilibrium was considered on finite sections of a body, we now consider equilibrium locally at every point in the body.
+\subsection*{Derivation of the 2D Stress Equilibrium Equations}
+Consider an infinitesimal material element of dimensions $dx$, $dy$, and $dz$, centered at a point $(x,y)$ in the body, under a 2D state of stress.
+\img[0.7]{2d stress equil.png}
+\textit{Note: Only showing forces acting in the $x$-direction for simplicity}
 
+Since stress is not uniform throughout the body, the stresses acting on opposite faces of the element are generally different.
+
+\textbf{Taylor series expansion}\\
+Expand the normal stresses on the opposite \(x\)-faces about the center of the element:
+\[
+\sigma_x\left(x\pm\frac{dx}{2},y\right)
+={}\sigma_x(x,y)
+\pm\frac{\partial\sigma_x}{\partial x}\frac{dx}{2}
++\frac{1}{2}\frac{\partial^2\sigma_x}{\partial x^2}
+\left(\frac{dx}{2}\right)^2+\cdots
+\]
+Similarly, for the shear stresses on the opposite \(y\)-faces:
+\[
+\tau_{yx}\left(x,y\pm\frac{dy}{2}\right)
+={}\tau_{yx}(x,y)
+\pm\frac{\partial\tau_{yx}}{\partial y}\frac{dy}{2}
++\frac{1}{2}\frac{\partial^2\tau_{yx}}{\partial y^2}
+\left(\frac{dy}{2}\right)^2+\cdots
+\]
+\textbf{Dynamic force balance}\\
+Define:
+\begin{itemize}
+    \item $F_x$: body force per unit volume in the $x$-direction (e.g. $\rho g_x$)
+    \item \(a_x\): acceleration in the \(x\)-direction.
+    \item $\rho$: mass density of the material
+    \item \(d\vol=dx\,dy\,dz\): volume of the element.
+\end{itemize}
+Applying Newton's second law:
+\[
+\sum F_x=ma_x=\rho\,d\vol\,a_x
+\]
+Accounting for the surface forces and body force:
+\[
+\begin{aligned}
+\rho\,d\vol\,a_x={}&F_xd\vol\\
+&+\left[\sigma_x\left(x+\frac{dx}{2},y\right)
+-\sigma_x\left(x-\frac{dx}{2},y\right)\right]dy\,dz\\
+&+\left[\tau_{yx}\left(x,y+\frac{dy}{2}\right)
+-\tau_{yx}\left(x,y-\frac{dy}{2}\right)\right]dx\,dz
+\end{aligned}
+\]
+Substituting the Taylor series expansions and canceling terms:
+\[
+\rho\,d\vol\,a_x
+=F_xd\vol+
+\frac{\partial\sigma_x}{\partial x}d\vol+
+\frac{\partial\tau_{yx}}{\partial y}d\vol
++\text{higher-order terms}
+\]
+Dividing by \(d\vol\) and taking the limit as \(dx,dy,dz\to0\), the higher-order terms vanish.
+
+Thus, we obtain the dynamic equation of motion in the \(x\)-direction:
+\[
+\boxed{
+\frac{\partial\sigma_x}{\partial x}
++\frac{\partial\tau_{yx}}{\partial y}
++F_x=\rho a_x
+}
+\]
+\subsection*{3D Static Stress Equilibrium}
+Repeating the same derivation in three dimensions and assuming static equilibrium ($a_x=a_y=a_z=0$) gives the three equations of static stress equilibrium:
+\[
+\boxed{
+\begin{aligned}
+\frac{\partial\sigma_x}{\partial x}
++\frac{\partial\tau_{yx}}{\partial y}
++\frac{\partial\tau_{zx}}{\partial z}+F_x&=0\\[8pt]
+\frac{\partial\tau_{xy}}{\partial x}
++\frac{\partial\sigma_y}{\partial y}
++\frac{\partial\tau_{zy}}{\partial z}+F_y&=0\\[8pt]
+\frac{\partial\tau_{xz}}{\partial x}
++\frac{\partial\tau_{yz}}{\partial y}
++\frac{\partial\sigma_z}{\partial z}+F_z&=0
+\end{aligned}
+}
+\]
+\textbf{Matrix and Vector Representation}\\
+Rewriting in vector form, and recognizing that \([\tau]\) is symmetric:
+\[
+\boxed{
+\begin{bmatrix}
+\sigma_x&\tau_{xy}&\tau_{xz}\\
+\tau_{yx}&\sigma_y&\tau_{yz}\\
+\tau_{zx}&\tau_{zy}&\sigma_z
+\end{bmatrix}
+\begin{Bmatrix}
+\frac{\partial}{\partial x}\\[4pt]
+\frac{\partial}{\partial y}\\[4pt]
+\frac{\partial}{\partial z}
+\end{Bmatrix}
++
+\begin{Bmatrix}
+F_x\\F_y\\F_z
+\end{Bmatrix}
+=
+\begin{Bmatrix}
+0\\0\\0
+\end{Bmatrix}
+}
+\]
+This can be compactly expressed as the divergence of the stress tensor:
+\[
+\boxed{\nabla\cdot[\tau]+\vec F=\vec 0}
+\]
+For negligible body forces:
+\[
+\boxed{\nabla\cdot[\tau]=\vec 0}
+\]
+The general dynamic form is
+\[
+\boxed{\nabla\cdot[\tau]+\vec F=\rho\vec a}
+\]
 \section*{\fbox{\parbox{0.95\linewidth}{2.4 Stress and Displacement Boundary Conditions}}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 1.16, 3.2}}
+{\small\textit{Ugural and Fenster 1.16, 3.2}}\\
 \addcontentsline{toc}{section}{2.4 Stress and Displacement Boundary Conditions}
+The differential equations of stress equilibrium govern the stress distribution within the body. However, the stress and displacement fields must also satisfy the externally applied loads and geometric constraints at the boundaries of the body.
+\subsection*{Stress boundary conditions}
+Recall Cauchy's traction equation from section 1.1:
+\[
+\boxed{\vec p=[\tau]\hat n}
+\]
+At the boundary of a body, \(\vec p\) represents the externally applied surface force per unit area, and \(\hat n\) is the outward unit normal to the boundary.
 
+For an arbitrary surface with
+\[
+\hat n=l\hat i+m\hat j+n\hat k
+\]
+the stress boundary conditions are
+\[
+\begin{aligned}
+p_x&=\sigma_xl+\tau_{xy}m+\tau_{xz}n\\
+p_y&=\tau_{xy}l+\sigma_ym+\tau_{yz}n\\
+p_z&=\tau_{xz}l+\tau_{yz}m+\sigma_zn
+\end{aligned}
+\]
+\textbf{Common stress boundary conditions}
+\begin{itemize}
+    \item Traction-free surface: $\vec p=\vec 0$\\
+    For a surface normal to the $y$-direction, this implies $\sigma_y=\tau_{xy}=\tau_{yz}=0$.
+    \img[0.2]{traction free.png}
+    \item Uniform applied pressure: $\vec p=-P\hat n$\\
+    For a surface normal to the $y$-direction, this implies $\sigma_y=-P$, $\tau_{xy}=\tau_{yz}=0$.
+    \img[0.2]{uniform pressure.png}
+    \item Applied shear traction: $\vec p= p_x \hat\imath$\\
+    For a surface normal to the $y$-direction, this implies $\tau_{yx}=p_x$, $\sigma_y=\tau_{yz}=0$.
+    \img[0.2]{shear.png}
+\end{itemize}
+\textbf{Common displacement boundary conditions}\\
+Instead of prescribing surface forces, we can prescribe displacement components at the boundary.
+\begin{itemize}
+    \item Fully fixed surface: $u=v=w=0$
+    \item Surface constrained in $y$ only: $v=0$
+    \item Prescribed displacement in $x$-direction: $u=u_0$
+\end{itemize}
+Different portions of a body can have stress and displacement boundary conditions. For example, a cantilever beam has prescribed displacements at its fixed end and prescribed surface tractions on its loaded surfaces.
+\subsection*{Resultant force and moment conditions}
+In certain analytical elasticity problems, it is difficult to find a stress function that satisfies the exact stress boundary conditions at every point on a surface. 
+
+For example, a surface might be traction free, but the stress function cannot be zero at every point on the surface. Instead, we can impose conditions on the \textit{resultant forces and moments} obtained by integrating the stress distribution over the surface.
+
+For a beam cross-section normal to \(x\):
+\[
+\boxed{P_x=\int_A\sigma_x\,dA}
+\]
+\[
+\boxed{V=\int_A\tau_{xy}\,dA}
+\]
+\[
+\boxed{M=-\int_Ay\sigma_x\,dA}
+\]
+This is an important distinction between exact and approximate elasticity solutions.
+
+A zero resultant force does not necessarily imply zero stress everywhere on the cross-section. Positive and negative stresses can cancel upon integration.
+
+\hl{The resultant conditions are therefore less restrictive than the exact traction boundary conditions.}
 \section*{\fbox{\parbox{0.95\linewidth}{2.5 Formulation of the General Elasticity Problem}}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 3.1--3.2}}
+{\small\textit{Ugural and Fenster 3.1--3.2}}\\
 \addcontentsline{toc}{section}{2.5 Formulation of the General Elasticity Problem}
+This section brings together all the governing equations developed thus far to formulate \hl{a boundary value problem in elasticity}.
 
+Given the geometry, material properties, loading conditions and displacement constraints of a body, we seek to determine the stress, strain and displacement fields throughout the body.
+\subsection*{Summary of Governing Equations}
+\textbf{Displacement Field}
+\[
+\vec{u}(x,y,z)=u\hat{i}+v\hat{j}+w\hat{k}
+\]
+\textit{3 unknown displacement components: $u,v,w$.}\\\\
+\textbf{Strain-Displacement Relations (Section 1.4)}
+\[
+\begin{aligned}
+\varepsilon_x &= \frac{\partial u}{\partial x}
+&\qquad \gamma_{xy} &= \frac{\partial u}{\partial y}
++\frac{\partial v}{\partial x}\\
+\varepsilon_y &= \frac{\partial v}{\partial y}
+&\gamma_{yz} &= \frac{\partial v}{\partial z}
++\frac{\partial w}{\partial y}\\
+\varepsilon_z &= \frac{\partial w}{\partial z}
+&\gamma_{xz} &= \frac{\partial u}{\partial z}
++\frac{\partial w}{\partial x}
+\end{aligned}
+\]
+Or, in index notation:
+\[
+\varepsilon_{ij}=\frac{1}{2}
+\left(\frac{\partial u_i}{\partial x_j}
++\frac{\partial u_j}{\partial x_i}\right)
+\]
+\textit{6 differential equations relating displacements to strains.}\\
+In matrix form, we can express the strain field as a symmetric tensor:
+\[
+[\varepsilon]=
+\begin{bmatrix}
+\varepsilon_x & \gamma_{xy}/2 & \gamma_{xz}/2\\
+\gamma_{xy}/2 & \varepsilon_y & \gamma_{yz}/2\\
+\gamma_{xz}/2 & \gamma_{yz}/2 & \varepsilon_z
+\end{bmatrix}
+\]
+\textit{6 unknown strain components.}\\\\
+\textbf{Equations of Strain Compatibility (Section 2.1)}
+\[
+\begin{aligned}
+\frac{\partial^2\varepsilon_x}{\partial y^2}
++\frac{\partial^2\varepsilon_y}{\partial x^2}
+&=\frac{\partial^2\gamma_{xy}}{\partial x\partial y},
+\qquad&
+2\frac{\partial^2\varepsilon_x}{\partial y\partial z}
+&=\frac{\partial}{\partial x}
+\left(
+-\frac{\partial\gamma_{yz}}{\partial x}
++\frac{\partial\gamma_{xz}}{\partial y}
++\frac{\partial\gamma_{xy}}{\partial z}
+\right)
+\\[10pt]
+\frac{\partial^2\varepsilon_y}{\partial z^2}
++\frac{\partial^2\varepsilon_z}{\partial y^2}
+&=\frac{\partial^2\gamma_{yz}}{\partial y\partial z},
+\qquad&
+2\frac{\partial^2\varepsilon_y}{\partial z\partial x}
+&=\frac{\partial}{\partial y}
+\left(
+\frac{\partial\gamma_{yz}}{\partial x}
+-\frac{\partial\gamma_{xz}}{\partial y}
++\frac{\partial\gamma_{xy}}{\partial z}
+\right)
+\\[10pt]
+\frac{\partial^2\varepsilon_z}{\partial x^2}
++\frac{\partial^2\varepsilon_x}{\partial z^2}
+&=\frac{\partial^2\gamma_{xz}}{\partial z\partial x},
+\qquad&
+2\frac{\partial^2\varepsilon_z}{\partial x\partial y}
+&=\frac{\partial}{\partial z}
+\left(
+\frac{\partial\gamma_{yz}}{\partial x}
++\frac{\partial\gamma_{xz}}{\partial y}
+-\frac{\partial\gamma_{xy}}{\partial z}
+\right)
+\end{aligned}
+\]
+\textit{6 differential equations ensuring that the strain field
+corresponds to a continuous, single-valued displacement field.}\\\\
+\textbf{Constitutive Equations (Section 2.2)}\\
+For a linear elastic, isotropic material, the generalized
+Hooke's law relates stresses and strains:
+\[
+\begin{aligned}
+\varepsilon_x &= \frac{1}{E}
+[\sigma_x-\nu(\sigma_y+\sigma_z)]
+&\qquad \gamma_{xy}&=\frac{\tau_{xy}}{G}\\
+\varepsilon_y &= \frac{1}{E}
+[\sigma_y-\nu(\sigma_x+\sigma_z)]
+&\gamma_{yz}&=\frac{\tau_{yz}}{G}\\
+\varepsilon_z &= \frac{1}{E}
+[\sigma_z-\nu(\sigma_x+\sigma_y)]
+&\gamma_{xz}&=\frac{\tau_{xz}}{G}
+\end{aligned}
+\]
+Alternatively, in terms of the Lam\'e constants:
+\[
+\begin{aligned}
+\sigma_x &= 2G\varepsilon_x+\lambda e
+&\qquad \tau_{xy}&=G\gamma_{xy}\\
+\sigma_y &= 2G\varepsilon_y+\lambda e
+&\tau_{yz}&=G\gamma_{yz}\\
+\sigma_z &= 2G\varepsilon_z+\lambda e
+&\tau_{xz}&=G\gamma_{xz}
+\end{aligned}
+\]
+where
+\[
+e=\varepsilon_x+\varepsilon_y+\varepsilon_z,
+\qquad G=\frac{E}{2(1+\nu)},
+\qquad \lambda=\frac{\nu E}{(1+\nu)(1-2\nu)}
+\]
+In matrix form:
+\[
+\{\tau_{ij}\}=[C]\{\varepsilon_i,\gamma_{ij}\},
+\qquad
+\{\varepsilon_i,\gamma_{ij}\}=[S]\{\tau_{ij}\}
+\]
+\textit{6 algebraic equations relating stresses and strains.}\\
+We can also express the stress field as a symmetric tensor:
+\[
+[\tau]=
+\begin{bmatrix}
+\sigma_x & \tau_{xy} & \tau_{xz}\\
+\tau_{xy} & \sigma_y & \tau_{yz}\\
+\tau_{xz} & \tau_{yz} & \sigma_z
+\end{bmatrix}
+\]
+\textit{6 unknown stress components.}\\\\
+\textbf{Differential Equations of Stress Equilibrium (Section 2.3)}
+\[
+\begin{aligned}
+\frac{\partial\sigma_x}{\partial x}
++\frac{\partial\tau_{yx}}{\partial y}
++\frac{\partial\tau_{zx}}{\partial z}+F_x&=0\\
+\frac{\partial\tau_{xy}}{\partial x}
++\frac{\partial\sigma_y}{\partial y}
++\frac{\partial\tau_{zy}}{\partial z}+F_y&=0\\
+\frac{\partial\tau_{xz}}{\partial x}
++\frac{\partial\tau_{yz}}{\partial y}
++\frac{\partial\sigma_z}{\partial z}+F_z&=0
+\end{aligned}
+\]
+Or, in vector notation:
+\[
+\nabla\cdot[\tau]+\vec{F}=\vec{0}
+\]
+\textit{3 differential equations ensuring static equilibrium
+throughout the body.}\\\\
+\textbf{Boundary Conditions (Section 2.4)}\\
+Stress boundary conditions:
+\[
+\vec{p}=[\tau]\hat{n}
+\]
+Displacement boundary conditions:
+\[
+\vec{u}=\vec{u}_{\text{prescribed}}
+\]
+Ensure that the solution satisfies the prescribed surface
+loads and displacement constraints.\\\\
+\textbf{Summary of Unknowns and Governing Equations for 3D Elasticity Problems}
+\[
+\underbrace{3}_{\text{Displacements}}
++\underbrace{6}_{\text{Strains}}
++\underbrace{6}_{\text{Stresses}}
+=\boxed{15\text{ unknowns}}
+\]
+\[
+\underbrace{6}_{\text{Strain-displacement}}
++\underbrace{6}_{\text{Constitutive}}
++\underbrace{3}_{\text{Equilibrium}}
+=\boxed{15\text{ equations}}
+\]
+The strain compatibility equations are automatically satisfied
+when the strains are obtained from sufficiently smooth
+displacement functions. Therefore, they are not counted as
+additional independent governing equations.
+\subsection*{Stress-based and Displacement-based Approaches}
+Rather than simultaneously solving for all 15 unknown functions, we can formulate the problem primarily in terms of either stresses or displacements.
 
+Both approaches use the same governing equations, but the choice of primary unknowns leads to different solution methods.
+\img[0.8]{approach.png}
+\subsection*{Simplified Elasticity Models}
+\hl{"Full 3D elasticity solutions are difficult".} There is just too many coupled PDEs to solve simultaneously. 
+
+Even for a 2D stress-based elasticity problem, the
+governing equations reduce to:
+\begin{itemize}
+    \item \textbf{Stress equilibrium:} 3 $\rightarrow$ 2 equations
+    \item \textbf{Constitutive relations:} 6 $\rightarrow$ 3 equations
+    \item \textbf{Strain compatibility:} 6 $\rightarrow$ 1 equation
+\end{itemize}
+
+This motivates two further simplifications:
+\begin{itemize}
+    \item \textbf{Plane stress and plane strain (Section 2.6)}: reduce a 3D elasticity problem to a 2D problem through assumptions on the stress or strain components in one direction.
+    \item \textbf{Airy stress function (Section 3.1)}: further reduce certain 2D elasticity problems to a single governing PDE in terms of a scalar stress function.
+\end{itemize}
 \section*{\fbox{2.6 Plane Stress and Plane Strain}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 3.3--3.5}}
+{\small\textit{Ugural and Fenster 3.3--3.5}}\\
 \addcontentsline{toc}{section}{2.6 Plane Stress and Plane Strain}
+As discussed in Section 2.5, full 3D elasticity solutions are difficult to obtain. So, depending on the geometry, loading, and deformation constraints on the body, we can often simplify the problem to two dimensions by assuming either:
+\begin{itemize}
+    \item \textbf{Plane stress:} out of plane stress components are negligible
+    \item \textbf{Plane strain:} out of plane strain components are negligible
+\end{itemize}
+Both models reduce the in-plane elasticity to determining the following fields:
+\[
+u(x,y),\quad v(x,y)
+\]
+\[
+\varepsilon_x,\quad\varepsilon_y,\quad\gamma_{xy}
+\]
+\[
+\sigma_x,\quad\sigma_y,\quad\tau_{xy}
+\]
+The difference between plane stress and plane strain is how they treat the out-of-plane components.
+\subsection*{Plane Stress}
+The plane stress assumption is appropriate for \hl{thin bodies subjected primarily to in-plane loading,} such as thin plates and thin-walled pressure vessels.
+\img[0.8]{plane stress.png}
+Because the plate is thin and its front and back surfaces are traction-free, \textit{the out-of-plane stress components are assumed negligible throughout its thickness.}
+\[
+\boxed{\sigma_z=\tau_{xz}=\tau_{yz}=0}
+\]
+The remaining stress components are assumed independent of \(z\):
+\[
+\sigma_x=\sigma_x(x,y),\qquad
+\sigma_y=\sigma_y(x,y),\qquad
+\tau_{xy}=\tau_{xy}(x,y)
+\]
+\textbf{Simplification of the constitutive relations}\\
+Substituting $\sigma_z=0$ into the 3D generalized Hooke's law from section 2.2 gives:
+\[
+\varepsilon_x=\frac{1}{E}[\sigma_x-\nu(\sigma_y+\sigma_z)]
+\quad\rightarrow\quad
+\varepsilon_x=\frac{1}{E}(\sigma_x-\nu\sigma_y)
+\]
+Repeating this for the other strain components gives the following compliance relationships for plane stress:
 
+Compliance matrix $[S]$:
+\[
+\boxed{
+\begin{Bmatrix}
+\varepsilon_x\\
+\varepsilon_y\\
+\gamma_{xy}
+\end{Bmatrix}
+=
+\frac{1}{E}
+\begin{bmatrix}
+1&-\nu&0\\
+-\nu&1&0\\
+0&0&2(1+\nu)
+\end{bmatrix}
+\begin{Bmatrix}
+\sigma_x\\
+\sigma_y\\
+\tau_{xy}
+\end{Bmatrix}
+}
+\]
+Stiffness matrix $[C]$:\\
+Inverting the compliance matrix gives:
+\[
+\boxed{
+\begin{Bmatrix}
+\sigma_x\\
+\sigma_y\\
+\tau_{xy}
+\end{Bmatrix}
+=
+\frac{E}{1-\nu^2}
+\begin{bmatrix}
+1&\nu&0\\
+\nu&1&0\\
+0&0&\frac{1-\nu}{2}
+\end{bmatrix}
+\begin{Bmatrix}
+\varepsilon_x\\
+\varepsilon_y\\
+\gamma_{xy}
+\end{Bmatrix}
+}
+\]
+\textbf{Out of plane strain}\\
+\hl{Even though the out of plane stresses are zero, the material can still deform in the out of plane direction due to the Poisson effect.} The out of plane strain is given by:
+\[
+\boxed{\varepsilon_z=-\frac{\nu}{E}(\sigma_x+\sigma_y)}
+\]
+Alternatively, in terms of the in-plane strains:
+\[
+\boxed{\varepsilon_z=-\frac{\nu}{1-\nu}(\varepsilon_x+\varepsilon_y)}
+\]
+Since both shear stresses are zero ($\gamma_{xz}=\frac{\tau_{xz}}{G}, \, \gamma_{yz}=\frac{\tau_{yz}}{G}$),
+\[
+\gamma_{xz}=\gamma_{yz}=0
+\]
+\textit{The intuition is that since there are no stresses in the out of plane direction to constrain its deformation, the body is free to deform out of plane!}
+\subsection*{Plane Strain}
+Plane strain is appropriate for \hl{bodies in which out of plane deformation is constrained or negligible.} 
 
+For example, a long prismatic body subjected to constant transverse loading along its longitudinal axis, with longitudinal deformation constrained. (Or from HW3, where a rigid cylinder prevents the lateral expansion of a rubber cylinder under axial compression.)
+\img[0.7]{plane strain.png}
+For the long prismatic body example, the in-plane displacement components are assumed to be independent
+of $z$:
+\[
+u=u(x,y),\qquad v=v(x,y),\qquad w=0
+\]
+Substituting into the strain-displacement relations:
+\[
+\boxed{\varepsilon_z=\gamma_{xz}=\gamma_{yz}=0}
+\]
+\textbf{Simplification of the constitutive relations}\\
+Substituting $\varepsilon_z=0$ in the 3D generalized Hooke's law gives:
+\[
+\varepsilon_z=\frac{1}{E}[\sigma_z-\nu(\sigma_x+\sigma_y)]
+\quad\rightarrow\quad
+\sigma_z=\nu(\sigma_x+\sigma_y)
+\]
+Substitute this expression into the equation for \(\varepsilon_x\):
+\[
+\varepsilon_x=\frac{1}{E}[\sigma_x-\nu(\sigma_y+\sigma_z)]
+=\frac{1+\nu}{E}[(1-\nu)\sigma_x-\nu\sigma_y]
+\]
+Repeating this for the other strain components gives the following compliance relationships for plane strain:
+
+Compliance matrix $[S]$:
+\[
+\boxed{
+\begin{Bmatrix}
+\varepsilon_x\\
+\varepsilon_y\\
+\gamma_{xy}
+\end{Bmatrix}
+=
+\frac{1+\nu}{E}
+\begin{bmatrix}
+1-\nu&-\nu&0\\
+-\nu&1-\nu&0\\
+0&0&2
+\end{bmatrix}
+\begin{Bmatrix}
+\sigma_x\\
+\sigma_y\\
+\tau_{xy}
+\end{Bmatrix}
+}
+\]
+Stiffness matrix $[C]$:\\
+\[
+\boxed{
+\begin{Bmatrix}
+\sigma_x\\
+\sigma_y\\
+\tau_{xy}
+\end{Bmatrix}
+=
+\frac{E}{(1+\nu)(1-2\nu)}
+\begin{bmatrix}
+1-\nu&\nu&0\\
+\nu&1-\nu&0\\
+0&0&\frac{1-2\nu}{2}
+\end{bmatrix}
+\begin{Bmatrix}
+\varepsilon_x\\
+\varepsilon_y\\
+\gamma_{xy}
+\end{Bmatrix}
+}
+\]
+Alternatively, using the Lamé constants:
+\[
+[C]=
+\begin{bmatrix}
+\lambda+2G&\lambda&0\\
+\lambda&\lambda+2G&0\\
+0&0&G
+\end{bmatrix}
+\]
+\textbf{Out of plane stress}\\
+\hl{Even though the out of plane strains are zero, a normal stress develops in the out of plane direction to prevent deformation.} The out of plane stress is given by:
+\[
+\boxed{\sigma_z=\nu(\sigma_x+\sigma_y)}
+\]
+Alternatively,
+\[
+\boxed{\sigma_z=\lambda(\varepsilon_x+\varepsilon_y)}
+\]
+Similarly, since both out of plane shear strains are zero, the out of plane shear stresses are also zero:
+\[
+\tau_{xz}=\tau_{yz}=0
+\]
+\textit{Intuitively, an out of plane stress develops to counteract the Poisson deformation/expansion that would otherwise occur.}
+\begin{notebox}[Why the constitutive relations are different for plane stress and plane strain]
+We cannot simply delete the out of plane rows and columns of the 3D constitutive matrices to obtain the 2D constitutive matrices, since the normal stresses and strains are coupled through the Poisson effect.\\\\
+Instead, we must substitute the zero stress or strain components into the 3D matrices.
+\end{notebox}
 \phantomsection
 \begin{center}
     {\large\bfseries Part III: Analytical Solutions to Elasticity Problems\par}
 \end{center}
 \addcontentsline{toc}{part}{Part III: Analytical Solutions to Elasticity Problems}
+Having established the governing equations of elasticity in Part II, we will now develop mathematical methods for solving them.
+
+Rather than directly solving multiple coupled PDEs, we seek mathematical substitutions and simplifications that reduce the complexity of the problem.
 \section*{\fbox{\parbox{0.95\linewidth}{3.1 Airy’s Stress Function and the Biharmonic Equation}}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 3.6}}
+{\small\textit{Ugural and Fenster 3.6}}\\
 \addcontentsline{toc}{section}{3.1 Airy’s Stress Function and the Biharmonic Equation}
+Even after reducing a 3D elasticity problem to a 2D plane stress or plane strain problem, we may still need to solve three coupled PDEs:
+\begin{itemize}
+    \item Stress equilibrium: 2 equations
+    \item Strain compatibility: 1 equation
+\end{itemize}
+The Airy stress function (ASF) reduces these three governing PDEs \textit{to a single PDE involving a scalar function $\Phi(x,y)$}.
+\img[0.66]{asf overview.png}
+\newpage
+\hl{For the following formulation, we make the following assumptions:}
+\begin{itemize}
+    \item Homogeneous, isotropic, linear elastic material.
+    \item Infinitesimal strains and displacement gradients.
+    \item Two-dimensional problem (plane stress or plane strain).
+    \item Negligible body forces ($\vec{F}=\vec{0}$).
+    \item Static equilibrium (negligible acceleration).
+\end{itemize}
+\subsection*{Definition of the Airy Stress Function}
+Recall the 2D stress equilibrium equations with negligible body forces:
+\[
+\frac{\partial\sigma_x}{\partial x}
++\frac{\partial\tau_{xy}}{\partial y}=0
+\]
+\[
+\frac{\partial\sigma_y}{\partial y}
++\frac{\partial\tau_{xy}}{\partial x}=0
+\]
+Define a scalar function \(\Phi(x,y)\) such that
+\[
+\boxed{
+\sigma_x=\frac{\partial^2\Phi}{\partial y^2},
+\quad
+\sigma_y=\frac{\partial^2\Phi}{\partial x^2},
+\quad
+\tau_{xy}=-\frac{\partial^2\Phi}{\partial x\partial y}
+}
+\]
+\hl{By definition, the airy stress function is built off of the stress equilibrium condition, thus ANY airy stress function will satisfy equilibrium.}
 
+We can verify that the stress equilibrium equations are automatically satisfied by substituting the ASF definitions:
+\[
+\frac{\partial\sigma_x}{\partial x}
++\frac{\partial\tau_{xy}}{\partial y}
+=
+\frac{\partial^3\Phi}{\partial x\partial y^2}
+-\frac{\partial^3\Phi}{\partial y\partial x\partial y}
+=0
+\]
+\[
+\frac{\partial\sigma_y}{\partial y}
++\frac{\partial\tau_{xy}}{\partial x}
+=
+\frac{\partial^3\Phi}{\partial y\partial x^2}
+-\frac{\partial^3\Phi}{\partial x^2\partial y}
+=0
+\]
+Since the order of partial differentiation is interchangeable for sufficiently smooth functions, both equilibrium equations are automatically satisfied.
 
+However, the stress function must also satisfy compatibility and any boundary conditions.
+\subsection*{Compatibility Equation in terms of stresses}
+Recall the 2D strain compatibility equation:
+\[
+\frac{\partial^2\varepsilon_x}{\partial y^2}
++\frac{\partial^2\varepsilon_y}{\partial x^2}
+=\frac{\partial^2\gamma_{xy}}{\partial x\partial y}
+\]
+For plane stress, the constitutive equations are
+\[
+\varepsilon_x=\frac{\sigma_x-\nu\sigma_y}{E},
+\qquad
+\varepsilon_y=\frac{\sigma_y-\nu\sigma_x}{E},\qquad
+\gamma_{xy}=\frac{\tau_{xy}}{G}
+=\frac{2(1+\nu)}{E}\tau_{xy}
+\]
+Substituting into the compatibility equation and canceling \(E\):
+\[
+\frac{\partial^2\sigma_x}{\partial y^2}
++\frac{\partial^2\sigma_y}{\partial x^2} -\nu\left(
+\frac{\partial^2\sigma_y}{\partial y^2}
++\frac{\partial^2\sigma_x}{\partial x^2}
+\right)
+=2(1+\nu)\frac{\partial^2\tau_{xy}}{\partial x\partial y}
+\]
+Next, differentiating the 2D stress equilibrium equations with respect to \(x\) and \(y\) respectively and adding them together gives:
+\[
+\frac{\partial^2\sigma_x}{\partial x^2}
++\frac{\partial^2\sigma_y}{\partial y^2}
+=-2\frac{\partial^2\tau_{xy}}{\partial x\partial y}
+\]
+Substituting this relationship into the compatibility equation and simplifying:
+\[
+\frac{\partial^2\sigma_x}{\partial y^2}
++\frac{\partial^2\sigma_y}{\partial x^2}
++\frac{\partial^2\sigma_x}{\partial x^2}
++\frac{\partial^2\sigma_y}{\partial y^2}=0
+\]
+Rearranging gives the \textit{compatibility equation in terms of stresses}:
+\[
+\boxed{
+\left(\frac{\partial^2}{\partial x^2}
++\frac{\partial^2}{\partial y^2}\right)
+(\sigma_x+\sigma_y)=0
+}
+\]
+Or, using the Laplacian operator:
+\[
+\boxed{\nabla^2(\sigma_x+\sigma_y)=0}
+\]
+\subsection*{Derivation of the Biharmonic Equation}
+Substituting the Airy stress function definitions into the stress compatibility equation:
+\[
+\nabla^2(\sigma_x+\sigma_y)=0
+\quad\rightarrow\quad
+\nabla^2\left(
+\frac{\partial^2\Phi}{\partial y^2}
++\frac{\partial^2\Phi}{\partial x^2}
+\right)=0
+\]
+Recognizing the expression inside the parentheses as another Laplacian:
+\[
+\nabla^2(\nabla^2\Phi)=0
+\]
+Thus, we obtain the biharmonic equation:
+\[
+\boxed{\nabla^4\Phi=0}
+\]
+Expanding in Cartesian coordinates:
+\[
+\boxed{
+\frac{\partial^4\Phi}{\partial x^4}
++2\frac{\partial^4\Phi}{\partial x^2\partial y^2}
++\frac{\partial^4\Phi}{\partial y^4}=0
+}
+\]
+\subsection*{General Problem-Solving Approach using the ASF}
+\begin{enumerate}
+    \item Propose an ASF \(\Phi(x,y)\) using the expected stress distributions from MechMat principles, geometry, and loading conditions.
+    \item Enforce compatibility by substituting the proposed ASF into the biharmonic equation and determining constraints on the unknown coefficients.
+    \item Obtain the stress fields by differentiating the ASF according to its definition.
+    \item Apply stress boundary conditions and/or resultant force/moment conditions to determine any remaining unknown coefficients of the ASF.
+    \item Recover the strain and displacement fields using the constitutive and strain-displacement relations.
+\end{enumerate}
+The key equations for the Airy stress function method are:
+\[
+\boxed{
+\sigma_x=\frac{\partial^2\Phi}{\partial y^2},
+\quad
+\sigma_y=\frac{\partial^2\Phi}{\partial x^2},
+\quad
+\tau_{xy}=-\frac{\partial^2\Phi}{\partial x\partial y}
+}
+\]
+\[
+\boxed{
+\nabla^4\Phi=
+\frac{\partial^4\Phi}{\partial x^4}
++2\frac{\partial^4\Phi}{\partial x^2\partial y^2}
++\frac{\partial^4\Phi}{\partial y^4}=0
+}
+\]
+\textit{Mathematically, the biharmonic equation admits infinitely
+many possible Airy stress functions $\Phi(x,y)$. Therefore, we
+typically assume a suitable form of $\Phi(x,y)$ based on elementary
+Mechanics of Materials models and determine its unknown coefficients using the boundary conditions.}
+
+\hl{Refer to HW 4 for an example on how to use the Airy stress function to solve a 2D elasticity problem.}
 \section*{\fbox{3.2 Solutions in Cartesian Coordinates}}
 \vspace{-0.5em}
 {\small\textit{Ugural and Fenster 3.7, 5.4}}
 \addcontentsline{toc}{section}{3.2 Solutions in Cartesian Coordinates}
+\subsection*{General Approach}
+For problems involving rectangular geometries, such as beams and plates, we typically assume a polynomial Airy stress function \(\Phi(x,y)\) with unknown coefficients.
 
+\textbf{Step 1: use MechMat to predict the stress distributions}\\
+Determine the internal force resultants through static equilibrium:
+\[
+P(x),\qquad V(x),\qquad M(x)
+\]
+Recall the elementary stress distributions for a beam cross-section:
+\[
+\sigma_x=\frac{P}{A}-\frac{My}{I},
+\qquad
+\tau_{xy}=\frac{VQ}{It}
+\]
+These provide insight into the expected dependence of stress on \(x\) and \(y\).
 
+\textbf{Step 2: Assume a form for the Airy stress function}\\
+Choose polynomial terms that produce the expected stress distributions upon differentiation according to the Airy stress function definitions:
+\[
+\sigma_x=\frac{\partial^2\Phi}{\partial y^2},
+\quad
+\sigma_y=\frac{\partial^2\Phi}{\partial x^2},
+\quad
+\tau_{xy}=-\frac{\partial^2\Phi}{\partial x\partial y}
+\]
+For example:
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabular}{lc}
+\hline
+\textbf{Expected stress dependence} & \textbf{Possible ASF term}\\
+\hline
+$\sigma_x\propto y$    & $ay^3$\\
+$\sigma_x\propto xy$   & $axy^3$\\
+$\sigma_x\propto x^2y$ & $ax^2y^3$\\
+Constant $\sigma_y$    & $ax^2$\\
+Constant $\tau_{xy}$   & $axy$\\
+$\tau_{xy}\propto y^2$ & $axy^3$\\
+\hline
+\end{tabular}
+\end{center}
+\textit{These are starting candidate terms, not necessarily complete solutions. Additional terms may be needed to satisfy compatibility and boundary conditions.}
+
+\textbf{Step 3: Enforce compatibility}\\
+Substitute the proposed ASF into the biharmonic equation:
+\[
+\frac{\partial^4\Phi}{\partial x^4}
++2\frac{\partial^4\Phi}{\partial x^2\partial y^2}
++\frac{\partial^4\Phi}{\partial y^4}=0
+\]
+Group terms with the same powers of \(x\) and \(y\), and set their combined coefficients equal to zero to obtain constraints on the unknown ASF coefficients.
+
+\textbf{Step 4: Determine the stress fields and apply boundary conditions}\\
+Use the applied tractions and traction-free surfaces to establish further relationships between the coefficients.
+
+\textbf{Step 5: Apply known resultant loads}\\
+To determine any remaining unknown coefficients, apply the known internal force resultants.
+
+For example, for a rectangular beam with height $2h$ and thickness $t$:
+\[
+P(x)=t\int_{-h}^{h}\sigma_x(x,y)\,dy
+\]
+\[
+V(x)=t\int_{-h}^{h}\tau_{xy}(x,y)\,dy
+\]
+\[
+M(x)=-t\int_{-h}^{h}y\sigma_x(x,y)\,dy
+\]
+\begin{examplebox}[HW4: Uniformly loaded cantilever beam]
+\img[0.5]{hw4.png}
+From MechMat, a uniformly distributed load produces
+\[
+V(x)\propto x,\qquad M(x)\propto x^2
+\]
+Recall the flexure formula for normal stress due to bending:
+\[
+\sigma_x=\frac{-M(x)y}{I}
+\]
+Since $I$ is constant throughout the beam and $M(x)\propto x^2$,
+we expect
+\[
+\boxed{\sigma_x\propto x^2y}
+\]
+Similarly, recall the transverse shear stress formula:
+\[
+\tau_{xy}=\frac{V(x)Q(y)}{It}
+\]
+For a rectangular cross-section of height $2h$ and thickness $t$,
+the first moment of area is
+\[
+Q(y)=\int_y^h ty'\,dy'=\frac{t}{2}(h^2-y^2)
+\]
+Since $V(x)\propto x$, we expect
+\[
+\boxed{\tau_{xy}\propto x(h^2-y^2)}
+\]
+These expected stress distributions serve as a starting point
+for constructing a suitable Airy stress function $\Phi(x,y)$.\\\\
+The proposed ASF in HW4 was
+\[
+\Phi=ax^2+bx^2y+cy^3+dy^5+ex^2y^3
+\]
+Differentiating:
+\[
+\begin{aligned}
+\sigma_x&=6cy+20dy^3+6ex^2y\\
+\sigma_y&=2a+2by+2ey^3\\
+\tau_{xy}&=-2bx-6exy^2
+\end{aligned}
+\]
+\newpage
+The resulting constraints are:
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabular}{ll}
+\hline
+\textbf{Condition} & \textbf{Equation}\\
+\hline
+Biharmonic equation & $5d+e=0$\\
+$\sigma_y(x,h)=0$ & $a+bh+eh^3=0$\\
+$\sigma_y(x,-h)=-p/t$ & $a-bh-eh^3=-p/(2t)$\\
+$\tau_{xy}(x,\pm h)=0$ & $b+3eh^2=0$\\
+$M(0)=0$ & $c+2dh^2=0$\\
+\hline
+\end{tabular}
+\end{center}
+Five independent equations for five unknown coefficients.\\\\
+\textit{Use MechMat to guide the choice of ASF. If the assumed ASF cannot satisfy the exact boundary conditions, then resultant conditions may be used to determine an approximate solution.}
+\end{examplebox}
 \section*{\fbox{3.3 Solutions in Polar Coordinates}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 3.9}}
+{\small\textit{Ugural and Fenster 3.9}}\\
 \addcontentsline{toc}{section}{3.3 Solutions in Polar Coordinates}
-
-
+The approach is essentially identical to solving elasticity problems in Cartesian coordinates. However, polar coordinates are more convenient for geometries with circular boundaries, such as holes, cylinders and curved surfaces.
+\subsection*{Governing Equations}
+Define the Airy stress function in polar coordinates:
+\[
+\Phi=\Phi(r,\theta)
+\]
+The corresponding stress components are
+\[
+\boxed{
+\begin{aligned}
+\sigma_r&=\frac{1}{r}\frac{\partial\Phi}{\partial r}
++\frac{1}{r^2}\frac{\partial^2\Phi}{\partial\theta^2}\\[6pt]
+\sigma_\theta&=\frac{\partial^2\Phi}{\partial r^2}\\[6pt]
+\tau_{r\theta}&=-\frac{\partial}{\partial r}
+\left(\frac{1}{r}\frac{\partial\Phi}{\partial\theta}\right)
+\end{aligned}
+}
+\]
+The biharmonic equation remains
+\[
+\boxed{\nabla^4\Phi=\nabla^2(\nabla^2\Phi)=0}
+\]
+However, the Laplacian operator in polar coordinates is
+\[
+\boxed{
+\nabla^2=\frac{\partial^2}{\partial r^2}
++\frac{1}{r}\frac{\partial}{\partial r}
++\frac{1}{r^2}\frac{\partial^2}{\partial\theta^2}
+}
+\]
+The assumptions and general problem-solving approach are the same as in Cartesian coordinates.
+\begin{examplebox}[HW4: Circular hole in a large plate]
+\img[0.8]{hw4 hole.png}
+\textbf{Boundary Conditions at the Hole}\\
+The hole surface is traction-free, so the stress boundary conditions are:
+\[
+\boxed{\sigma_r(a,\theta)=\tau_{r\theta}(a,\theta)=0}
+\]
+Note that \(\sigma_\theta\) does not have to vanish.\\\\
+\textbf{Far-field conditions}\\
+Far away from the hole, its influence becomes negligible and the stress field approaches uniform uniaxial tension:
+\[
+\sigma_x=\sigma_0,\qquad\sigma_y=\tau_{xy}=0
+\]
+Transforming this into polar coordinates:
+\[
+\begin{aligned}
+\sigma_r&=\frac{\sigma_0}{2}(1+\cos2\theta)\\
+\sigma_\theta&=\frac{\sigma_0}{2}(1-\cos2\theta)\\
+\tau_{r\theta}&=-\frac{\sigma_0}{2}\sin2\theta
+\end{aligned}
+\]
+Based on this angular dependence, the proposed ASF takes the form
+\[
+\Phi=f_1(r)+f_2(r)\cos2\theta
+\]
+The biharmonic equation and boundary conditions are then used to determine the unknown functions.\\\\
+\textbf{Resulting stress fields (Kirsch solution)}\\
+Without going into the details of the derivation, the resulting stress fields are:
+\[
+\boxed{
+\sigma_r=\frac{\sigma_0}{2}\bigg[
+1-\frac{a^2}{r^2}
++\left(1-\frac{4a^2}{r^2}
++\frac{3a^4}{r^4}\right)\cos2\theta
+\bigg]
+}
+\]
+\[
+\boxed{
+\sigma_\theta=\frac{\sigma_0}{2}
+\left[
+1+\frac{a^2}{r^2}
+-\left(1+\frac{3a^4}{r^4}\right)\cos2\theta
+\right]
+}
+\]
+\[
+\boxed{
+\tau_{r\theta}=-\frac{\sigma_0}{2}
+\left(1+\frac{2a^2}{r^2}-\frac{3a^4}{r^4}\right)
+\sin2\theta
+}
+\]
+\end{examplebox}
 \section*{\fbox{3.4 Principle of Superposition}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 2.2.1}}
+{\small\textit{Ugural and Fenster 2.2.1}}\\
 \addcontentsline{toc}{section}{3.4 Principle of Superposition}
+Superposition allows us to replace a complex loading configuration with multiple simpler loading configurations and combine their individual solutions.
 
+We can apply superposition when:
+\begin{itemize}
+    \item The material is linear elastic.
+    \item Deformations are small.
+    \item Governing equations and boundary conditions are linear.
+\end{itemize}
+\subsection*{Superposition of elasticity solutions}
+Since the biharmonic equation is a linear PDE, if
+\[
+\nabla^4\Phi_1=0,\qquad
+\nabla^4\Phi_2=0
+\]
+then
+\[
+\boxed{\Phi=\Phi_1+\Phi_2}
+\]
+also satisfies the biharmonic equation:
+\[
+\nabla^4(\Phi_1+\Phi_2)=0
+\]
+Since the stress components are linear derivatives of the ASF, their contributions can also be superimposed:
+\[
+\boxed{[\tau]=[\tau]_1+[\tau]_2}
+\]
+Similarly,
+\[
+[\varepsilon]=[\varepsilon]_1+[\varepsilon]_2
+\]
+\[
+\vec u=\vec u_1+\vec u_2
+\]
+The combined solution must satisfy the boundary conditions of the original problem.
 
-\phantomsection
-\begin{center}
-    {\large\bfseries Part IV: Numerical Methods: Finite Element Analysis\par}
-\end{center}
-\addcontentsline{toc}{part}{Part IV: Numerical Methods: Finite Element Analysis}
-\section*{\fbox{\parbox{0.95\linewidth}{4.1 Fundamentals of the Finite Element Method}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 7.6--7.7}}
-\addcontentsline{toc}{section}{4.1 Fundamentals of the Finite Element Method}
-\section*{\fbox{\parbox{0.95\linewidth}{4.2 Discretization, Shape Functions, and Element Formulation}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 7.12--7.14}}
-\addcontentsline{toc}{section}{4.2 Discretization, Shape Functions, and Element Formulation}
+\begin{notebox}[HW4: Hole in a plate]
+The resulting stresses in polar coordinates are given by superposition of a uniform axial stress field and a correction stress field that cancels the traction along the inner surface of the hole.
+\end{notebox}
 
-\section*{\fbox{\parbox{0.95\linewidth}{4.3 Stiffness Matrices, Assembly, and Boundary Conditions}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 7.7--7.13}}
-\addcontentsline{toc}{section}{4.3 Stiffness Matrices, Assembly, and Boundary Conditions}
-\section*{\fbox{\parbox{0.95\linewidth}{4.4 Displacement, Strain, and Stress Recovery}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 7.12--7.14}}
-\addcontentsline{toc}{section}{4.4 Displacement, Strain, and Stress Recovery}
-
-\section*{\fbox{\parbox{0.95\linewidth}{4.5 Visualization and Interpretation of Stress Contours}}}
-\addcontentsline{toc}{section}{4.5 Visualization and Interpretation of Stress Contours}
-
-\section*{\fbox{\parbox{0.95\linewidth}{4.6 Finite Element Modeling and Analytical Validation}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 7.15--7.16}}
-\addcontentsline{toc}{section}{4.6 Finite Element Modeling and Analytical Validation}
-
+\newpage
 \phantomsection
 \begin{center}
     {\large\bfseries Part V: Applications of Stress Analysis and Elasticity\par}
 \end{center}
 \addcontentsline{toc}{part}{Part V: Applications of Stress Analysis and Elasticity}
-\section*{\fbox{5.1 Stress Concentrations}}
+\section*{\fbox{5.1 Advanced Beam Bending}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster 3.10--3.12}}
-\addcontentsline{toc}{section}{5.1 Stress Concentrations}
+{\small\textit{Ugural and Fenster 5.1--5.8}}
+\addcontentsline{toc}{section}{5.1 Advanced Beam Bending}
+\subsection*{Comparison of MechMat and Elasticity Approaches}
+Recall the elementary beam bending equations from MechMat:
+\[
+\boxed{\sigma_x=-\frac{My}{I},\qquad\tau_{xy}=\frac{VQ}{It}}
+\]
+For a rectangular cross-section of depth \(2h\) and thickness \(t\):
+\[
+I=\frac{2}{3}th^3,\qquad
+\tau_{xy}=\frac{3V}{4th}\left(1-\frac{y^2}{h^2}\right)
+\]
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabular}{p{0.45\textwidth} p{0.45\textwidth}}
+\hline
+\textbf{Mechanics of Materials} & \textbf{Method of Elasticity}\\
+\hline
+
+Assumes a deformation mode (e.g. plane sections remain plane). &
+Does not prescribe a particular beam deformation mode.\\
+
+Uses resultant forces and moments. &
+Enforces local stress equilibrium, compatibility, and boundary conditions.\\
+
+Neglects transverse normal stress and shear deformation in elementary bending. &
+Accounts for transverse normal stress and shear deformation.\\
+
+Simpler and generally sufficient for slender beams. &
+More suitable for complex geometries and loading conditions.\\
+
+\hline
+\end{tabular}
+\end{center}
+\subsection*{Limitations of the elementary beam model}
+There are two main cases where the MechMat beam bending solution becomes less accurate:
+
+\textbf{Case 1: Deep Beams (with small length to depth ratio)}
+\img[0.7]{deep beam.png}
+As the length to depth ratio decreases, \textit{shear deformation and transverse normal stress} become more significant, and the elementary beam bending solution becomes less accurate.
+
+From the elasticity solution for a rectangular cantilever
+beam subjected to a concentrated tip load $P$ (U\&F Eq. 5.24),
+the total tip deflection is
+\[
+\boxed{
+\delta=
+\underbrace{\frac{PL^3}{3EI}}_{\text{Bending}}
++\underbrace{\frac{3PL}{2GA}}_{\text{Shear}}
+}
+\]
+Taking the ratio of the two contributions:
+\[
+\frac{\delta_{\text{shear}}}{\delta_{\text{bending}}}
+=\frac{3(1+\nu)}{4}\left(\frac{2h}{L}\right)^2
+\]
+Thus, as \(L/(2h)\) increases, shear deformation becomes negligible.
+
+\textbf{Case 2: Regions near applied loads and supports}\\
+According to \textbf{Saint-Vernant's Principle,} different traction distributions with equivalent resultant forces and moments produce approximately the same stress fields sufficiently far away from the loading region.
+
+Therefore, elementary beam solutions are generally accurate far away from concentrated loads and supports but may poorly represent local stresses near these regions.
+\subsection*{Effect of Beam Width: Plane Stress vs. Plane Strain}
+Beam slenderness and beam width are two separate considerations:
+\begin{itemize}
+    \item $L/(2h)$ determines whether shear deformation is negligible
+    relative to bending deformation.
+    \item $t/(2h)$ determines whether plane stress or plane strain
+    is an appropriate approximation.
+\end{itemize}
+\img[0.4]{beam width.png}
+Where: $L$ = beam length, $2h$ = beam height in the bending plane, $t$ = width of the beam in the out-of-plane direction.
+
+Recall the generalized Hooke's law:
+\[
+\varepsilon_x=\frac{1}{E}
+[\sigma_x-\nu(\sigma_y+\sigma_z)]
+\]
+
+\textbf{Narrow beam ($t\ll 2h$): Plane stress}\\
+The material is free to deform in the out-of-plane direction
+due to the Poisson effect.
+\[
+\sigma_z=0,\qquad \varepsilon_z\neq 0
+\]
+The constitutive relation for plane stress is
+\[
+\varepsilon_x=\frac{1}{E}(\sigma_x-\nu\sigma_y)
+\]
+For pure bending ($\sigma_y=0$), this reduces to
+\[
+\sigma_x=E\varepsilon_x
+\]
+
+\textbf{Very wide beam ($t\gg 2h$): Plane strain}\\
+Out-of-plane deformation in the interior is restricted by the
+surrounding material.
+\[
+\varepsilon_z\approx 0,\qquad
+\sigma_z=\nu(\sigma_x+\sigma_y)
+\]
+The constitutive relation for plane strain is
+\[
+\varepsilon_x=\frac{1+\nu}{E}
+[(1-\nu)\sigma_x-\nu\sigma_y]
+\]
+For pure bending ($\sigma_y=0$), this reduces to
+\[
+\varepsilon_x=\frac{1-\nu^2}{E}\sigma_x
+\]
+Thus,
+\[
+\sigma_x=\frac{E}{1-\nu^2}\varepsilon_x
+\]
+Consequently, for the same cross-sectional moment of inertia $I$,
+the effective bending rigidity increases from
+\[
+\boxed{
+\underbrace{EI}_{\text{Plane stress}}
+\quad\longrightarrow\quad
+\underbrace{\frac{EI}{1-\nu^2}}_{\text{Plane strain}}
+}
+\]
+Basically, even though the in plane stress distribution and material properties are the same, the resulting strains can differ depending on the beam geometry.
 \section*{\fbox{\parbox{0.95\linewidth}{5.2 Contact Mechanics and Hertzian Contact Stresses}}}
 \vspace{-0.5em}
 {\small\textit{Ugural and Fenster 3.13--3.16}}
 \addcontentsline{toc}{section}{5.2 Contact Mechanics and Hertzian Contact Stresses}
-\section*{\fbox{\parbox{0.95\linewidth}{5.3 Advanced Beam Bending: Exact and Approximate Solutions}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 5.1--5.8}}
-\addcontentsline{toc}{section}{5.3 Advanced Beam Bending: Exact and Approximate Solutions}
-\section*{\fbox{5.4 Unsymmetrical Bending}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 5.3}}
-\addcontentsline{toc}{section}{5.4 Unsymmetrical Bending}
+When two curved bodies are pressed together, elastic deformation causes the theoretical point or line of contact to become a finite contact area.
 
-\section*{\fbox{5.5 Curved Beam Bending}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 5.13--5.16}}
-\addcontentsline{toc}{section}{5.5 Curved Beam Bending}
-\section*{\fbox{5.6 Shear Center}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 5.10}}
-\addcontentsline{toc}{section}{5.6 Shear Center}
-\section*{\fbox{5.7 Bending of Thin Plates}}
+Hertzian contact theory determines the size of this contact area, the corresponding pressure distribution and the stresses within the bodies.
+\newpage
+Assumptions:
+\begin{itemize}
+    \item Homogeneous, isotropic, linear elastic materials.
+    \item Smooth, frictionless contact surfaces
+    \item Small deformations
+    \item Contact dimensions small relative to the dimensions of the bodies
+    \item Loading is normal to the contact surface
+\end{itemize}
+\subsection*{Identification of contact geometry}
+\textbf{Circular Contact Area}\\
+Circular contact area: $\pi a^2$
+\img[1]{two spheres.png}
+\textbf{Rectangular Contact Area}\\
+Rectangular contact area: $2aL$
+\img[0.9]{two cylinders.png}
+\textbf{Elliptical Contact Area (General Contact)}\\
+Elliptical contact area: $\pi ab$
+\img[0.7]{general contact.png}
+Examples of general contact:
+\img[0.8]{general ex.png}
+\subsection*{Solving Contact Stresses}
+Define the combined material parameter:
+\[
+\boxed{
+K=\frac{1-\nu_1^2}{E_1}+\frac{1-\nu_2^2}{E_2}
+}
+\]
+Define the combined curvature:
+\[
+\boxed{\kappa=\frac{1}{r_1}+\frac{1}{r_2}}
+\]
+\hl{Use positive radii for convex surfaces, negative radii for concave surfaces, and \mbox{\(r=\infty\)} for flat surfaces.}
+
+\textbf{Spherical Contact}\\
+The contact area is circular with radius \(a\).
+\[
+\boxed{a=\left(\frac{3FK}{4\kappa}\right)^{1/3}}
+\]
+\[
+\boxed{A_c=\pi a^2}
+\]
+Maximum contact pressure:
+\[
+\boxed{p_0=\frac{3F}{2\pi a^2}}
+\]
+Relative deflection:
+\[
+\boxed{\delta=a^2\kappa}
+\]
+
+\textbf{Parallel Cylindrical Contact}\\
+The contact area is rectangular with half-width \(a\) and contact length \(L\).
+\[
+\boxed{a=\sqrt{\frac{4FK}{\pi L\kappa}}}
+\]
+\[
+\boxed{A_c=2aL}
+\]
+Maximum contact pressure:
+\[
+\boxed{p_0=\frac{2F}{\pi aL}}
+\]
+For deflection, refer to Table 3.2 for the applicable geometry.
+\newpage
+Simplified equations for \(\nu_1=\nu_2\approx0.3\)
+\img[1]{table 3.2.png}
+\newpage
+\textbf{General Elliptical Contact}\\
+Applicable to general curved surfaces, such as perpendicular cylinders and a wheel on a crowned rail.
+
+Each body has two principal radii of curvature:
+\[
+r_1,r_1',\qquad r_2,r_2'
+\]
+
+Let \(\theta\) denote the angle between their corresponding principal curvature planes.
+
+Calculate the parameters:
+\[
+\boxed{m=\frac{4}{\frac1{r_1}+\frac1{r_1'}+\frac1{r_2}+\frac1{r_2'}}}
+\]
+For identical materials:
+\[
+\boxed{n=\frac{4E}{3(1-\nu^2)}}
+\]
+\[
+A=\frac2m
+\]
+\[
+k_1=\frac1{r_1}-\frac1{r_1'},\qquad
+k_2=\frac1{r_2}-\frac1{r_2'}
+\]
+\[
+B=\frac12\sqrt{k_1^2+k_2^2+2k_1k_2\cos2\theta}
+\]
+Determine the coefficients \(c_a,c_b\) from U\&F Table 3.3, using
+\[
+\boxed{\alpha=\cos^{-1}\left(\frac BA\right)}
+\]
+\img[0.4]{table 3.3.png}
+Calculate the contact dimensions and pressure:
+\[
+\boxed{
+a=c_a\sqrt[3]{\frac{Fm}{n}},\qquad
+b=c_b\sqrt[3]{\frac{Fm}{n}}
+}
+\]
+\[
+\boxed{A_c=\pi ab,\qquad p_0=\frac{3F}{2\pi ab}}
+\]
+\begin{notebox}[Special case: Perpendicular Cylinders]
+From HW5, problem 2, the equations simplify.\\\\
+For \(r_1'=r_2'=\infty\) and \(\theta=90^\circ\):
+\[
+m=\frac{4}{1/r_1+1/r_2}
+\]
+\[
+\alpha=\cos^{-1}
+\left(\frac{|1/r_1-1/r_2|}{1/r_1+1/r_2}\right)
+\]
+The remaining procedure is unchanged.
+\end{notebox}
+\subsection*{Contact Stress Distribution}
+\textit{From U\&F 3.15}\\
+After determining \(a\) and \(p_0\), we can calculate the principal stresses along the loading axis at depth \(z\) beneath the contact surface.
+
+\textbf{Spherical Contact}
+\[
+\boxed{
+\sigma_x=\sigma_y=-p_0
+\left[
+\left(1-\frac za\tan^{-1}\frac az\right)(1+\nu)
+-\frac{1}{2[1+(z/a)^2]}
+\right]
+}
+\]
+\[
+\boxed{\sigma_z=-\frac{p_0}{1+(z/a)^2}}
+\]
+\textbf{Parallel Cylindrical Contact}
+\[
+\boxed{
+\sigma_x=-2\nu p_0
+\left[\sqrt{1+\left(\frac za\right)^2}-\frac za\right]
+}
+\]
+\[
+\boxed{
+\sigma_y=-p_0
+\left[
+\frac{1+2(z/a)^2}{\sqrt{1+(z/a)^2}}-\frac{2z}{a}
+\right]
+}
+\]
+\[
+\boxed{\sigma_z=-\frac{p_0}{\sqrt{1+(z/a)^2}}}
+\]
+\textbf{Max Shear Stress}\\
+Since \(x,y,z\) are principal directions along the loading axis:
+\[
+\boxed{\tau_{\max}=
+\frac{\max(\sigma_x,\sigma_y,\sigma_z)
+-\min(\sigma_x,\sigma_y,\sigma_z)}{2}}
+\]
+This follows the Mohr's circle relationship for principal stresses and maximum shear stress.
+\section*{\fbox{5.3 Bending of Thin Plates}}
 \vspace{-0.5em}
 {\small\textit{Ugural and Fenster Ch. 13, Part A}}
-\addcontentsline{toc}{section}{5.7 Bending of Thin Plates}
-\section*{\fbox{5.8 Torsion of Prismatic Bars and Tubes}}
+\addcontentsline{toc}{section}{5.3 Bending of Thin Plates}
+
+Thin plate theory is essentially an extension of slender beam bending to two dimensions, where normal stresses and strains in both the \(x\) and \(y\) directions are important.
+
+Define \(w(x,y)\) as the transverse displacement of the plate, \(p(x,y)\) as the applied transverse pressure, and \(z=0\) as the midsurface.
+
+\textbf{Assumptions}
+\begin{itemize}
+    \item Thin plate: length and width $\gg$ thickness $t$
+    \item Homogeneous, isotropic, linear elastic material
+    \item Small strains, slopes, and deflections
+    \item Negligible midsurface stresses and strains
+    \item Negligible transverse shear strains \(\gamma_{xz},\gamma_{yz}\)
+    \item Negligible transverse normal stress \(\sigma_z\)
+    \item Sections initially normal to the midsurface remain straight and normal after deformation
+\end{itemize}
+\img[0.8]{thin plate.png}
+\subsection*{Governing equation and flexural rigidity}
+Recall the bending moment-curvature relationship for a slender beam:
+\[
+EI\frac{d^2w}{dx^2}=M(x)
+\]
+From the differential relationships between distributed load per unit length ($q$), shear force ($V$), and bending moment ($M$):
+\[
+\frac{dM}{dx}=V(x),\qquad
+\frac{dV}{dx}=q(x)
+\]
+Differentiating the moment-curvature equation twice, assuming constant \(EI\):
+\[
+EI\frac{d^3w}{dx^3}=\frac{dM}{dx}=V(x)
+\]
+\[
+EI\frac{d^4w}{dx^4}=\frac{d^2M}{dx^2}=q(x)
+\]
+Similarly, by enforcing force and moment equilibrium on an infinitesimal plate element, we obtain the \textit{governing equation of plate deflection}:
+\[
+\boxed{D\nabla^4w=p(x,y)}
+\]
+\[
+\boxed{
+\frac{\partial^4w}{\partial x^4}
++2\frac{\partial^4w}{\partial x^2\partial y^2}
++\frac{\partial^4w}{\partial y^4}
+=\frac{p(x,y)}{D}
+}
+\]
+where \(D\) is the flexural rigidity of the plate:
+\[
+\boxed{D=\frac{Et^3}{12(1-\nu^2)}}
+\]
+\(D\) represents the bending rigidity per unit width of the plate, analogous to \(EI\) for a beam.
+\begin{notebox}[Physical interpretation of flexural rigidity]
+The plate flexural rigidity $D$ is analogous to the beam bending
+rigidity $EI$ per unit width. For a rectangular beam of width $b$
+and thickness $t$:
+\[
+\frac{EI}{b}=\frac{Et^3}{12}
+\qquad \text{vs.} \qquad
+D=\frac{Et^3}{12(1-\nu^2)}
+\]
+The additional factor $1/(1-\nu^2)$ accounts for the coupling
+between bending in the two in-plane directions through the
+Poisson effect.
+\end{notebox}
+\subsection*{Recovering strains, stresses, and internal loads}
+Once the deflection field \(w(x,y)\) is determined from the governing equation, all other quantities can be recovered using differentiation of \(w(x,y)\) and the constitutive relationships.
+\img[0.8]{displacement field.png}
+\textbf{Method 1: Through strains}\\
+Applying the fundamental assumptions of thin plate bending to the strain-displacement relations from Section 1.4 gives:
+\[
+u=-z\frac{\partial w}{\partial x},\qquad
+v=-z\frac{\partial w}{\partial y}
+\]
+Substituting the assumed displacement field into the strain-displacement relations (Section 1.4) gives the
+strain-curvature relations:
+\[
+\boxed{
+\begin{aligned}
+\varepsilon_x&=-z\frac{\partial^2w}{\partial x^2}\\[5pt]
+\varepsilon_y&=-z\frac{\partial^2w}{\partial y^2}\\[5pt]
+\gamma_{xy}&=-2z\frac{\partial^2w}{\partial x\partial y}
+\end{aligned}
+}
+\]
+Finally, apply the plane stress constitutive equations from Section 2.6 to obtain the corresponding stresses.
+\newpage
+\textbf{Method 2: Through moment resultants}\\
+Given the deflection field \(w(x,y)\), use the moment-curvature relations:
+\[
+\boxed{
+\begin{aligned}
+M_x&=-D\left(
+\frac{\partial^2w}{\partial x^2}
++\nu\frac{\partial^2w}{\partial y^2}\right)\\[6pt]
+M_y&=-D\left(
+\frac{\partial^2w}{\partial y^2}
++\nu\frac{\partial^2w}{\partial x^2}\right)\\[6pt]
+M_{xy}&=-D(1-\nu)
+\frac{\partial^2w}{\partial x\partial y}
+\end{aligned}
+}
+\]
+Where \(M_x,M_y\) are the bending moments and \(M_{xy}\) is the twisting moment, all defined per unit edge length (units: N·m/m).
+
+Analogous to the flexure formula in elementary beam bending, use the moment-stress relations:
+\[
+\boxed{
+\sigma_x=\frac{12M_xz}{t^3},\quad
+\sigma_y=\frac{12M_yz}{t^3},\quad
+\tau_{xy}=\frac{12M_{xy}z}{t^3}
+}
+\]
+The stresses vary linearly through the thickness, with extreme values at the plate surfaces (\(z=\pm t/2\)):
+\[
+\boxed{
+\sigma_x=\pm\frac{6M_x}{t^2},\quad
+\sigma_y=\pm\frac{6M_y}{t^2},\quad
+\tau_{xy}=\pm\frac{6M_{xy}}{t^2}
+}
+\]
+\underline{Transverse shear forces and stresses}\\
+The moment resultants can also be used to determine the transverse shear stresses. From moment equilibrium:
+\[
+\boxed{
+\begin{aligned}
+Q_x&=\frac{\partial M_x}{\partial x}
++\frac{\partial M_{xy}}{\partial y}\\[6pt]
+Q_y&=\frac{\partial M_y}{\partial y}
++\frac{\partial M_{xy}}{\partial x}
+\end{aligned}
+}
+\]
+Where \(Q_x,Q_y\) are the transverse shear forces per unit edge length (units: N/m).
+
+Similar to transverse shear stresses in rectangular beams, the stresses vary parabolically through the thickness:
+\[
+\boxed{
+\begin{aligned}
+\tau_{xz}&=\frac{3Q_x}{2t}
+\left(1-\frac{4z^2}{t^2}\right)\\[6pt]
+\tau_{yz}&=\frac{3Q_y}{2t}
+\left(1-\frac{4z^2}{t^2}\right)
+\end{aligned}
+}
+\]
+Their maximum magnitudes occur at the midplane (\(z=0\)):
+\[
+\boxed{
+\tau_{xz,\max}=\frac{3|Q_x|}{2t},
+\qquad
+\tau_{yz,\max}=\frac{3|Q_y|}{2t}
+}
+\]
+\begin{notebox}[Positive Sign Conventions for Plate Bending]
+\img[0.6]{sign convention.png}
+\end{notebox}
+\subsection*{Boundary Conditions}
+Two boundary conditions must be imposed along each edge to solve the governing PDE.
+
+For an edge located at $x=a$:
+\begin{itemize}
+    \item \textbf{Fixed edge:} Zero deflection and rotation.
+    \[
+    \boxed{
+    w=0,\qquad \frac{\partial w}{\partial x}=0
+    }
+    \]
+    \item \textbf{Simply supported edge:} Zero deflection and bending moment.
+    \[
+    w=0,\qquad M_x=0
+    \]
+    Therefore,
+    \[
+    \boxed{
+    w=0,\qquad \frac{\partial^2w}{\partial x^2}=0
+    }
+    \]
+    \item \textbf{Free edge:} Zero bending moment and effective
+    transverse shear force.
+    \[
+    M_x=0,\qquad V_x=0
+    \]
+    Therefore,
+    \[
+    \boxed{
+    \frac{\partial^2w}{\partial x^2}
+    +\nu\frac{\partial^2w}{\partial y^2}=0
+    }
+    \]
+    \[
+    \boxed{
+    \frac{\partial^3w}{\partial x^3}
+    +(2-\nu)\frac{\partial^3w}{\partial x\partial y^2}=0
+    }
+    \]
+\end{itemize}
+The above boundary conditions apply to edges perpendicular
+to the $x$-direction. For edges perpendicular to the
+$y$-direction, interchange $x$ and $y$.
+\img[0.7]{plate boundary conditions.png}
+\subsection*{General Approach}
+\begin{enumerate}
+    \item Identify the plate geometry, loading, and boundary conditions.
+    \item Calculate the flexural rigidity \(D\) 
+    \item Obtain $w(x,y)$by solving the governing PDE or referencing an established solution.
+    \item Recover the stresses through either the strain-curvature or moment-curvature relations.
+    \item Evaluate maximum deflection, failure criteria and factor of safety.
+\end{enumerate}
+\begin{examplebox}[Plate supported along two opposite edges]
+\img[0.8]{supported along two edges.png}
+Consider a long rectangular plate supported by two stiff lateral beams at \(y=0\) and \(y=b\), subjected to a transverse pressure \(p(y)\).\\\\
+\textbf{Simplifying Assumptions}\\
+Since the plate is sufficiently long and the loading and supports do not vary along \(x\), assume that the deflection is independent of \(x\), away from the ends.
+\[
+\boxed{w=w(y),\qquad \frac{\partial w}{\partial x}=0}
+\]
+The governing plate equation reduces to a one-dimensional beam equation:
+\[
+\boxed{D\frac{d^4w}{dy^4}=p(y)}
+\]
+\textit{This is mathematically equivalent to the elementary beam bending equation, but uses plate rigidity \(D\) instead of \(EI\).}
+
+The moment-curvature relations reduce to
+\[
+\boxed{
+M_y=-D\frac{d^2w}{dy^2}
+}
+\]
+\[
+\boxed{
+M_x=-\nu D\frac{d^2w}{dy^2}=\nu M_y
+}
+\]
+\[
+M_{xy}=0
+\]
+\textit{Although there is no curvature in the \(x\)-direction, a bending moment \(M_x\) still develops due to the Poisson effect.}\\\\
+\textbf{Boundary Conditions}\\
+For simply supported edges:
+\[
+\boxed{
+w(0)=w(b)=0
+}
+\]
+\[
+\boxed{
+w''(0)=w''(b)=0
+}
+\]
+\textbf{Solution for sinuoidal pressure}\\
+Given a sinusoidal pressure distribution:
+\[
+p(y)=p_0\sin\left(\frac{\pi y}{b}\right)
+\]
+Substituting into the simplified governing equation:
+\[
+\frac{d^4w}{dy^4}=\frac{p_0}{D}
+\sin\left(\frac{\pi y}{b}\right)
+\]
+Integrating four times with respect to $y$:
+\[
+\begin{aligned}
+\frac{d^3w}{dy^3}
+&=-\frac{p_0b}{D\pi}\cos\left(\frac{\pi y}{b}\right)+C_1\\
+\frac{d^2w}{dy^2}
+&=-\frac{p_0b^2}{D\pi^2}\sin\left(\frac{\pi y}{b}\right)
++C_1y+C_2\\
+\frac{dw}{dy}
+&=\frac{p_0b^3}{D\pi^3}\cos\left(\frac{\pi y}{b}\right)
++\frac{C_1}{2}y^2+C_2y+C_3\\
+w(y)
+&=\frac{p_0b^4}{D\pi^4}\sin\left(\frac{\pi y}{b}\right)
++\frac{C_1}{6}y^3+\frac{C_2}{2}y^2+C_3y+C_4
+\end{aligned}
+\]
+\underline{Applying the Boundary Conditions}\\
+At the simply supported edges, the bending moment and
+deflection must be zero.
+\begin{itemize}
+    \item At $y=0$, $M_y=0$:
+    \[
+    \left.\frac{d^2w}{dy^2}\right|_{y=0}=0
+    \quad\Rightarrow\quad C_2=0
+    \]
+    \item At $y=b$, $M_y=0$:
+    \[
+    \left.\frac{d^2w}{dy^2}\right|_{y=b}=0
+    \quad\Rightarrow\quad C_1b+C_2=0
+    \]
+    Since $C_2=0$, we obtain $C_1=0$.
+    \item At $y=0$, $w=0$:
+    \[
+    w(0)=0\quad\Rightarrow\quad C_4=0
+    \]
+    \item At $y=b$, $w=0$:
+    \[
+    w(b)=0\quad\Rightarrow\quad
+    \frac{C_1}{6}b^3+\frac{C_2}{2}b^2+C_3b+C_4=0
+    \]
+    Since $C_1=C_2=C_4=0$, we obtain $C_3=0$.
+\end{itemize}
+Thus, the deflection field is
+\[
+\boxed{
+w(y)=\frac{p_0b^4}{D\pi^4}
+\sin\left(\frac{\pi y}{b}\right)
+}
+\]
+Maximum deflection occurs at $y=b/2$:
+\[
+\boxed{w_{\max}=\frac{p_0b^4}{D\pi^4}}
+\]
+\underline{Determining the Moment Resultants}\\
+Since $w=w(y)$, the moment-curvature relations reduce to
+\[
+\begin{aligned}
+M_y&=-D\frac{d^2w}{dy^2}
+=\frac{p_0b^2}{\pi^2}\sin\left(\frac{\pi y}{b}\right)\\
+M_x&=-\nu D\frac{d^2w}{dy^2}
+=\frac{\nu p_0b^2}{\pi^2}\sin\left(\frac{\pi y}{b}\right)\\
+M_{xy}&=0
+\end{aligned}
+\]
+\underline{Determining the Bending Stresses}\\
+Using the moment-stress relations:
+\[
+\begin{aligned}
+\sigma_y&=\frac{12M_yz}{t^3}
+=-\frac{12Dz}{t^3}\frac{d^2w}{dy^2}\\
+\sigma_x&=\frac{12M_xz}{t^3}
+=-\frac{12\nu Dz}{t^3}\frac{d^2w}{dy^2}\\
+\tau_{xy}&=\frac{12M_{xy}z}{t^3}=0
+\end{aligned}
+\]
+Substituting the deflection solution gives
+\[
+\boxed{
+\begin{aligned}
+\sigma_y&=\frac{12p_0b^2z}{\pi^2t^3}
+\sin\left(\frac{\pi y}{b}\right)\\
+\sigma_x&=\frac{12\nu p_0b^2z}{\pi^2t^3}
+\sin\left(\frac{\pi y}{b}\right)\\
+\tau_{xy}&=0
+\end{aligned}
+}
+\]
+The maximum bending stress magnitudes occur at the
+plate surfaces ($z=\pm t/2$) and at the center ($y=b/2$):
+\[
+\boxed{
+|\sigma_y|_{\max}=\frac{6p_0b^2}{\pi^2t^2},
+\qquad
+|\sigma_x|_{\max}=\frac{6\nu p_0b^2}{\pi^2t^2}
+}
+\]
+\end{examplebox}
+\begin{examplebox}[Simply supported rectangular plate]
+\img[1]{simply supported rectangular.png}
+Consider a rectangular plate of dimensions \(a\times b\), simply
+supported along all four edges and subjected to transverse pressure
+\(p(x,y)\).\\\\
+Unlike the previous example, bending occurs in both directions:
+\[
+w=w(x,y)
+\]
+\textbf{Governing equation and boundary conditions}
+\[
+\boxed{
+\frac{\partial^4w}{\partial x^4}
++2\frac{\partial^4w}{\partial x^2\partial y^2}
++\frac{\partial^4w}{\partial y^4}
+=\frac{p(x,y)}{D}
+}
+\]
+Simply supported edges ($w=0$ and zero bending moment):
+\[
+\begin{aligned}
+w=0,\quad \frac{\partial^2w}{\partial x^2}=0
+&\qquad \text{at }x=0,a\\
+w=0,\quad \frac{\partial^2w}{\partial y^2}=0
+&\qquad \text{at }y=0,b
+\end{aligned}
+\]
+\textbf{General solution using Fourier series (Navier's solution)}\\
+Since bending occurs in both directions, we represent the pressure
+and deflection fields as a superposition of sinusoidal functions.
+\begin{enumerate}
+    \item Express the applied pressure as a double Fourier sine series:
+    \[
+    p(x,y)=\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}
+    p_{mn}\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}
+    \]
+    Determine the pressure coefficients $p_{mn}$ from the given
+    pressure distribution:
+    \[
+    \boxed{
+    p_{mn}=\frac{4}{ab}
+    \int_0^a\int_0^b p(x,y)
+    \sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}
+    \,dy\,dx
+    }
+    \]
+    \item Assume a deflection solution of the same form:
+    \[
+    \boxed{
+    w(x,y)=\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}
+    w_{mn}\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}
+    }
+    \]
+    \textit{Why sine functions? They automatically satisfy the
+    simply supported boundary conditions along all four edges.}
+    \item Determine the deflection coefficients $w_{mn}$.
+    Substituting the Fourier series into the governing PDE and
+    matching corresponding terms gives
+    \[
+    \boxed{
+    w_{mn}=
+    \frac{p_{mn}}
+    {\pi^4D\left[(m/a)^2+(n/b)^2\right]^2}
+    }
+    \]
+    \item Construct the deflection field by superimposing the
+    individual terms. In practice, retain a finite number of terms
+    depending on the desired accuracy.
+\end{enumerate}
+\textbf{Special case: Uniform pressure $p_0$}\\
+Since $p(x,y)=p_0$ is constant, the pressure coefficients become
+\[
+p_{mn}=\frac{4p_0}{ab}
+\int_0^a\sin\frac{m\pi x}{a}\,dx
+\int_0^b\sin\frac{n\pi y}{b}\,dy
+\]
+Evaluating the integrals gives
+\[
+p_{mn}=\frac{4p_0}{\pi^2mn}
+[1-(-1)^m][1-(-1)^n]
+\]
+Therefore,
+\[
+\boxed{
+p_{mn}=
+\begin{cases}
+\displaystyle\frac{16p_0}{\pi^2mn},&m,n\text{ odd}\\
+0,&\text{otherwise}
+\end{cases}
+}
+\]
+Substituting into the expression for the deflection coefficients:
+\[
+\boxed{
+w_{mn}=
+\frac{16p_0}
+{\pi^6Dmn\left[(m/a)^2+(n/b)^2\right]^2}
+\qquad (m,n\text{ odd})
+}
+\]
+Only odd values of \(m,n\) contribute to the solution.\\\\
+\underline{First-term approximation}\\
+Higher-order deflection terms generally contribute less to the
+overall deflection. Retaining only the first term ($m=n=1$) gives
+\[
+\boxed{
+w(x,y)\approx
+\frac{16p_0}
+{\pi^6D(1/a^2+1/b^2)^2}
+\sin\frac{\pi x}{a}\sin\frac{\pi y}{b}
+}
+\]
+Due to the uniform loading and symmetric boundary conditions,
+the maximum deflection occurs at the center:
+\[
+w_{\max}=w\left(\frac a2,\frac b2\right)
+\]
+Hence,
+\[
+\boxed{
+w_{\max}\approx
+\frac{16p_0}
+{\pi^6D(1/a^2+1/b^2)^2}
+}
+\]
+Additional terms can be retained to improve accuracy.\\\\
+\underline{Determining moments and stresses}\\
+Once $w(x,y)$ is determined, use the moment-curvature relations
+to calculate $M_x$, $M_y$, and $M_{xy}$, followed by the
+moment-stress relations to obtain the bending stresses.\\\\
+Note that more Fourier terms may be required for accurate stress
+calculations than for deflection calculations, since stresses
+depend on the derivatives of the deflection field.
+\end{examplebox}
+\begin{examplebox}[Circular Plate with Fixed Edge]
+\img[0.8]{uniformly loaded circular plate.png}
+Determine the stress and deflection fields for a circular plate of radius \(a\) and thickness \(t\), clamped along its outer edge and subjected to uniformly distributed pressure \(p_0\).
+\textbf{Governing equation}\\
+The plate bending equation in axisymmetric polar coordinates becomes
+\[
+\boxed{
+\left(\frac{d^2}{dr^2}+\frac1r\frac{d}{dr}\right)
+\left(\frac{d^2w}{dr^2}+\frac1r\frac{dw}{dr}\right)
+=\frac{p_0}{D}
+}
+\]
+where
+\[
+D=\frac{Et^3}{12(1-\nu^2)}
+\]
+\textbf{Boundary conditions}\\
+Since the outer edge is fixed, both the deflection and slope must vanish:
+\[
+\boxed{w(a)=0,\qquad w'(a)=0}
+\]
+Additionally, the deflection and stresses must remain finite at the center of the plate, \(r=0\).\\\\
+\textbf{Deflection solution}\\
+Integrating the governing equation and satisfying the boundary conditions yields:
+\[
+\boxed{w(r)=\frac{p_0}{64D}(a^2-r^2)^2}
+\]
+The maximum deflection occurs at the center of the plate:
+\[
+\boxed{w_{\max}=\frac{p_0a^4}{64D}}
+\]
+\textbf{Moment-curvature relations}\\
+For axisymmetric circular plates, use the polar-coordinate moment-curvature relations
+\[
+\boxed{
+M_r=-D\left(\frac{d^2w}{dr^2}
++\frac{\nu}{r}\frac{dw}{dr}\right)
+}
+\]
+\[
+\boxed{
+M_\theta=-D\left(\frac1r\frac{dw}{dr}
++\nu\frac{d^2w}{dr^2}\right)
+}
+\]
+Substituting the deflection solution gives
+\[
+\boxed{
+M_r=\frac{p_0}{16}
+[(1+\nu)a^2-(3+\nu)r^2]
+}
+\]
+\[
+\boxed{
+M_\theta=\frac{p_0}{16}
+[(1+\nu)a^2-(1+3\nu)r^2]
+}
+\]
+The extreme moment values occur at the center and outer edge:
+\begin{itemize}
+    \item Center ($r=0$):
+    \[
+    M_r=M_\theta=\frac{(1+\nu)p_0a^2}{16}
+    \]
+    \item Edge ($r=a$):
+    \[
+    M_r=-\frac{p_0a^2}{8},
+    \qquad
+    M_\theta=-\frac{\nu p_0a^2}{8}
+    \]
+\end{itemize}
+\textbf{Stress}\\
+At the plate surfaces, \(z=\pm t/2\):
+\[
+\boxed{
+\sigma_r=\pm\frac{6M_r}{t^2},\qquad
+\sigma_\theta=\pm\frac{6M_\theta}{t^2}
+}
+\]
+The maximum radial stress magnitude occurs at the clamped edge:
+\[
+\boxed{|\sigma_r|_{\max}=\frac{3p_0a^2}{4t^2}}
+\]
+\end{examplebox}
+\section*{\fbox{5.4 Stress Concentrations}}
 \vspace{-0.5em}
-{\small\textit{Ugural and Fenster Ch. 6}}
-\addcontentsline{toc}{section}{5.8 Torsion of Prismatic Bars and Tubes}
+{\small\textit{Ugural and Fenster 3.10--3.12}}
+\addcontentsline{toc}{section}{5.4 Stress Concentrations}
+Geometric discontinuities, such as holes, notches, grooves and sudden changes in cross-section, cause localized increases in stress that elementary Mechanics of Materials equations do not account for.
 
-\section*{\fbox{\parbox{0.95\linewidth}{5.9 Plastic Bending and Plastic Hinges (Supplementary)}}}
-\vspace{-0.5em}
-{\small\textit{Ugural and Fenster 12.5--12.8}}
-\addcontentsline{toc}{section}{5.9 Plastic Bending and Plastic Hinges (Supplementary)}
+The theoretical elastic stress concentration factor is defined as
+\[
+\boxed{K_t=\frac{\sigma_{\max}}{\sigma_{\mathrm{nom}}}}
+\]
 
+Similarly, for shear stresses:
+\[
+\boxed{K_{ts}=\frac{\tau_{\max}}{\tau_{\mathrm{nom}}}}
+\]
+These factors depend primarily on geometry and loading conditions for linear elastic problems.
+\subsection*{Circular hole in a plate under uniaxial tension}
+We analyzed this problem in HW4, problem 3 and derived the full stress field (section 3.3). For a plate with a circular hole of radius \(a\), assuming the plate dimensions are much greater than the hole radius, the stress field simplifies to
+\[
+\sigma_\theta(a,\theta)=\sigma_0(1-2\cos2\theta)
+\]
+\img[0.7]{circular hole in a plate.png}
+Maximum stress occurs at \(\theta=90^\circ,270^\circ\):
+\[
+\boxed{\sigma_{\max}=3\sigma_0}
+\]
+Therefore, for the infinite plate approximation:
+\[
+\boxed{K_t=3}
+\]
+\subsection*{Finite-width plate and nominal stress}
+When the hole diameter is significant relative to the plate width, the infinite plate approximation is no longer sufficient.
+\img[0.4]{finite width plate.png}
+The nominal stress is defined as the maximum average stress in the cross-section:
+\[
+\boxed{\sigma_{\mathrm{nom}}=\frac{F}{(W-2r)t}}
+\]
+Therefore,
+\[
+\boxed{
+K_t=\frac{\sigma_{\max}}{\sigma_{\mathrm{nom}}}
+}
+\]
+Or equivalently,
+\[
+\boxed{
+\sigma_{\max}=K_t\frac{\sigma_0}{1-2r/W}
+}
+\]
+where 
+\[
+\sigma_0=\frac{F}{Wt}
+\]
+and \(K_t\) is tabulated in U\&F appendix D.1 (pg. 705 onwards) for various geometries and loading conditions.
 
+\textit{This is the same approach as MechMat.}
 \end{document}
