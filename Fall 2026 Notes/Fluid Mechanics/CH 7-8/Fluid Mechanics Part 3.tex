@@ -1,0 +1,123 @@
+﻿\documentclass[12pt]{article}
+\usepackage{amssymb, amsmath, amsfonts, bm, graphicx, geometry}
+\usepackage{tabularx, booktabs, float, enumitem, multicol, mathtools}
+\usepackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}
+\setlist[itemize,2]{label=--}
+\setlist[itemize,3]{label=$\circ$}
+\setlist[itemize,4]{label=$\cdot$}
+\usepackage{parskip} % Auto-manages paragraph spacing and removes indentations
+\usepackage{siunitx}  % Eases typesetting of numbers and units
+\usepackage[hidelinks]{hyperref}
+
+% US customary units
+\DeclareSIUnit{\inch}{in}
+\DeclareSIUnit{\foot}{ft}
+\DeclareSIUnit{\yard}{yd}
+\DeclareSIUnit{\mile}{mi}
+
+\DeclareSIUnit{\slug}{slug}
+\DeclareSIUnit{\lbm}{lbm}
+\DeclareSIUnit{\lbf}{lbf}
+
+\DeclareSIUnit{\psi}{psi}
+\DeclareSIUnit{\psf}{psf}
+
+\DeclareSIUnit{\gallon}{gal}
+\DeclareSIUnit{\quart}{qt}
+\DeclareSIUnit{\fahrenheit}{F}
+\DeclareSIUnit{\rankine}{R}
+\sisetup{
+    per-mode = fraction
+}
+\usepackage{soul}
+\usepackage{mathrsfs}
+
+\geometry{margin=1in}
+
+% Uppercase Volume with thicker, higher line
+\newcommand{\vol}{\mathord{\text{\ooalign{\hidewidth $V$\hidewidth\cr\kern-0.5pt\raisebox{0.8ex}{\rule[0pt]{1em}{0.5pt}}}}}}
+
+% Lowercase Volume with built-in shifts
+\newcommand{\svol}{%
+  \mathord{\text{\ooalign{%
+    \hfil$v$\hfil\cr
+    \hfil\rule[0.6ex]{0.8em}{0.5pt}\hfil
+  }}}%
+}
+
+\usepackage[most]{tcolorbox}
+
+% Minimal boxes: no colored title bars or rounded corners
+\newtcolorbox{examplebox}[1][Example]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=black!30,
+    boxrule=0.4pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textbf{Example: #1}\par\smallskip}
+}
+
+\newtcolorbox{notebox}[1][Side Note]{
+    enhanced,
+    breakable,
+    colback=black!2,
+    colframe=black!20,
+    boxrule=0.3pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textit{Side Note:} \textbf{#1}\par\smallskip}
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE ESC-340 Fluid Mechanics \& Flow Systems Notes\par}
+\end{center}
+\hrule
+\vspace{1.5em}
+\begin{center}
+    {\LARGE\bfseries Dimensional Analysis, Similitude, and Modeling\par}
+\end{center}
+
+\section*{\fbox{7.1 The Need for Dimensional Analysis}}
+\addcontentsline{toc}{section}{7.1 The Need for Dimensional Analysis}
+
+\section*{\fbox{7.2 Buckingham Pi Theorem}}
+\addcontentsline{toc}{section}{7.2 Buckingham Pi Theorem}
+
+\section*{\fbox{7.3 Determination of Pi Terms}}
+\addcontentsline{toc}{section}{7.3 Determination of Pi Terms}
+
+\section*{\fbox{7.8 Modeling and Similitude}}
+\addcontentsline{toc}{section}{7.8 Modeling and Similitude}
+
+\newpage
+
+\begin{center}
+    {\LARGE\bfseries Viscous Flow in Pipes\par}
+\end{center}
+
+\section*{\fbox{8.1 General Characteristics of Pipe Flow}}
+\addcontentsline{toc}{section}{8.1 General Characteristics of Pipe Flow}
+
+\section*{\fbox{8.2 Fully Developed Laminar Flow}}
+\addcontentsline{toc}{section}{8.2 Fully Developed Laminar Flow}
+
+\section*{\fbox{8.3 Fully Developed Turbulent Flow}}
+\addcontentsline{toc}{section}{8.3 Fully Developed Turbulent Flow}
+
+\section*{\fbox{8.4 Dimensional Analysis of Pipe Flow}}
+\addcontentsline{toc}{section}{8.4 Dimensional Analysis of Pipe Flow}
+
+\section*{\fbox{8.5 Pipe Flow Examples}}
+\addcontentsline{toc}{section}{8.5 Pipe Flow Examples}
+
+\section*{\fbox{8.6 Pipe Flowrate Measurement}}
+\addcontentsline{toc}{section}{8.6 Pipe Flowrate Measurement}
+
+\end{document}
