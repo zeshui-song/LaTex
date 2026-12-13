@@ -72,6 +72,12 @@
     top=5pt, bottom=5pt,
     before upper={\textit{Side Note:} \textbf{#1}\par\smallskip}
 }
+% Default image width is 0.8\textwidth, can be overridden by optional argument \img[0.5]{overview.png}
+\newcommand{\img}[2][0.8]{%
+    \begin{center}
+        \includegraphics[width=#1\textwidth]{#2}
+    \end{center}
+}
 
 \begin{document}
 
@@ -83,37 +89,1094 @@
 \begin{center}
     {\LARGE\bfseries Dimensional Analysis, Similitude, and Modeling\par}
 \end{center}
-
-\section*{\fbox{7.1 The Need for Dimensional Analysis}}
-\addcontentsline{toc}{section}{7.1 The Need for Dimensional Analysis}
-
 \section*{\fbox{7.2 Buckingham Pi Theorem}}
 \addcontentsline{toc}{section}{7.2 Buckingham Pi Theorem}
+Dimensional analysis allows a physical relationship involving several dimensional variables to be expressed using fewer dimensionless variables, called Pi groups (\(\Pi\)).
+
+Given a physical relationship involving \(n\) variables:
+\[
+q_1=f(q_2,q_3,\ldots,q_n)
+\]
+If there are \(m\) independent dimensions in the problem, the Buckingham Pi theorem states that the relationship can be rewritten as:
+\[
+\boxed{\Pi_1=\phi(\Pi_2,\ldots,\Pi_{n-m})}
+\]
+where the number of independent dimensionless groups is:
+\[
+\boxed{N_\Pi=n-m}
+\]
+\begin{itemize}
+    \item \(n\): Total number of dimensional variables, including the dependent variable.
+    \item \(m\): Rank of the dimensional matrix, typically 3 for problems involving mass, length, and time.
+\end{itemize}
+\begin{examplebox}[Constructing the dimensional matrix]
+Consider the pressure drop across a stenosis, where the pressure drop \(\Delta P\) is given as a function of:
+\[
+\Delta p=f(Q,D,\rho,\mu)
+\]
+\underline{Count the number of variables}\\
+There are \(n=5\) variables, including the dependent variable \(\Delta p\).\\\\
+\underline{Express each variable in terms of dimensions}
+\[
+\begin{aligned}
+[\Delta p]&=ML^{-1}T^{-2}\\
+[Q]&=L^3T^{-1}\\
+[D]&=L\\
+[\rho]&=ML^{-3}\\
+[\mu]&=ML^{-1}T^{-1}
+\end{aligned}
+\]
+\underline{Construct the dimensional matrix}
+\[
+\begin{array}{c|ccccc}
+ & \Delta p & Q & D & \rho & \mu \\ \hline
+M & 1  & 0  & 0 & 1  & 1  \\
+L & -1 & 3  & 1 & -3 & -1 \\
+T & -2 & -1 & 0 & 0  & -1
+\end{array}
+\]
+\underline{Determine the number of Pi groups}\\
+There are \(n=5\) variables and \(m=3\) independent dimensions, so the number of Pi groups is:
+\[
+\boxed{N_\Pi=n-m=5-3=2}
+\]
+Thus, the original relationship can be reduced to:
+\[
+\Pi_1=\phi(\Pi_2)
+\]
+We will determine the actual Pi groups in Section 7.3.\\\\
+\textit{Note: If only one Pi group exists, it must be a constant: \(
+n-m=1\quad\Rightarrow\quad\Pi_1=C
+\)}
+\end{examplebox}
 
 \section*{\fbox{7.3 Determination of Pi Terms}}
 \addcontentsline{toc}{section}{7.3 Determination of Pi Terms}
+Recall from section 7.2 that for \(n\) physical variables and a dimensional matrix of rank \(m\), there are \(n-m\) independent Pi groups. To actually determine the non-dimensionalized Pi groups, we use the method of repeating variables.
+\subsection*{Method of Repeating Variables}
+\textbf{Step 1: select $m$ repeating variables}\\
+Select $m$ representative/repeating variables that collectively contain all the fundamental dimensions in the problem ($M$, $L$, and $T$). The repeating variables should be dimensionally linearly independent and should not include the dependent variable.\\\\
+Verify dimensional independence by constructing the dimensional matrix of the repeating variables and checking that the rank is $m$.
 
+\textbf{Step 2: Form the Pi groups}\\
+Multiply each non-repeating variable by the repeating variables raised to unknown exponents.
+
+For example, to non-dimensionalize the non-repeating variable \(q_1\) using the repeating variables \(q_2,q_3,q_4\):
+\[
+\Pi_1=q_1q_2^aq_3^bq_4^c
+\]
+\textbf{Step 3: Determine the unknown exponents}\\
+Using dimensional analysis, we can determine the unknown exponents \(a\), \(b\), and \(c\) by substituting the dimensions of each variable into the Pi group and solving for the exponents such that the resulting Pi group is dimensionless.
+\[
+[\Pi_1]=M^0L^0T^0
+\]
+\textbf{Step 4: Repeat for all remaining non-repeating variables}\\
+Finally, we would have dimensionless Pi groups for each of the non-repeating variables, which can then be used to express the original physical relationship in terms of dimensionless groups.
+\[
+\boxed{\Pi_1=\phi(\Pi_2,\ldots,\Pi_{n-m})}
+\]
+\begin{examplebox}[Determining Pi groups (continued from 7.2)]
+    Recall the physical relationship:
+\[
+\Delta p=f(Q,D,\rho,\mu)
+\]
+From Section 7.2:
+\[
+n=5,\qquad m=3,\qquad N_\Pi=2
+\]
+\textbf{Step 1: Select repeating variables}\\
+Choosing $D$, $\rho$, and $Q$. Their dimensional matrix:
+\[
+A_r=
+\begin{array}{c|rrr}
+ &D&\rho&Q\\ \hline
+M&0&1&0\\
+L&1&-3&3\\
+T&0&0&-1
+\end{array}
+\]
+Since their rows are linearly independent, they are valid repeating variables with rank $m=3$.\\\\
+\textbf{Step 2: Determine $\Pi_1$}\\
+\[
+\Pi_1=\Delta pD^a\rho^bQ^c
+\]
+Substituting the dimensions of each variable:
+\[
+\begin{aligned}
+[\Pi_1]&=(ML^{-1}T^{-2})(L)^a\cdot(ML^{-3})^b(L^3T^{-1})^c\\
+&=M^{1+b}L^{-1+a-3b+3c}T^{-2-c}
+\end{aligned}
+\]
+quating each exponent to zero:
+\[
+\begin{cases}
+M:\quad 1+b=0\\
+L:\quad -1+a-3b+3c=0\\
+T:\quad -2-c=0
+\end{cases}
+\]
+Solving:
+\[
+a=4,\qquad b=-1,\qquad c=-2
+\]
+Thus,
+\[
+\boxed{\Pi_1=\frac{\Delta pD^4}{\rho Q^2}}
+\]
+\underline{Repeating for $\Pi_2$}\\
+Non-dimensionalizing the non-repeating variable \(\mu\):
+\[
+\Pi_2=\mu D^a\rho^bQ^c
+\]
+\[
+\boxed{\Pi_2=\frac{\mu D}{\rho Q}}
+\]
+\textbf{Step 3: Express the final relationship}\\
+The physical relationship can now be expressed in terms of the
+dimensionless parameters:
+\[
+\Pi_1=\phi(\Pi_2,\ldots,\Pi_{n-m})
+\]
+Note that dimensional analysis only determines which dimensionless
+parameters govern the problem, not the functional relationship $\phi$ between them. This relationship must be determined experimentally, analytically, or numerically.\\\\
+If we knew the functional relationship, $\Delta p=f(Q,D,\rho,\mu)$, then we can substitute the Pi groups to get an explicit relationship between the dimensionless parameters.
+\end{examplebox}
+\subsection*{Common Dimensionless Parameters}
+
+\renewcommand{\arraystretch}{2.5}
+\begin{center}
+\begin{tabular}{l c l}
+\hline
+\textbf{Parameter} & \textbf{Expression} & \textbf{Physical Significance} \\
+\hline
+
+Reynolds Number &
+$\displaystyle Re=\frac{\rho VL}{\mu}$ &
+Inertial / Viscous forces \\
+
+Strouhal Number &
+$\displaystyle St=\frac{fL}{V}$ &
+Unsteadiness of flow \\
+
+Froude Number &
+$\displaystyle Fr=\frac{V}{\sqrt{gL}}$ &
+Inertial / Gravitational effects \\
+
+Euler Number &
+$\displaystyle Eu=\frac{\Delta p}{\rho V^2}$ &
+Pressure / Inertial forces \\
+
+Weber Number &
+$\displaystyle We=\frac{\rho V^2L}{\sigma}$ &
+Inertial / Surface tension forces \\
+
+Mach Number &
+$\displaystyle Ma=\frac{V}{c}$ &
+Flow velocity / Speed of sound \\
+
+\hline
+\end{tabular}
+\end{center}
+\newpage
+Where:
+\begin{itemize}
+    \item $L$: Characteristic length
+    \item $V$: Characteristic flow velocity
+    \item $\rho$: Fluid density
+    \item $\mu$: Dynamic viscosity
+    \item $f$: Characteristic frequency
+    \item $g$: Gravitational acceleration
+    \item $\Delta p$: Characteristic pressure difference
+    \item $\sigma$: Surface tension
+    \item $c$: Speed of sound
+\end{itemize}
 \section*{\fbox{7.8 Modeling and Similitude}}
 \addcontentsline{toc}{section}{7.8 Modeling and Similitude}
+The goal of modeling is to predict the behavior of an intended full-scale system under its intended operating conditions by conducting experiments on a scaled version of that system.
 
+Terminology:
+\begin{itemize}
+    \item \textbf{Prototype}: The intended full-scale physical system, whether it already exists or is still being designed.
+    \item \textbf{Model}: an experimental representation of the prototype, which may be scaled or operate under different conditions than the prototype.
+\end{itemize}
+\textit{Note that what we commonly call a scaled experimental prototype in engineering design is called a model in the context of similitude.}
+
+\subsection*{Theory of models}
+Recall from Sections 7.2 and 7.3 that a physical relationship can be expressed in terms of dimensionless parameters:
+\[
+\begin{aligned}
+\text{Prototype:}\quad &\Pi_1=\phi(\Pi_2,\ldots,\Pi_N)\\
+\text{Model:}\quad &\Pi_{1m}=\phi(\Pi_{2m},\ldots,\Pi_{Nm})
+\end{aligned}
+\]
+Where the subscript \(m\) denotes the scaled experimental model, and variables without a subscript denote the intended full-scale prototype.
+
+Assuming both systems are governed by the same physical relationship, then the dimensionless parameters must be equal if we satisfy the \textit{similarity requirements}:
+\[
+\boxed{\Pi_{2m}=\Pi_2,\quad\ldots,\quad\Pi_{Nm}=\Pi_N}
+\]
+This gives us the \textit{prediction equation}, \hl{which allows us to convert experimental measurements into predictions at the intended full-scale conditions:}
+\[
+\boxed{\Pi_{1m}=\Pi_1}
+\]
+\textit{Note: We do not need to know the actual functional relationship \(\phi\) to make predictions using a model.}
+
+\textbf{Types of Similarity}
+\begin{itemize}
+    \item \textbf{Geometric Similarity:} Same geometry, where all 
+    corresponding lengths scaled by the same factor.
+    \[
+    \frac{D_m}{D}=\frac{L_m}{L}
+    \]
+    \item \textbf{Kinematic Similarity:} Same flow patterns, with 
+    constant corresponding velocity and acceleration ratios.
+    \[
+    \frac{V_m}{V}=\text{constant}
+    \]
+    \item \textbf{Dynamic Similarity:} Same ratios of relevant forces.
+    For example,
+    \[
+    Re_m=Re
+    \]
+\end{itemize}
+\textbf{Complete similarity} requires geometric, kinematic, and 
+dynamic similarity. This is achieved when all relevant independent 
+$\Pi$ groups are matched.
+
+\textbf{Model scales}\\
+The scale of any physical variable \(q\) is defined as:
+\[
+\boxed{\lambda_q=\frac{q_m}{q}}
+\]
+Common scales include:
+\[
+\lambda_L=\frac{L_m}{L},\qquad
+\lambda_V=\frac{V_m}{V},\qquad
+\lambda_\rho=\frac{\rho_m}{\rho}
+\]
+\[
+\lambda_\mu=\frac{\mu_m}{\mu},\qquad
+\lambda_Q=\frac{Q_m}{Q}
+\]
+Geometric similarity alone does not guarantee complete similarity, other physical variables must also be scaled appropriately.
+\subsection*{General Approach}
+\begin{enumerate}
+    \item Determine the relevant Pi groups using Buckingham Pi theorem and the method of repeating variables.
+    \item Equate the independent Pi groups between the model and prototype to satisfy the similarity requirements.
+    \item Solve for the required model geometry, fluid properties, and operating conditions to satisfy the similarity requirements.
+    \item Equate the dependent Pi groups to finally predict the prototype behavior from the model measurements.
+\end{enumerate}
+\begin{examplebox}[Scaling an experimental human airway]
+A scaled experimental airway (model) was accidentally manufactured at 85\% of the intended full-size airway (prototype). Determine the experimental operating conditions needed to reproduce the intended full-scale flow behavior.\\\\
+\textbf{Given:}
+\[
+\frac{D_m}{D}=0.85,\qquad Q=85\text{ mL/s},\qquad
+f=15\text{ breaths/min}
+\]
+Assumptions: Geometrically similar airways, same fluid properties, and negligible gravitational effects.\\\\
+\textbf{Step 1: Identify the Pi groups}\\
+Using dimensional analysis for unsteady internal flow:
+\[
+\Delta p=f(Q,D,\rho,\mu,f)
+\]
+A suitable set of Pi groups is:
+\[
+\Pi_1=\frac{\Delta pD^4}{\rho Q^2},\qquad
+\Pi_2=\frac{\rho Q}{\mu D},\qquad
+\Pi_3=\frac{fD^3}{Q}
+\]
+The latter two are proportional to the Reynolds and Strouhal numbers, respectively.\\\\
+\textbf{Step 2: Equate the independent Pi groups}\\
+Matching Reynolds numbers:
+\[
+\frac{\rho_m Q_m}{\mu_mD_m}
+=\frac{\rho Q}{\mu D}
+\]
+Since the fluid properties are identical:
+\[
+\frac{Q_m}{Q}=\frac{D_m}{D}
+\]
+Therefore,
+\[
+\boxed{Q_m=0.85(85)=72.25\text{ mL/s}}
+\]
+Matching Strouhal numbers:
+\[
+\frac{f_mD_m^3}{Q_m}=\frac{fD^3}{Q}
+\]
+Rearranging:
+\[
+\frac{f_m}{f}
+=\frac{Q_m}{Q}\left(\frac{D}{D_m}\right)^3
+=\left(\frac{D}{D_m}\right)^2
+\]
+Therefore,
+\[
+\boxed{f_m=\frac{15}{0.85^2}=20.76\text{ breaths/min}}
+\]
+\textbf{Step 3: Establish the prediction equation}\\
+Equate the dependent Pi group:
+\[
+\frac{\Delta p_mD_m^4}{\rho_mQ_m^2}
+=\frac{\Delta pD^4}{\rho Q^2}
+\]
+Rearranging:
+\[
+\frac{\Delta p}{\Delta p_m}
+=\left(\frac{D_m}{D}\right)^4
+\left(\frac{Q}{Q_m}\right)^2
+\]
+Therefore,
+\[
+\boxed{\Delta p=0.85^2\Delta p_m=0.7225\Delta p_m}
+\]
+The experimental pressure measurements $\Delta p_m$ can now be scaled to predict the actual airway pressure drop $\Delta p$.
+\end{examplebox}
+\subsection*{Incomplete similarity (Distorted Models)}
+A distorted model is one in which not all similarity requirements can be satisfied.
+
+For example, matching both Reynolds and Froude numbers requires:
+\[
+Re_m=Re
+\quad\Rightarrow\quad
+\lambda_V=\frac{\lambda_\nu}{\lambda_L}
+\]
+\[
+Fr_m=Fr
+\quad\Rightarrow\quad
+\lambda_V=\sqrt{\lambda_L}
+\]
+assuming identical gravitational acceleration.
+
+To satisfy both simultaneously:
+\[
+\boxed{\lambda_\nu=\lambda_L^{3/2}}
+\]
+If a suitable fluid cannot be found to satisfy this condition, complete similarity cannot be achieved.
+
+In such cases, prioritize the Pi groups governing the dominant physical effects. The resulting prediction may require experimental correction and validation.
 \newpage
 
 \begin{center}
     {\LARGE\bfseries Viscous Flow in Pipes\par}
 \end{center}
-
+This chapter builds upon the conservation equations developed in Chapters 5 and 6, applying them to internal flow systems to determine flow rates, pressure drops, and energy losses.
 \section*{\fbox{8.1 General Characteristics of Pipe Flow}}
 \addcontentsline{toc}{section}{8.1 General Characteristics of Pipe Flow}
+\subsection*{Laminar or Turbulent Flow}
+Recall the Reynolds number:
+\[
+\boxed{Re=\frac{\rho VD}{\mu}=\frac{VD}{\nu}}
+\]
+Where:
+\begin{itemize}
+    \item \(V\): Average flow velocity
+    \item \(D\): Pipe diameter
+    \item \(\rho\): Fluid density
+    \item \(\mu\): Dynamic viscosity
+    \item \(\nu\): Kinematic viscosity
+\end{itemize}
+For circular pipe flow, use the pipe diameter \(D\) as the characteristic length and the cross-sectional average velocity:
+\[
+V=\frac{Q}{A}=\frac{4Q}{\pi D^2}
+\]
+Thus, if the volumetric flow rate is given, the Reynolds number for \textit{circular pipe flow} can be expressed as:
+\[
+\boxed{Re=\frac{4\rho Q}{\pi\mu D}}
+\]
+\textbf{Classifcation of Pipe Flow}\\
+\begin{itemize}
+    \item \textbf{Laminar:} $Re < 2300$
+    \item \textbf{Transitional:} $2300 < Re < 4000$
+    \item \textbf{Turbulent:} $Re > 4000$
+\end{itemize}
+Wootton uses a critical Reynolds number of 2300 while the textbook uses 2100. I will use 2300 for consistency with Prof Wootton.
 
+\textbf{Application to Problem Solving}\\
+Always determine the Reynolds number first to determine whether the flow is laminar or turbulent before selecting the governing equations for pipe flow.
+
+If the objective is to \textit{maintain laminar flow}, then limiting average velocity and volumetric flow rate are given by rearranging the Reynolds number definition:
+\[
+\boxed{V_{\max}=\frac{Re_{\text{crit}}\mu}{\rho D}}
+\]
+\[
+\boxed{Q_{\max}=\frac{\pi\mu DRe_{\text{crit}}}{4\rho}}
+\]
+\subsection*{Entrance Region and Fully Developed Flow}
+Due to the no-slip condition at the pipe wall, the velocity profile changes as the fluid enters a pipe due to viscous effects until the flow becomes fully developed. 
+
+The flow in the entrance region of a pipe:
+\img[0.8]{entrance region.png}
+\textbf{Fully Developed Flow}\\
+Fully developed flow in a straight, constant diameter circular pipe has two characteristics:
+\begin{itemize}
+    \item The velocity profile is independent of axial position:
+\[
+\boxed{u=u(r),\qquad\frac{\partial u}{\partial x}=0}
+\]
+\img[0.7]{FD flow.png}
+    \item For steady fully developed flow, the axial pressure gradient is constant:
+\[
+\boxed{\frac{dp}{dx}=\text{constant}}
+\]
+\end{itemize}
+\textit{For turbulent flow, the velocity profile refers to the time-averaged velocity.}
+
+These characteristics allow us to greatly simplify the governing differential equations.
+
+\textit{Refer to section 6.9 for the simplification and solution of the Navier-Stokes equations for fully developed laminar flow in a circular pipe.}
+
+\textbf{Entrance Length}\\
+The entrance length $L_e$ is the approximate distance required for the velocity profile to become fully developed.
+
+This depends on the flow regime and the pipe diameter:
+\begin{itemize}
+    \item Laminar flow:
+    \[
+    \frac{L_e}{D}=0.06Re
+    \]
+    \item Turbulent flow:
+    \[
+    \frac{L_e}{D}=4.4Re^{1/6}
+    \]
+\end{itemize}
+For problem solving, if the pipe length is significantly greater than the entrance length,
+\[
+\ell\gg\ell_e
+\]
+\hl{we can generally approximate most of the pipe flow as fully developed.}
+
+Note that bends, valves, fittings, and changes in cross-sectional area may disrupt the fully developed velocity profile, requiring the flow to redevelop.
+\img[0.8]{pipe flow.png}
+\subsection*{Pressure and Shear Stress}
+Recall from Chapter 6 that fully developed viscous pipe flow is driven by a pressure gradient ($\Delta p$) and/or gravity ($\Delta h$), with shear stresses resisting the fluid motion.
+
+For steady, fully developed flow in a horizontal, constant diameter pipe:
+\begin{itemize}
+    \item The axial pressure gradient is constant
+    \item Pressure decreases linearly along the flow direction
+    \item The pressure force balances the resisting shear forces at the pipe wall
+\end{itemize}
+Unlike the ideal inviscid flow considered in Chapter 3, pressure losses occur even when the average velocity and elevation remain constant.
+
+The governing equations for the pressure drop, shear stress, and velocity profile will be covered in section 8.2 for laminar flow and section 8.3 for turbulent flow.
 \section*{\fbox{8.2 Fully Developed Laminar Flow}}
 \addcontentsline{toc}{section}{8.2 Fully Developed Laminar Flow}
+The majority of the theory and derivation has been covered in section 6.9 for steady laminar flow in a circular pipe. Thus, this section will focus on the final results and their application to problem solving.
 
+\textbf{Assumptions}
+\begin{itemize}
+    \item Steady, incompressible flow (\textit{Verify incompressibility via the Mach \#})
+    \item Laminar flow (\(Re<2300\))
+    \item Fully developed flow
+    \item Straight, circular pipe of constant diameter
+    \item Axisymmetric flow with no swirl ($u_\theta=0$)
+    \item Newtonian fluid with constant viscosity
+\end{itemize}
+\img[0.5]{Laminar flow in pipe.png}
+Consequently, the velocity field reduces to:
+\[
+u_x=u(r),\qquad u_r=u_\theta=0
+\]
+The flow can be driven by pressure differences and/or gravity.
+\subsection*{Pressure-Driven and Gravity-Driven Flow}
+Define the \textit{total hydrostatic pressure $p'$} to account for BOTH pressure and gravitational effects:
+\[\boxed{\nabla p' = \nabla p - \rho \vec{g}}\]
+For $\vec{g}=-g\hat{k}$, the total hydrostatic pressure is:
+\[
+\boxed{p'=p+\rho gz}
+\]
+Where \(z\) is the elevation measured positively upward.
+\newpage
+Thus, the effective pressure difference driving the flow is:
+\[
+\boxed{\Delta p'=p_1-p_2+\rho g(z_1-z_2)}
+\]
+For a horizontal pipe, \(z_1=z_2\), so:
+\[
+\Delta p'=\Delta p=p_1-p_2
+\]
+\subsection*{Summary of Governing Equations}
+Let \(R=D/2\) be the pipe radius, \(r\) the radial coordinate measured outward from the centerline, and \(L\) the pipe length.
+
+This shows the shear stress distribution within the fluid in a pipe (either laminar or turbulent flow) and typical velocity profiles.
+\img[0.8]{laminar pipe.png}
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+\setlength{\tabcolsep}{15pt}
+\begin{tabular}{p{5.5cm} c}
+\hline
+\textbf{Quantity} & \textbf{Governing Equation} \\
+\hline
+
+Velocity profile &
+$\displaystyle u(r)=\frac{\Delta p'}{4\mu L}(R^2-r^2)$ \\
+
+Maximum velocity &
+$\displaystyle u_{\max}=\frac{\Delta p'D^2}{16\mu L}$ \\
+
+Average velocity &
+$\displaystyle V=\frac{\Delta p'D^2}{32\mu L}
+=\frac{u_{\max}}{2}$ \\
+
+\hl{Flow rate (Poiseuille's law)} &
+$\displaystyle Q=\frac{\pi D^4\Delta p'}{128\mu L}$ \\
+
+Shear stress magnitude &
+$\displaystyle \tau(r)=\frac{\Delta p'}{2L}r$ \\
+
+Wall shear stress magnitude &
+$\displaystyle \tau_w=\frac{\Delta p'D}{4L}$ \\
+
+\hline
+\end{tabular}
+\end{center}
+\textit{The shear stress expressions assume positive flow in the chosen axial direction (in the direction of the positive $x$-axis in the figure).}
+
+\textbf{Useful Alternative Expressions}\\
+Depending on the given information, it may be more convenient to express the pressure difference and wall shear stress directly in terms of flow rate $Q$ or average velocity $V$:
+\[
+\boxed{\Delta p'=\frac{128\mu LQ}{\pi D^4}
+=\frac{32\mu LV}{D^2}}
+\]
+\[
+\boxed{\tau_w=\frac{8\mu V}{D}
+=\frac{32\mu Q}{\pi D^3}}
+\]
+\begin{notebox}[]
+Notice that for a fixed pressure difference: $Q\propto D^4$.\\\\
+Thus, the flow rate is very sensitive to changes in pipe diameter.
+\end{notebox}
+\subsection*{Energy Considerations}
+I didn't go too much in depth on the energy equation in chapter 5, but for \textit{steady, incompressible flow with no shaft work,} we get the mechanical energy equation:
+\[
+\boxed{\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1
+=
+\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2+h_L}
+\]
+Where:
+\begin{itemize}
+    \item $p$: Static fluid pressure.
+    \item $\rho$: Fluid density.
+    \item $g$: Gravitational acceleration.
+    \item $V$: Cross-sectional average fluid velocity.
+    \item $\alpha$: Kinetic energy correction factor, accounting for the nonuniform velocity profile.
+    \img[0.4]{alpha.png}
+    \item $z$: Elevation relative to a chosen reference datum.
+    \item $h_L$: Irreversible loss of mechanical energy per unit weight of fluid due to friction and other dissipative effects.
+\end{itemize}
+The subscripts \(1\) and \(2\) denote the upstream and downstream flow sections, respectively.
+
+\textit{All terms in the mechanical energy equation have dimensions of length (head), representing mechanical energy per unit weight of fluid.}
+
+For fully developed flow in a constant diameter pipe,\(V_1=V_2\) and \(\alpha_1=\alpha_2\). Thus, the kinetic energy terms cancel:
+\[
+\frac{p_1}{\rho g}+z_1
+=
+\frac{p_2}{\rho g}+z_2+h_L
+\]
+Recall that we defined the total hydrostatic pressure \(p'= p + \rho g z\) to account for both pressure and gravitational effects. Thus, defining the total hydrostatic pressure drop as:
+\[
+\Delta p'=p_1'-p_2'
+=(p_1-p_2)+\rho g(z_1-z_2)
+\]
+we can express the head loss as
+\[
+\boxed{h_L=\frac{\Delta p'}{\rho g}}
+\]
+For a horizontal pipe, \(\Delta p'=\Delta p\).
+
+\textbf{Head loss for fully developed laminar flow}\\
+Using the average velocity expression derived in Section 6.9:
+\[
+V=\frac{\Delta p'D^2}{32\mu L}
+\]
+Rearranging and substituting into the head loss expression:
+\[
+\Delta p'=\frac{32\mu LV}{D^2}
+\]
+\[
+\boxed{h_L=\frac{32\mu LV}{\rho gD^2}}
+\]
+\textbf{Dracy friction factor}\\
+More generally, the head loss due to friction along a straight pipe can be expressed using the Darcy-Weisbach equation:
+\[
+\boxed{h_L=f\frac{L}{D}\frac{V^2}{2g}}
+\]
+Where:
+\begin{itemize}
+    \item $f$: dimensionless Darcy friction factor.
+    \item $L$: pipe length.
+    \item $D$: pipe diameter.
+    \item $V$: average flow velocity.
+\end{itemize}
+Equating the two head loss expressions for fully developed laminar flow:
+\[
+f\frac{L}{D}\frac{V^2}{2g}
+=\frac{32\mu LV}{\rho gD^2}
+\]
+Solving for the friction factor:
+\[
+f=\frac{64\mu}{\rho VD}
+\]
+Since \(Re=\rho VD/\mu\),
+\[
+\boxed{f=\frac{64}{Re}}
+\]
+\begin{notebox}[]
+The Darcy-Weisbach equation applies to both laminar and turbulent pipe flow. \hl{However, \mbox{\(f=64/Re\)} is only valid for fully developed laminar flow through a circular pipe.} For turbulent flow, the friction factor also depends on the relative surface roughness \(\varepsilon/D\), which we will cover in Section 8.4.
+\end{notebox}
+\begin{examplebox}[Gravity-Driven Flow of Sugar Syrup]
+Given:
+\[
+\rho=1200\text{ kg/m}^3,\qquad
+\mu=0.10\text{ Pa}\cdot\text{s}
+\]
+\[
+L=0.7\text{ m},\quad D=5\text{ mm},\quad h=0.3\text{ m}
+\]
+\img[0.35]{sugar syrup.png}
+Find: the volumetric flow rate of sugar syrup through the pipe $Q$.
+\\\\
+\textbf{Solution}\\
+\underline{Find the effective pressure difference}\\
+Define the datum at the pipe outlet and use gage pressure:
+\[
+p_1=\rho gh,\qquad z_1=L
+\]
+\[
+p_2=0,\qquad z_2=0
+\]
+Therefore,
+\[
+\begin{aligned}
+\Delta p'&=p_1-p_2+\rho g(z_1-z_2)\\
+&=\rho g(h+L)
+\end{aligned}
+\]
+\underline{Apply Poiseuille's Law}
+\[
+Q=\frac{\pi D^4\Delta p'}{128\mu L}=\frac{\pi D^4\rho g(h+L)}{128\mu L}
+\]
+\[
+\boxed{Q=2.58\text{ mL/s}}
+\]
+\underline{Verify Laminar Flow Regime}
+\[
+Re=\frac{4\rho Q}{\pi\mu D}=7.88
+\]
+Since \(Re<2300\), the laminar assumption is valid.\\\\
+\underline{Verify Fully Developed Flow}\\
+Using the entrance length correlation from Section 8.1:
+\[
+L_e=0.06ReD=2.36\text{ mm}
+\]
+Since
+\[
+L=700\text{ mm}\gg L_e
+\]
+the fully developed approximation is reasonable.
+\end{examplebox}
 \section*{\fbox{8.3 Fully Developed Turbulent Flow}}
 \addcontentsline{toc}{section}{8.3 Fully Developed Turbulent Flow}
+Unlike laminar flow, turbulent flow involves random velocity fluctuations and mixing between fluid particles.
 
-\section*{\fbox{8.4 Dimensional Analysis of Pipe Flow}}
-\addcontentsline{toc}{section}{8.4 Dimensional Analysis of Pipe Flow}
+For engineering applications, \hl{we are primarily concerned with the time-averaged flow properties rather than the instantaneous motion of individual fluid particles.}
+\subsection*{Time Averaged Velocity}
+The instantaneous velocity can be decomposed into a mean and a fluctuating component:
+\[
+\boxed{u=\overline{u}+u'}
+\]
+Where:
+\begin{itemize}
+    \item \(u\): instantaneous velocity
+    \item \(\overline{u}\): time-averaged velocity
+    \item \(u'\): fluctuating velocity component, which has a zero time average \(\overline{u'}=0\)
+\end{itemize}
+\img[1]{turbulence.png}
+For fully developed turbulent pipe flow, the mean velocity profile is independent of axial position:
+\[
+\overline{u}=\overline{u}(r),\qquad
+\frac{\partial\overline{u}}{\partial x}=0
+\]
+Thus, turbulent flow can be "statistically steady" even though its instantaneous velocity fluctuates with time.
+\subsection*{Turbulent Shear Stress}
+Recall from Section 1.6 that for laminar Newtonian flow, shear stress is related to the velocity gradient ($\tau = \mu \frac{du}{dy}$).
 
+However, in turbulent flow, momentum transfer due to turbulent eddies \textit{introduces an additional shear stress component:}
+\[
+\boxed{\tau=\tau_{\text{viscous}}+\tau_{\text{turbulent}}}
+\]
+\[
+\tau=\underbrace{\mu\frac{d\overline{u}}{dy}}_{\text{Viscous stress}}
+-\underbrace{\rho\overline{u'v'}}_{\text{Reynolds stress}}
+\]
+Where \(y=R-r\) is the distance from the pipe wall toward the centerline.
+\img[0.8]{turbulent shear.png}
+Prof Wootton describes this additional momentum transfer as turbulent viscosity, which depends on the flow conditions rather than just the fluid properties.
+\begin{notebox}[Turbulent Shear Stress Implications]
+\begin{itemize}
+    \item Near the wall, viscous shear stress dominates, while turbulent shear stress is negligible.
+    \item Away from the wall, turbulent shear stress dominates, while viscous shear stress is negligible.
+    \item Unlike laminar flow, we cannot generally determine the total shear stress from the mean velocity gradient alone.
+    \item \hl{Empirical correlations are therefore needed to determine turbulent pressure losses (fun).}
+\end{itemize}
+\end{notebox}
+\subsection*{Pressure Drop and Wall Shear Stress}
+The force balance between the pressure force and the resisting shear forces at the pipe wall from section 8.2 remains valid for turbulent flow:
+\[
+\boxed{\tau_w=\frac{\Delta p'D}{4L}}
+\]
+Similarly, the total shear stress magnitude varies linearly with the radial coordinate:
+\[
+\boxed{\tau(r)=\tau_w\frac{r}{R}}
+\]
+\hl{However, Poiseuille's law and the laminar velocity profile are no longer applicable.}
+\subsection*{Turbulent Velocity Profile}
+Due to increased momentum transfer and mixing, turbulent velocity profiles are much flatter than laminar velocity profiles.
+
+This figure compares the normalized velocity profiles:
+\img[0.6]{turbulent velocity profile.png}
+\textbf{Empirical Power-Law Velocity Profile}\\
+The turbulent velocity profile can be approximated by:
+\[
+\boxed{\frac{\overline{u}(r)}{u_{\max}}
+=\left(1-\frac{r}{R}\right)^{1/n}}
+\]
+Where \(n\) depends on the Reynolds number and generally increases with \(Re\).
+\img[0.6]{power law.png}
+\hl{A commonly used approximation for turbulent pipe flow is the one-seventh power law, where \mbox{\(n=7\)}.}
+
+Integrating over the cross-sectional area gives:
+\[
+\boxed{\frac{V}{u_{\max}}
+=\frac{2n^2}{(n+1)(2n+1)}}
+\]
+For \(n=7\):
+\[
+V\approx0.817u_{\max}
+\]
+Compared to laminar flow, where \(V=0.5u_{\max}\).
+
+Note: The power-law profile is not accurate close to the wall (where viscous laminar flow dominates) and should not be differentiated to calculate wall shear stress.
+\subsection*{Law of the Wall}
+Define the frction velocity:
+\[
+\boxed{u_*=\sqrt{\frac{\tau_w}{\rho}}}
+\]
+Note that \(u_*\) is a characteristic velocity scale, not an actual physical fluid velocity.
+
+Define the dimensionless velocity and distance from the wall:
+\[
+u^+=\frac{\overline{u}}{u_*},
+\qquad y^+=\frac{yu_*}{\nu}
+\]
+For fully developed turbulent flow in a smooth pipe:
+\begin{itemize}
+    \item \textbf{Viscous sublayer} ($y^+\lesssim 5$):
+    \[
+    u^+=y^+
+    \]
+    \item \textbf{Logarithmic region}:
+    \[
+    u^+=2.5\ln(y^+)+5.0
+    \]
+\end{itemize}
+\img[0.8]{law of the wall.png}
+\begin{notebox}[Empirical Turbulent Flow Velocity Profile]
+We have two approaches to approximate the turbulent velocity profile:
+\begin{itemize}
+    \item \textbf{Power-law:} Approximates the velocity profile across most of the pipe cross-section.
+    \item \textbf{Law of the wall:} Approximates the velocity profile near the pipe wall, where the power law becomes inaccurate.
+\end{itemize}
+
+\textbf{How do we use the law of the wall?}\\
+Given the wall shear stress $\tau_w$, fluid properties, and distance from the wall $y$, we can determine the mean velocity $\overline{u}$ at that location using the following steps:
+\begin{enumerate}
+    \item Calculate the friction velocity $u_*$.
+    \item Calculate the dimensionless distance $y^+$.
+    \item Select the appropriate velocity profile to determine $u^+$.
+    \item Recover the actual mean velocity using $\bar{u}=u^+u_*$.
+\end{enumerate}
+\end{notebox}
+\section*{\fbox{8.4 Major pipe flow losses via dimensional analysis}}
+\addcontentsline{toc}{section}{8.4 Major pipe flow losses via dimensional analysis}
+Recall the mechanical energy equation from Section 8.2 for steady, incompressible flow with no shaft work, also known as the \textit{Engineering Bernoulli Equation}:
+
+\textbf{Mechanical Energy Loss per Unit Mass}
+\[
+\left(\frac{p_1}{\rho}+\alpha_1\frac{V_1^2}{2}+gz_1\right)
+-
+\left(\frac{p_2}{\rho}+\alpha_2\frac{V_2^2}{2}+gz_2\right)
+=h_L g
+\]
+Where $h_L g$ is the mechanical energy loss per unit mass (J/kg).
+\newpage
+\textbf{Total Head Loss (Mechanical Energy Loss per Unit Weight)}\\
+Dividing the mechanical energy equation by $g$:
+\[
+\left(\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1\right)
+-
+\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)
+=h_L
+\]
+Where $h_L$ is the mechanical energy loss per unit weight (m),
+also known as the total head loss.
+
+The goal of this section is to determine the total head loss term $h_L$, which consists of two contributions:
+\[
+\boxed{h_L=h_{L,\text{major}}+h_{L,\text{minor}}}
+\]
+Where:
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{p{5.5cm} p{8cm}}
+\hline
+\textbf{Major losses} & \textbf{Minor losses} \\
+\hline
+
+Distributed losses along pipes &
+Localized (focal) losses at components \\
+
+Due to friction along pipe walls &
+Due to entrances, exits, bends, valves, and changes in cross-section \\
+
+Characterized by friction factor $f$ &
+Characterized by loss coefficient $K_L$ \\
+
+\hline
+\end{tabular}
+\end{center}
+Note that contrary to the name, major losses do not necessarily contribute the majority of the total head loss!
+\begin{notebox}[Notation]
+Prof Wootton uses \(h_L\) for energy loss per unit mass and \(H_L\) for head loss. We are instead keeping the textbook's convention, consistent with our previous sections.
+\end{notebox}
+\subsection*{Major Losses}
+\textbf{Darcy-Weisbach Equation}\\
+As covered in section 8.2 for head loss due to friction, the Darcy-Weisbach equation can be used to calculate the major head loss for fully developed flow through a straight constant diameter pipe (laminar or turbulent):
+\[
+\boxed{h_{L,\text{major}}=f\frac{L}{D}\frac{V^2}{2g}}
+\]
+Where:
+\begin{itemize}
+    \item $f$: dimensionless Darcy friction factor.
+    \item $L$: pipe length.
+    \item $D$: pipe diameter.
+    \item $V$: cross-sectional average flow velocity.
+\end{itemize}
+This equation applies to both laminar and turbulent flow. The difference lies in how the friction factor is determined.
+
+Recall from Section 8.2 that the effective pressure drop and wall shear stress are related by:
+\[
+\Delta p'=\frac{4L\tau_w}{D}
+\]
+This is valid for both laminar and turbulent flow, as it is derived from the force balance between the pressure force and the resisting shear forces at the pipe wall.
+
+Combining this with the Darcy-Weisbach equation gives:
+\[
+\boxed{\Delta p'=f\frac{L}{D}\frac{\rho V^2}{2}}
+\]
+\[
+\boxed{\tau_w=\frac{f\rho V^2}{8}}
+\]
+Here, \(\Delta p'=\Delta p+\rho g(z_1-z_2)\).
+
+\textbf{Determining the Friction Factor}\\
+Through dimensionl analysis, the Darcy friction factor depends on two dimensionless parameters:
+\[
+\boxed{f=\phi\left(Re,\frac{\varepsilon}{D}\right)}
+\]
+Where \(\varepsilon\) is the absolute surface roughness of the pipe and \(\varepsilon/D\) is its relative roughness.
+
+How we determine the friction factor depends on the flow regime:
+\begin{itemize}
+    \item \textbf{Laminar Flow}\\
+    Derived in section 8.2, for fully developed laminar flow through a circular pipe:
+    \[
+\boxed{f=\frac{64}{Re}}
+\]
+The friction factor is independent of surface roughness under the conventional laminar pipe-flow assumptions.
+    \item \textbf{Turbulent Flow}\\
+    The friction factor can be determined using the empirical \textbf{Colebrook equation}:
+\[
+\boxed{
+\frac{1}{\sqrt f}
+=-2.0\log_{10}
+\left(
+\frac{\varepsilon/D}{3.7}
++\frac{2.51}{Re\sqrt f}
+\right)
+}
+\]
+\textit{Since \(f\) appears on both sides, this is an implicit equation that must be solved numerically or using iteration.}\\\\
+The textbook also provies the explicit \textbf{Haaland approximation} for when an approximate friction factor is sufficient:
+\[
+\boxed{
+\frac{1}{\sqrt f}
+=-1.8\log_{10}
+\left[
+\left(\frac{\varepsilon/D}{3.7}\right)^{1.11}
++\frac{6.9}{Re}
+\right]
+}
+\]
+\end{itemize}
+Alternatively, the friction factor can be determined graphically using the \textbf{Moody diagram}:
+\img[1]{moody diagram.png}
+Procedure for using the Moody diagram:
+\begin{enumerate}
+    \item Determine the Reynolds number \(Re=\rho VD/\mu\).
+    \item Determine the absolute surface roughness \(\varepsilon\) of the pipe and calculate the relative roughness \(\varepsilon/D\).
+    \item Locate $Re$ on the horizontal axis and intersect the appropriate relative roughness curve.
+    \item Read the corresponding friction factor $f$ on the vertical axis.
+\end{enumerate}
+\textit{Note: both axes are logarithmic scales, be careful not to make order of magnitude errors when reading the diagram.}
+\begin{notebox}[Special cases of friction factor]
+In the fully rough regime, the friction factor becomes approximately independent of Reynolds number because the roughness effects dominate.
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{l c}
+\hline
+\textbf{Flow condition} & \textbf{Friction factor dependence} \\
+\hline
+
+Laminar &
+$\displaystyle f=f(Re)$ \\
+
+Hydraulically smooth turbulent flow &
+$\displaystyle f\approx f(Re)$ \\
+
+General turbulent flow &
+$\displaystyle f=f(Re,\varepsilon/D)$ \\
+
+Fully rough turbulent flow &
+$\displaystyle f\approx f(\varepsilon/D)$ \\
+
+\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+\subsection*{Minor Losses}
+Minor losses are localized losses of mechanical energy associated with individual components of a pipe system.
+
+These are characterized using an experimentally determined, dimensionless loss coefficient \(K_L\):
+\[
+\boxed{h_{L,\text{minor}}=K_L\frac{V^2}{2g}}
+\]
+The corresponding mechanical energy loss expressed in pressure units is:
+\[
+\boxed{\Delta p_{\text{loss}}=K_L\frac{\rho V^2}{2}}
+\]
+Note that $\Delta p_{\text{loss}}$ represents the irreversible mechanical energy loss expressed in pressure units, rather than the actual static pressure drop across the component, which may also involve changes in velocity and elevation.
+
+Examples of minor losses include: Inlets and Exits; Enlargements and Contractions; Pipe Bends; Valves and Fittings
+\img[0.5]{minor losses.png}
+\textbf{Sudden Expansion}\\
+One useful analytical result for a sudden expansion, assuming approximately uniform velocity profiles, is:
+\[
+\boxed{h_L=\frac{(V_1-V_2)^2}{2g}}
+\]
+Using continuity:
+\[
+A_1V_1=A_2V_2
+\]
+we can express the head loss in terms of the upstream velocity:
+\[
+h_L=\left(1-\frac{A_1}{A_2}\right)^2\frac{V_1^2}{2g}
+\]
+Thus,
+\[
+\boxed{K_L=\left(1-\frac{A_1}{A_2}\right)^2}
+\]
+For other components, generally obtain \(K_L\) from experimental tables or graphs.
+
+\textbf{Interpretation of Loss Coefficient Diagrams}\\
+For sudden contractions and expansions, the loss coefficient \(K_L\) is determined from the ratio of the smaller to the larger cross-sectional area.
+\begin{itemize}
+    \item Sudden contraction: Use the area ratio \(A_2/A_1\) to determine \(K_L\). The head loss is calculated using the downstream velocity \(V_2\):
+\[
+h_L=K_L\frac{V_2^2}{2g}
+\]
+    \item Sudden expansion: Use the area ratio \(A_1/A_2\) to determine \(K_L\). The head loss is calculated using the upstream velocity \(V_1\):
+\[
+h_L=K_L\frac{V_1^2}{2g}
+\]
+\end{itemize}
+In both cases, the reference velocity is the average velocity through the smaller cross-sectional area.
+\img[1]{loss coef diagram.png}
+\textit{Note: Both velocities are generally nonzero and are related through continuity, \(A_1V_1=A_2V_2\). Their relationship is already accounted for in the loss coefficient through the area ratio.}
+
+\textbf{Equivalent Pipe Length}\\
+Alternatively, minor losses can be represented by an equivalent length of straight pipe producing the same head loss:
+\[
+K_L\frac{V^2}{2g}
+=f\frac{L_{\text{eq}}}{D}\frac{V^2}{2g}
+\]
+Therefore,
+\[
+\boxed{L_{\text{eq}}=\frac{K_LD}{f}}
+\]
+\hl{Use either the loss coefficient or the equivalent length method, not both for the same component.}
+
+\textbf{Noncircular Conduits}\\
+For noncircular conduits, define the hydraulic diameter:
+\[
+\boxed{D_h=\frac{4A}{P_w}}
+\]
+Where \(A\) is the cross-sectional flow area and \(P_w\) is the wetted perimeter.
+\img[0.7]{noncircular.png}
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+\setlength{\tabcolsep}{15pt}
+\begin{tabular}{l c}
+\hline
+\textbf{Geometry} & \textbf{Hydraulic diameter} \\
+\hline
+
+Circular pipe &
+$\displaystyle D_h=D$ \\
+
+Rectangular duct ($a\times b$) &
+$\displaystyle D_h=\frac{2ab}{a+b}$ \\
+
+Square duct ($a\times a$) &
+$\displaystyle D_h=a$ \\
+
+Concentric annulus &
+$\displaystyle D_h=D_o-D_i$ \\
+
+\hline
+\end{tabular}
+\end{center}
+\underline{Turbulent Flow in Noncircular Conduits}\\
+For turbulent flow, we can approximately apply the circular pipe equations using the hydraulic diameter:
+\[
+Re=\frac{\rho VD_h}{\mu}
+\]
+\[
+h_{L,\text{major}}=f\frac{L}{D_h}\frac{V^2}{2g}
+\]
+\underline{Laminar Flow in Noncircular Conduits}\\
+For laminar noncircular flow, the relationship \(f=64/Re\) is generally not valid. The friction factor depends on the cross-sectional geometry. Refer to exact solutions for parallel plates and annular flow in Section 6.9.
+\subsection*{Total Head Loss in a Pipe System}
+Combining all major and minor losses along a flow path:
+\[
+\boxed{
+h_L=
+\sum_i f_i\frac{L_i}{D_i}\frac{V_i^2}{2g}
++\sum_j K_{L,j}\frac{V_j^2}{2g}
+}
+\]
+If the entire pipe system has the same diameter and flow rate, this simplifies to:
+\[
+\boxed{
+h_L=\left(f\frac{L}{D}+\sum_jK_{L,j}\right)
+\frac{V^2}{2g}
+}
+\]
+This is the fundamental equation we will substitute into the mechanical energy equation when solving pipe system problems in Section 8.5.
 \section*{\fbox{8.5 Pipe Flow Examples}}
 \addcontentsline{toc}{section}{8.5 Pipe Flow Examples}
 
