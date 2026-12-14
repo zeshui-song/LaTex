@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{ME 351: Feedback Control Systems}}\\
+    {\large Final Project: Exam Question}\\
+    Zeshui Song, Roy He
+\end{center}
+
+\section*{Problem Introduction}
+
+\textbf{Goal:} Decide between a P or PD controller for a 
+linearized inverted pendulum.
+
+\textbf{Physical Model:} Consider an inverted pendulum with 
+a fixed pivot. An actuator at the pivot will input torque 
+to control the system.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{pendulum.png}
+\end{figure}
+
+Where:
+\begin{itemize}
+    \item $\theta$: angular displacement from upright 
+    equilibrium [rad]
+    \item $J=ml^2$: moment of inertia of mass about pivot 
+    [$\mathrm{kg\,m^2}$]
+    \item $b$: viscous damping at the pivot 
+    [$\mathrm{Nm\,s/rad}$]
+    \item $u$: actuator torque input [$\mathrm{Nm}$]
+\end{itemize}
+
+From Newton's second law of motion:
+\[
+\sum M_O=J\ddot{\theta}
+=mgl\sin\theta-b\dot{\theta}+u
+\]
+
+Applying the small angle approximation $\sin\theta\approx\theta$:
+\[
+ml^2\ddot{\theta}+b\dot{\theta}-mgl\theta=u
+\]
+
+Obtaining the plant transfer function:
+\[
+G(s)=\frac{1}{ml^2s^2+bs-mgl}
+\]
+
+\section*{Part 1: Time Specifications}
+
+Given the desired time specifications:
+
+\begin{itemize}
+    \item 10--90\% Rise time of at most 0.2 seconds
+    \item Settling time of at most 0.5 seconds
+\end{itemize}
+
+Assuming an underdamped system with a damping ratio of 
+about 0.5, sketch these requirements as allowable regions 
+on a root locus plot.
+
+\vspace{4cm}
+
+\section*{Part 2: P Control}
+
+Given:
+\begin{itemize}
+    \item $m=1\ \mathrm{kg}$
+    \item $l=1\ \mathrm{m}$
+    \item $g\approx10\ \mathrm{m/s^2}$
+    \item $b=3\ \mathrm{Nm\,s/rad}$
+\end{itemize}
+
+Consider the controller:
+\[
+C(s)=K_p
+\]
+
+Using a root locus, analyze whether the closed-loop response 
+with a P controller is able to satisfy the time specifications 
+from part 1. If so, what gain(s), and calculate the resulting 
+overshoot. If not, discuss why.
+
+\vspace{5cm}
+
+\section*{Part 3: PD Control}
+
+Now consider the controller
+\[
+C(s)=K_p+K_ds
+\]
+
+Can this controller satisfy the time specifications? If so, 
+what gain(s), and calculate the resulting overshoot. 
+If not, discuss why.
+
+\vspace{5cm}
+
+\section*{Part 4: Noise Rejection}
+
+Suppose there is high frequency output noise in the 
+feedback system:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{block diagram.png}
+\end{figure}
+
+\begin{enumerate}[label=\alph*)]
+
+    \item Derive the noise to output transfer function in 
+    terms of the open loop transfer function $L(s)$.
+
+    \vspace{3cm}
+
+    \item Sketch the Bode magnitude plots of the loop 
+    transfer functions for P and PD control. Label corner 
+    frequencies and slopes. Use:
+    \[
+    C_P(s)=91
+    \]
+    \[
+    C_{PD}(s)=91+13s
+    \]
+
+    \vspace{5cm}
+
+    \item Using a high-frequency approximation, determine 
+    which controller provides better high frequency 
+    noise attenuation.
+
+    \vspace{3cm}
+
+    \item Which is the better controller, explain why.
+
+    \vspace{3cm}
+
+\end{enumerate}
+
+\end{document}

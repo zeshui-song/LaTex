@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{ME 351: Feedback Control Systems}}\\
+    {\large Final Project: Grading Rubric}\\
+    Zeshui Song, Roy He
+\end{center}
+
+\section*{Point Distribution}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lc}
+\hline
+\textbf{Section} & \textbf{Points} \\
+\hline
+Part 1: Time Specifications & 20 \\
+Part 2: P Control & 25 \\
+Part 3: PD Control & 35 \\
+Part 4: Noise Rejection & 20 \\
+\hline
+\textbf{Total} & \textbf{100} \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{General Grading Guidelines}
+
+\begin{itemize}
+    \item Accept equivalent valid solution methods.
+    \item Award partial credit for correct formulation,
+    reasoning, and calculations.
+    \item Do not repeatedly penalize arithmetic errors
+    carried forward from previous steps.
+    \item Accept alternative controller designs that
+    satisfy the stated requirements.
+\end{itemize}
+
+\section*{Part 1: Time Specifications (20 points)}
+
+\begin{itemize}
+    \item (4 pts) Correctly relates rise time to natural
+    frequency: $t_r \approx 1.8/\omega_n$.
+
+    \item (4 pts) Determines the minimum natural frequency:
+    $\omega_n \geq 9$ rad/s.
+
+    \item (4 pts) Correctly relates settling time to pole
+    location: $t_s \approx 4/(\zeta\omega_n)$.
+
+    \item (4 pts) Determines the required pole location:
+    $\operatorname{Re}(s) \leq -8$.
+
+    \item (4 pts) Correctly sketches and shades the
+    combined allowable region.
+\end{itemize}
+
+\section*{Part 2: P Control (25 points)}
+
+\begin{itemize}
+    \item (5 pts) Correctly obtains the closed-loop 
+    transfer function.
+
+    \item (5 pts) Correctly identifies the open-loop 
+    poles, zeros, and relative degree.
+
+    \item (5 pts) Correctly determines the centroid 
+    and asymptote directions.
+
+    \item (5 pts) Correctly sketches the root locus 
+    relative to the allowable region from Part 1.
+
+    \item (5 pts) Correctly concludes that P control 
+    can stabilize the system but cannot satisfy 
+    both time specifications, with justification 
+    based on the settling time.
+\end{itemize}
+
+\section*{Part 3: PD Control (35 points)}
+
+Either coefficient matching or the root locus method
+is acceptable.
+
+\subsection*{Approach 1: Coefficient Matching}
+
+\begin{itemize}
+    \item (5 pts) Correctly obtains the closed-loop
+    characteristic equation.
+
+    \item (10 pts) Correctly matches the coefficients
+    with the standard second-order characteristic
+    equation.
+
+    \item (5 pts) Correctly applies the time specifications
+    from Part 1.
+
+    \item (10 pts) Determines suitable values of
+    $K_p$ and $K_d$.
+
+    \item (5 pts) Calculates the approximate overshoot
+    and concludes whether PD control is suitable.
+\end{itemize}
+
+\subsection*{Approach 2: Root Locus}
+
+\begin{itemize}
+    \item (5 pts) Correctly obtains the loop transfer function for the PD controller.
+
+    \item (5 pts) Selects a suitable desired closed-loop
+    pole location based on Part 1.
+
+    \item (10 pts) Correctly applies the angle condition
+    to determine the controller zero.
+
+    \item (10 pts) Correctly applies the magnitude
+    condition and determines $K_p$ and $K_d$.
+
+    \item (5 pts) Calculates the approximate overshoot
+    and concludes whether PD control is suitable.
+\end{itemize}
+
+\section*{Part 4: Noise Rejection (20 points)}
+
+\begin{itemize}
+    \item (5 pts) Correctly derives the noise-to-output
+    transfer function:
+    \[
+    \frac{Y(s)}{N(s)}=-\frac{L(s)}{1+L(s)}
+    \]
+
+    \item (5 pts) Correctly sketches the Bode magnitude
+    plots for P and PD control, including corner
+    frequencies and slopes.
+
+    \item (5 pts) Correctly applies the high-frequency
+    approximation and concludes that P control provides
+    better high-frequency noise attenuation.
+
+    \item (5 pts) Justifies the choice of controller by
+    discussing the tradeoff between transient performance
+    and high-frequency noise attenuation.
+\end{itemize}
+
+\end{document}
