@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx,float}
+\usepackage{fancyhdr,booktabs}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage[most]{tcolorbox}
+\lstset{
+    language=Matlab,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    keepspaces=true,
+    showstringspaces=false
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\newtcolorbox{notebox}[1][Side Note]{
+    enhanced,
+    breakable,
+    colback=black!2,
+    colframe=black!20,
+    boxrule=0.3pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textit{Side Note:} \textbf{#1}\par\smallskip}
+}
+\newtcolorbox{examplebox}[1][Example]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=black!30,
+    boxrule=0.4pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textbf{Example: #1}\par\smallskip}
+}
+
+\newcommand{\img}[2][0.8]{%
+    \begin{center}
+        \includegraphics[width=#1\linewidth]{#2}
+    \end{center}
+}
+% Header and Footer Setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{PH429 -- Fall 2026}
+\rhead{Project: Paul Ion Trap Stability Analysis}
+\cfoot{\thepage}
+
+\title{\textbf{PH429 Project}\\[0.5ex]\Large Paul Ion Trap Stability Analysis}
+\author{Zeshui Song}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\section*{Overview}
+This project is based on Part A of Problem 2 of the 2024 IPhO, which involves modeling the motion of a charged particle in a Paul trap. The goal is to analyze the stability and bifurcation behavior of the system as the oscillation frequency of the charge density is varied.
+\img[1]{ring charge.png}
+Let:
+\begin{itemize}
+    \item $Q$: charge of the trapped ion
+    \item $m$: mass of the trapped ion
+    \item $R$: radius of the charged ring
+    \item $\lambda$: linear charge density of the ring
+\end{itemize}
+Calculating electric field from dq:
+\[d\vec{E}=\frac{1}{4\pi\varepsilon_o}\frac{dq}{r^2}\hat{r}\]
+\[\vec{r}=\left<0,0,z\right>-\left<Rcos\theta,Rsin\theta,0\right>=\left<-Rcos\theta,-Rsin\theta,z\right>\]
+\[\hat{r}=\frac{\left<-Rcos\theta,-Rsin\theta,z\right>}{\sqrt{R^2+z^2}}\]
+\[dq=\lambda ds\]
+\[\implies \int d\vec{E}=
+\int_{0}^{2\pi R}\frac{\lambda}{4\pi\varepsilon_o}
+\left(\frac{ds}{(R^2+z^2)^{3/2}}\right)
+\left<-R\cos\theta,-R\sin\theta,z\right>\]
+By symmetry, the components of the electric field in the radial 
+directions cancel out, so
+\[E_z=\frac{\lambda}{4\pi\varepsilon_o}
+\int_{0}^{2\pi R}\frac{z}{(R^2+z^2)^{3/2}}ds\]
+\[E_z=\frac{\lambda}{4\pi\varepsilon_o}
+\frac{z}{(R^2+z^2)^{3/2}}(2\pi R)\]
+\[\boxed{E_z=\frac{\lambda Rz}
+{2\varepsilon_o(R^2+z^2)^{3/2}}}\]
+\subsection*{Time varying charge density}
+Notice that for a constant charge density, the electric field will only repell or attract the ion, but will not trap it. Instead, we can use a time varying charge density to trap an ion resulting in oscillatory motion.
+
+Let:
+\[
+\lambda(t)=\lambda_0+u\cos(\Omega t).
+\]
+where
+\begin{itemize}
+    \item $\lambda(t)$: instantaneous linear charge density of the ring (C/m)
+    \item $\lambda_0$: constant (mean) linear charge density of the ring (C/m)
+    \item $u$: amplitude of the oscillating linear charge density (C/m)
+    \item $\Omega$: angular frequency of the oscillating linear charge density (rad/s)
+\end{itemize}
+Since the charge density remains spatially uniform and symmetric about the $z$-axis, the original derivation for the electric field is valid, and we can simply replace $\lambda$ with $\lambda(t)$ to obtain the time-varying electric field:
+\[
+\boxed{
+E_z(z,t)=
+\frac{Rz[\lambda_0+u\cos(\Omega t)]}
+{2\varepsilon_0(R^2+z^2)^{3/2}}
+}
+\]
+\subsection*{Linearizing the electric field}
+The IPhO problem considers small displacements about the center where
+\[|z| \ll R\quad\implies\quad \frac{|z|}{R}\ll 1\]
+Rewriting the electric field in terms of $z/R$:
+\[
+E_z(z,t)
+=\frac{\lambda(t)Rz}
+{2\varepsilon_0(R^2+z^2)^{3/2}}
+=\frac{\lambda(t)z}{2\varepsilon_0R^2}
+\left(1+\frac{z^2}{R^2}\right)^{-3/2}
+\]
+\newpage
+\begin{notebox}[Taylor series expansion]
+\[(1+x)^m = \sum_{n=0}^{\infty} \binom{m}{n} x^n 
+       = 1 + mx + \frac{m(m-1)}{2}x^2 + \frac{m(m-1)(m-2)}{6}x^3 + \cdots \]
+For small values of $x$, we can drop the higher order terms.
+\end{notebox}
+Applying the Taylor series approximation to the electric field:
+\[
+E_z(z,t)=\frac{\lambda(t)z}{2\varepsilon_0R^2}
+\left(1-\frac{3z^2}{2R^2}+\cdots\right)
+\]
+since $\frac{|z|}{R}\ll 1$, we can drop the higher order terms and approximate:
+\[
+\boxed{E_z(z,t)\approx
+\frac{\lambda(t)}{2\varepsilon_0R^2}z}
+\]
+\subsection*{Deriving the equation of motion}
+From Newton's second law,
+\[
+\sum F_z=m\ddot z
+\]
+The force on the ion is given by $F_z=QE_z$, so we have
+\[
+m\ddot z=\frac{Q\lambda(t)}{2\varepsilon_0R^2}z
+\]
+Substituting the time-varying charge density $\lambda(t)$,
+\[
+\ddot z=
+\left[
+\frac{Q\lambda_0}{2\varepsilon_0mR^2}
++
+\frac{Qu}{2\varepsilon_0mR^2}\cos(\Omega t)
+\right]z
+\]
+The IPhO solution uses the following parameters to simplify the equation of motion:
+\[
+\boxed{k^2=\frac{Q\lambda_0}{2\varepsilon_0mR^2}}
+\]
+\[
+\boxed{a=\frac{Qu}{2\varepsilon_0mR^2\Omega^2}}
+\]
+Thus,
+\[
+\boxed{\ddot z=k^2\,z+a\Omega^2\cos\Omega t\,z}
+\]
+\begin{notebox}[Nonlinear model]
+Note that without the linearization, we have the following nonlinear equation of motion:
+\[\ddot z=\frac{QR(\lambda_0+u\cos\Omega t)z}{2\varepsilon_0m(R^2+z^2)^{3/2}}\]
+\end{notebox}
+\newpage
+\section*{Nondimensionalization and separation of timescales}
+\leavevmode\par
+\begin{examplebox}[Strogatz 3.5 Overdamped Bead on a Rotating Hoop (bead on a hoop with GOO)]
+Consider a bead sliding along a circular hoop that rotates about its vertical axis at a constant angular velocity.
+\img[1]{bead on a hoop with GOO.png}
+Where:
+\begin{itemize}
+    \item $m$: mass of the bead
+    \item $r$: radius of the hoop
+    \item $\omega$: angular velocity of the hoop
+    \item $\phi$: angular position of the bead, measured from the downward vertical
+    \item $b$: viscous damping coefficient
+    \item $\rho = r\sin\phi$: distance from the axis of rotation
+\end{itemize}
+\[\sum F_\text{tangential} = m r \ddot\phi = -b\dot\phi - mg\sin\phi + mr\omega^2\sin\phi\cos\phi\]
+\textbf{Dimensional Analysis}\\
+We want to be able to model the system as a first order system, to do this we can neglect the inertial term $mr\ddot\phi \approx 0$, but we need to use dimensional analysis to determine when this is valid.\\\\
+Start by introducing a dimensionless time:
+\[\tau = \frac{t}{T}\]
+where $T$ is an unknown characteristic timescale.\\\\
+\textit{Note that we don't need to introduce a dimensionless $\phi$ because it is already dimensionless}\\\\
+\underline{Transforming the derivatives}\\
+Using the chain rule
+\[
+\dot{\phi}
+=\frac{d\phi}{d\tau}\frac{d\tau}{dt}
+=\frac{1}{T}\frac{d\phi}{d\tau},\qquad
+\ddot{\phi}=\frac{1}{T^2}\frac{d^2\phi}{d\tau^2}
+\]
+Substituting into the equation of motion:
+\[
+\frac{mr}{T^2}\frac{d^2\phi}{d\tau^2}
+=-\frac{b}{T}\frac{d\phi}{d\tau}-mg\sin\phi
++mr\omega^2\sin\phi\cos\phi
+\]
+Since every term has dimensions of force, Strogatz divides through by $mg$ to obtain a dimensionless equation:
+\[
+\frac{r}{gT^2}\frac{d^2\phi}{d\tau^2}
+=-\frac{b}{mgT}\frac{d\phi}{d\tau}
+-\sin\phi+\frac{r\omega^2}{g}\sin\phi\cos\phi
+\]
+We have now three dimensionless groups:
+\[
+\frac{r}{gT^2},\qquad
+\frac{b}{mgT},\qquad
+\frac{r\omega^2}{g}.
+\]
+\textbf{Choose the characteristic timescale}\\
+We want to choose a characteristic timescale \(T\) such that the dimensionless derivatives are of order unity (comparable in magnitude to 1), $$\frac{d\phi}{d\tau}=O(1),\qquad
+\frac{d^2\phi}{d\tau^2}=O(1)$$ allowing us to assess the relative physical significance of each term by comparing its dimensionless coefficient.\\\\
+Recall that we want to neglect the inertial term (to make the system first-order), and assuming the dimensionless derivatives are of order unity, we require:
+\[
+\begin{aligned}
+\frac{r}{gT^2}&\ll 1 &&\text{(negligible inertia)}\\[6pt]
+\frac{b}{mgT}&\sim O(1) &&\text{(damping)}\\[6pt]
+\frac{r\omega^2}{g}&\sim O(1) &&\text{(rotation)}
+\end{aligned}
+\]
+Since we want damping and gravity to be comparable, a natural choice is to set
+\[
+\frac{b}{mgT}=1.
+\]
+Solving for \(T\),
+\[
+\boxed{T=\frac{b}{mg}}
+\]
+This is our characteristic timescale.\\\\
+\textbf{Substituting $T$ back into the EOM}\\
+The dimensionless coefficient of the inertial term becomes
+\[
+\frac{r}{gT^2}
+=\frac{r}{g}\left(\frac{mg}{b}\right)^2
+=\frac{m^2gr}{b^2}.
+\]
+Defining the dimensionless parameters
+\[
+\boxed{
+\epsilon=\frac{m^2gr}{b^2},
+\qquad
+\gamma=\frac{r\omega^2}{g}
+}
+\]
+we get the dimensionless equation of motion:
+\[
+\boxed{
+\epsilon\phi''
+=-\phi'-\sin\phi+\gamma\sin\phi\cos\phi
+}
+\]
+Finally, we can conclude that in order to neglect the inertial term, we require
+\[
+\boxed{\epsilon=\frac{m^2gr}{b^2}\ll1}
+\]
+which physically means that the system is overdamped and the viscous damping is strong enough to dominate the inertial effects.
+\[
+\boxed{b\gg m\sqrt{gr}}
+\]
+\end{examplebox}
+Strogatz's scaling method serves two purposes: \hl{to nondimensionalize the governing equation using physically meaningful characteristic scales and to identify parameter regimes in which certain terms dominate while others become negligible.} In the rotating hoop example, we choose a slow timescale over which viscous damping balances gravity and centrifugal forces, allowing us to neglect inertia.
+
+\textbf{Back to the Paul trap:}\\
+Following a similar intuition as Strogatz's example, the analysis is organized into the following steps:
+\begin{enumerate}
+    \item \textbf{Buckingham $\Pi$ Theorem}\\
+    Identify independent dimensionless groups and possible 
+    characteristic scales.
+
+    \item \textbf{Characteristic Scaling}\\
+    Examine the physical significance of the candidate scales 
+    and select those appropriate for the intended analysis.
+
+    \item \textbf{Nondimensionalization}\\
+    Rewrite the governing equation in terms of the dimensionless 
+    variables and parameters using the selected characteristic scales.
+
+    \item \textbf{Order-of-Magnitude Analysis}\\
+    Examine the relative magnitudes of the dimensionless terms 
+    to establish parameter regimes and justify approximations.
+\end{enumerate}
+\textit{Dimensional analysis establishes what is dimensionally 
+permissible, while physical reasoning (characteristic scaling) 
+establishes what is useful.}
+
+
+\newpage
+RAHHHHHHHHHHH  WORK IN PROGRESS SCRAYYYY
+\[
+\boxed{\ddot z=k^2\,z+a\Omega^2\cos\Omega t\,z}
+\]
+There are two dimensional variables:
+\begin{itemize}
+    \item $z$: with characteristic length scale $L$ (m)
+    \item $t$: with characteristic timescale $T$ (s)
+\end{itemize}
+\[
+\boxed{\tilde z=\frac{z}{L},\qquad \tau=\frac{t}{T}}
+\]
+\textbf{Transforming the derivatives}\\
+Using the chain rule
+\[
+\dot z=\frac{dz}{dt}
+=L\frac{d\tilde z}{dt}
+=L\frac{d\tilde z}{d\tau}\frac{d\tau}{dt}
+=\frac{L}{T}\frac{d\tilde z}{d\tau}
+\]
+\[
+\ddot z=\frac{d^2z}{dt^2}
+=\frac{d}{dt}\left(\frac{L}{T}\frac{d\tilde z}{d\tau}\right)
+=\frac{L}{T}\frac{d^2\tilde z}{d\tau^2}\frac{d\tau}{dt}
+=\frac{L}{T^2}\frac{d^2\tilde z}{d\tau^2}
+\]
+\hl{Using prime notation to indicate derivatives with respect to dimensionless time $\tau$:}
+\[
+z=L\tilde z,\quad \dot z=\frac{L}{T}\tilde z',\quad \ddot z=\frac{L}{T^2}\tilde z''
+\]
+\textbf{Substituting into the EOM}
+\[
+\frac{L}{T^2}\tilde z''
+=k^2L\tilde z
++a\Omega^2L\tilde z\cos(\Omega T\tau)
+\]
+\end{document}
