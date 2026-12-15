@@ -297,6 +297,33 @@ establishes what is useful.}
 
 \newpage
 RAHHHHHHHHHHH  WORK IN PROGRESS SCRAYYYY
+\begin{notebox}[next steps]
+    The purpose of the order-of-magnitude analysis is to identify 
+the parameter regimes and assumptions under which the original 
+nonautonomous system can be approximated by an autonomous 
+second-order system.\\\\
+\textit{Note: autonomous system means $\dot{x} = f(x)$ where $f$ is not dependent on time.}
+\begin{enumerate}
+    \item Identify assumptions that justify the separation of 
+    time scales.
+
+    \item Decompose the motion into slowly and rapidly varying 
+    components.
+
+    \item Average out the fast dynamics while retaining their 
+    mean influence on the slow dynamics.
+
+    \item Obtain an approximate autonomous governing equation.
+
+    \item Perform stability and bifurcation analysis on the 
+    resulting autonomous system.
+\end{enumerate}
+
+Note that the rapidly varying component is not simply neglected. 
+Rather, its explicit time dependence is eliminated while its 
+\hl{average influence on the system is retained.}\\\\
+\textit{IPho gives the assumptions and decomposition directly, I want to motivate it and show it from analysis}
+\end{notebox}
 \[
 \boxed{\ddot z=k^2\,z+a\Omega^2\cos\Omega t\,z}
 \]
