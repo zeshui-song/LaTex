@@ -368,7 +368,7 @@ Geometric similarity alone does not guarantee complete similarity, other physica
 \end{enumerate}
 \begin{examplebox}[Scaling an experimental human airway]
 A scaled experimental airway (model) was accidentally manufactured at 85\% of the intended full-size airway (prototype). Determine the experimental operating conditions needed to reproduce the intended full-scale flow behavior.\\\\
-\textbf{Given:}
+\textbf{\textbf{Given:}}
 \[
 \frac{D_m}{D}=0.85,\qquad Q=85\text{ mL/s},\qquad
 f=15\text{ breaths/min}
@@ -484,7 +484,7 @@ Thus, if the volumetric flow rate is given, the Reynolds number for \textit{circ
 \[
 \boxed{Re=\frac{4\rho Q}{\pi\mu D}}
 \]
-\textbf{Classifcation of Pipe Flow}\\
+\textbf{Classifcation of Pipe Flow}
 \begin{itemize}
     \item \textbf{Laminar:} $Re < 2300$
     \item \textbf{Transitional:} $2300 < Re < 4000$
@@ -727,7 +727,7 @@ Since \(Re=\rho VD/\mu\),
 The Darcy-Weisbach equation applies to both laminar and turbulent pipe flow. \hl{However, \mbox{\(f=64/Re\)} is only valid for fully developed laminar flow through a circular pipe.} For turbulent flow, the friction factor also depends on the relative surface roughness \(\varepsilon/D\), which we will cover in Section 8.4.
 \end{notebox}
 \begin{examplebox}[Gravity-Driven Flow of Sugar Syrup]
-Given:
+\textbf{Given:}
 \[
 \rho=1200\text{ kg/m}^3,\qquad
 \mu=0.10\text{ Pa}\cdot\text{s}
@@ -736,7 +736,7 @@ Given:
 L=0.7\text{ m},\quad D=5\text{ mm},\quad h=0.3\text{ m}
 \]
 \img[0.35]{sugar syrup.png}
-Find: the volumetric flow rate of sugar syrup through the pipe $Q$.
+\textbf{Find:} the volumetric flow rate of sugar syrup through the pipe $Q$.
 \\\\
 \textbf{Solution}\\
 \underline{Find the effective pressure difference}\\
@@ -1179,8 +1179,789 @@ h_L=\left(f\frac{L}{D}+\sum_jK_{L,j}\right)
 This is the fundamental equation we will substitute into the mechanical energy equation when solving pipe system problems in Section 8.5.
 \section*{\fbox{8.5 Pipe Flow Examples}}
 \addcontentsline{toc}{section}{8.5 Pipe Flow Examples}
+This section is primarily an application of the Engineering Bernoulli Equation with the total head loss determined from the equations in Section 8.4.
+\subsection*{Governing Equations}
+Engineering Bernoulli Equation (Mechanical Energy Equation):
+\[
+\boxed{\left(\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1\right)
+-
+\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)
+=h_L}
+\]
+Where total head loss is given by:
+\[
+h_L=
+\sum_i f_i\frac{L_i}{D_i}\frac{V_i^2}{2g}
++\sum_j K_{L,j}\frac{V_j^2}{2g}
+\]
+\textit{If a pump supplies energy to the fluid between the selected points, modify the mechanical energy equation accordingly:}
+\[
+\left(\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1\right)-\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)=h_L-h_p
+\]
+Where \(h_p\) is the head supplied by the pump.
+
+Additional equations:
+\[
+V=\frac{4Q}{\pi D^2},\qquad Re=\frac{\rho VD}{\mu}
+\]
+\[
+f=f\left(Re,\frac{\epsilon}{D}\right)\quad \text{(general turbulent flow)}
+\]
+
+We will classify pipe flow problems into single-path systems and multiple-path systems.
+\subsection*{Single-Path Systems}
+For steady, incompressible flow through a single-path system, conservation of mass requires:
+\[
+\boxed{Q=A_1V_1=A_2V_2=\cdots}
+\]
+\textit{The volumetric flow rate remains constant, but the average velocity may change depending on the cross-sectional area.}
+
+\textbf{Classification of problems}
+\begin{center}
+\begin{tabular}{lll p{7cm}}
+\hline
+\textbf{Given} & \textbf{Find} & \textbf{Method} & \textbf{Approach} \\
+\hline
+$Q,L,D$ & $\Delta p$ & Direct &
+Calculate $V$, $Re$, and $f$, then determine the pressure drop using the energy equation. \\[6pt]
+
+$Q,D,\Delta p$ & $L$ & Direct &
+Calculate $V$, $Re$, and $f$, then rearrange the energy equation to solve for $L$. \\[6pt]
+
+$L,D,\Delta p$ & $Q$ & Iterative &
+Assume $f$, solve for $V$, calculate $Re$, and update $f$. Repeat until convergence, then calculate $Q=VA$. \\[6pt]
+
+$Q,L,\Delta p$ & $D$ & Iterative &
+Assume $D$, calculate $V$, $Re$, $\epsilon/D$, and $f$. Update $D$ using the energy equation and repeat until convergence. \\
+\hline
+\end{tabular}
+\end{center}
+The latter two cases generally require iteration because the friction factor depends on the unknown variable:
+\[
+f=f\left(Re,\frac{\epsilon}{D}\right),\quad Re=\frac{\rho VD}{\mu}=\frac{4\rho Q}{\pi\mu D}
+\]
+\textit{For laminar flow, analytical solutions may be possible using \(f=64/Re\) or Poiseuille's law.}
+
+\textbf{General Problem-Solving Approach:}
+\begin{enumerate}
+    \item Select appropriate endpoints (1 and 2) for applying the mechanical energy equation.
+    \item Identify the known pressures, elevations, and velocities.
+    \item Determine the flow regime using $Re$. If unknown, assume a flow regime.
+    \item Identify all relevant major and minor losses and the appropriate coefficients ($\alpha$, $f$, and $K_L$).
+    \item Use continuity to relate the velocities and flow rate.
+    \item Solve the resulting equation, iterating if necessary.
+    \item Verify the assumed flow regime using the calculated Reynolds number. If invalid, revise the assumption and repeat.
+\end{enumerate}
+\begin{examplebox}[Flow Rate Through a Sudden Contraction]
+\img[0.4]{sudden contraction.png}
+\textbf{Given:}
+\[
+D_1=50\text{ mm},\qquad D_2=25\text{ mm}
+\]
+\[
+\Delta p=p_1-p_2=3.4\text{ kPa}
+\]
+\textbf{Find:} the volumetric flow rate \(Q\) through the pipe.\\\\
+\textbf{Solution}\\
+\underline{Assumptions:} Steady, incompressible, turbulent water flow. Negligible major losses and gravitational effects.\\\\
+\underline{Determine minor loss coefficient}
+\[
+\frac{A_2}{A_1}=\left(\frac{D_2}{D_1}\right)^2=0.25
+\]
+From the sudden contraction loss coefficient diagram (refer to Section 8.4):
+\[
+K_L\approx0.42
+\]
+Therefore the minor loss is:
+\[
+h_L=K_L\frac{V_2^2}{2g}
+\]
+\underline{Apply the Engineering Bernoulli Equation}
+\[
+\left(\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1\right)
+-
+\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)
+=h_L
+\]
+Simplifying via our stated assumptions:
+\begin{itemize}
+    \item Horizontal pipe: $z_1=z_2$.
+    \item Turbulent flow: $\alpha_1\approx\alpha_2\approx 1$.
+    \item Negligible major losses.
+    \item Sudden contraction: $K_L=0.42$, using Munson Fig. 8.25.
+\end{itemize}
+We get:
+\[
+\frac{p_1-p_2}{\rho g}
++\frac{V_1^2-V_2^2}{2g}
+=h_L
+\]
+Substituting the minor loss expression and $\Delta p$:
+\[
+\frac{\Delta p}{\rho g}
++\frac{V_1^2-V_2^2}{2g}
+=0.42\frac{V_2^2}{2g}
+\]
+Multiplying through by \(2g\) and rearranging:
+\[
+\boxed{\frac{2\Delta p}{\rho}=1.42V_2^2-V_1^2}
+\]
+We currently have \textit{one equation and two unknown velocities}. The next step is to use conservation of mass to relate \(V_1\) and \(V_2\).\\\\
+\underline{Apply Conservation of Mass}\\
+For steady, incompressible flow:
+\[
+Q=A_1V_1=A_2V_2
+\]
+Relating the two velocities:
+\[
+V_1=\frac{A_2}{A_1}V_2
+\]
+Recall from Step 1 that \(A_2/A_1=0.25\). Therefore,
+\[
+\boxed{V_1=0.25V_2}
+\]
+Substituting into the Engineering Bernoulli equation:
+\[
+\frac{2\Delta p}{\rho}
+=1.42V_2^2-(0.25V_2)^2=(1.42-0.0625)V_2^2
+\]
+Solving for the downstream velocity:
+\[
+V_2=\sqrt{\frac{2\Delta p}{1.3575\rho}} = 2.238 \text{ m/s}
+\]
+\underline{Determine Flow Rate}
+\[
+Q=A_2V_2=\frac{\pi D_2^2}{4}V_2
+=\frac{\pi(0.025)^2}{4}(2.238)
+\]
+\[
+\boxed{Q=1.099\times10^{-3}\text{ m}^3/\text{s}}
+\]
+\textbf{Verify Flow Regime}\\
+Since the pipe diameter and velocity change across the contraction, calculate the Reynolds number at both sections:
+\[
+Re_1=\frac{\rho V_1D_1}{\mu},
+\qquad
+Re_2=\frac{\rho V_2D_2}{\mu}
+\]
+Assuming water at approximately \(20^\circ\text{C}\):
+\[
+\rho=1000\text{ kg/m}^3,\qquad
+\mu=1.0\times10^{-3}\text{ Pa}\cdot\text{s}
+\]
+Upstream:
+\[
+V_1=0.25V_2=0.5595\text{ m/s}
+\]
+\[
+Re_1=\frac{1000(0.5595)(0.05)}{10^{-3}}
+=\boxed{27,975}
+\]
+Downstream:
+\[
+Re_2=\frac{1000(2.238)(0.025)}{10^{-3}}
+=\boxed{55,950}
+\]
+\hl{Since both Reynolds numbers are significantly greater than 4000, the turbulent flow assumption is justified.}
+\end{examplebox}
+\newpage
+\begin{examplebox}[Determining Pump Head and Total Head Loss]
+\img[0.5]{pump head.png}
+\textbf{Given:}
+\[
+Q=2\text{ ft}^3/\text{s},\qquad D=6\text{ in}
+\]
+\[
+p_2=5\text{ psig},\qquad p_3=50\text{ psig}
+\]
+\[
+z_1=20\text{ ft},\qquad z_4=90\text{ ft}
+\]
+All pipes are commercial steel, and all elbows are flanged.\\\\
+\textbf{Find:} the head supplied by the pump \(h_p\) and the total head loss \(h_L\) from point (3) to (4).\\\\
+\textbf{Solution}\\
+\underline{Establish known values}\\
+Using gauge pressures and selecting the pump elevation as the reference datum:
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Variable} & \textbf{Point 1} & \textbf{Point 2} & \textbf{Point 3} & \textbf{Point 4} \\
+\hline
+$p$ (psig) & 0 & 5 & 50 & 0 \\
+$z$ (ft) & 20 & 0 & 0 & 90 \\
+$V$ & $\approx 0$ & $Q/A$ & $Q/A$ & $Q/A$ \\
+\hline
+\end{tabular}
+\end{center}
+\textit{Points (2) and (3) have approx same elevation and reservoir surface velocity is negligible.}\\\\
+Since the pipe diameter is constant, the average velocity is the same at points (2), (3), and (4):
+\[
+\boxed{V_2=V_3=V_4}
+\]
+\textbf{Approach:} Instead of applying the Engineering Bernoulli equation across the entire system, we will break it into two parts: from (2) to (3) to determine the pump head, and from (3) to (4) to determine the total head loss.\\\\
+\underline{Determine Pump Head}\\
+Apply the Engineering Bernoulli equation from (2) to (3) accounting for the energy added by the pump:
+\[
+\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)
+-
+\left(\frac{p_3}{\rho g}+\alpha_3\frac{V_3^2}{2g}+z_3\right)
+=h_L-h_p
+\]
+Simplifying via the assumptions:
+\begin{itemize}
+    \item $V_2 = V_3$ (constant diameter pipe)
+    \item $\alpha_2\approx\alpha_3\approx 1$ (assuming turbulent flow)
+    \item $z_2=z_3$ (same elevation)
+    \item Negligible minor losses between (2) and (3)
+\end{itemize}
+\[
+\frac{p_2-p_3}{\rho g}=-h_p\quad \implies\quad \boxed{h_p=\frac{p_3-p_2}{\rho g}}
+\]
+Using the specific weight of water, \(\gamma=\rho g=62.4\text{ lb/ft}^3\):
+\[
+h_p=\frac{(50-5)(144)}{62.4}
+= \boxed{103.85\text{ ft}}
+\]
+\underline{Determine the total head loss}\\
+Apply the Engineering Bernoulli equation from (3) to (4):
+\[
+\left(\frac{p_3}{\rho g}+\alpha_3\frac{V_3^2}{2g}+z_3\right)
+-
+\left(\frac{p_4}{\rho g}+\alpha_4\frac{V_4^2}{2g}+z_4\right)
+=h_L
+\]
+Simplifying via the assumptions:
+\begin{itemize}
+    \item $V_3 = V_4$ (constant diameter pipe)
+    \item $\alpha_3\approx\alpha_4\approx 1$ (assuming turbulent flow)
+    \item $p_4=0$ (atmospheric pressure)
+\end{itemize}
+\[
+\frac{p_3}{\rho g}-z_4=h_L
+\]
+Thus,
+\[
+h_L=\frac{50(144)}{62.4}-90
+=
+\boxed{25.38\text{ ft}}
+\]
+\hl{Even though the problem gives information about pipe roughness, elbows, and flow rate, we did not need to explicitly calculate the friction factor or minor loss coefficients to solve for the pump head and total head loss!!}\\\\
+\textit{Selecting appropriate endpoints can significantly simplify pipe flow problems.}
+\end{examplebox}
+\newpage
+\subsection*{Iterative Solution of Pipe Flow Problems}
+As mentioned previously, when the flow rate \(Q\) or diameter \(D\) is unknown, the friction factor is generally also unknown. 
+
+This is because the friction factor for major losses depends on the flow velocity and pipe diameter through the Reynolds number:
+\[
+f=f\left(Re,\frac{\varepsilon}{D}\right),
+\qquad
+Re=\frac{\rho VD}{\mu}
+\]
+\textbf{Approach for solving for an unknown flow rate}\\
+Given the available head loss \(h_L\) and pipe geometry:
+\begin{enumerate}
+    \item Assume an initial friction factor, such as $f=0.02$.
+    \item Calculate the velocity:\\\\
+    \textit{The mechanical energy eqn for a constant-diameter without shaft work is}
+    \[
+\left(\frac{p_1}{\rho g}+z_1\right)
+-
+\left(\frac{p_2}{\rho g}+z_2\right)
+=h_L
+\]
+\textit{Substituting the major and minor head losses:}
+\[
+\frac{\Delta p}{\rho g}+(z_1-z_2)
+=
+\left(f\frac{L}{D}+\sum K_L\right)\frac{V^2}{2g}
+\quad\implies\quad
+    V=\sqrt{\frac{2gh_L}{fL/D+\sum K_L}}
+    \]
+    \item Calculate the Reynolds number:
+    \[
+    Re=\frac{\rho VD}{\mu}
+    \]
+    \item Obtain an updated friction factor from the Moody diagram or Colebrook equation.
+    \item Repeat Steps 2-4 until the friction factor converges.
+\end{enumerate}
+Finally,
+\[
+\boxed{Q=\frac{\pi D^2}{4}V}
+\]
+\textit{Note: Iteration is generally necessary for turbulent flow. For fully developed laminar flow in a circular pipe, substituting \(f=64/Re\) may allow a direct analytical solution.}
+
+\textbf{Approach for solving for an unknown pipe diameter}\\
+Unlike solving for an unknown flow rate, varying the pipe diameter affects three quantities simultaneously:
+\[
+V=\frac{4Q}{\pi D^2},\qquad
+Re=\frac{4\rho Q}{\pi\mu D},\qquad
+\text{Relative roughness}=\frac{\varepsilon}{D}
+\]
+Therefore, changing the diameter affects both the velocity and the friction factor.
+\newpage
+\underline{General approach:}
+\begin{enumerate}
+    \item Select an initial pipe diameter $D$.
+    \item Calculate $V$, $Re$, and $\epsilon/D$.
+    \item Determine $f$ from the Moody diagram.
+    \item Evaluate the mechanical energy equation, including major and minor losses.
+    \item Adjust the diameter until the required conditions are satisfied.
+\end{enumerate}
+Since commercial pipes are available in discrete standard sizes, it is often more practical to test available diameters rather than solve for an exact diameter.
+\begin{examplebox}[Minimum Pipe Diameter]
+\img[0.6]{min pipe d.png}
+\textbf{Given:}
+\[
+Q=100\text{ gpm},\qquad L=27\text{ ft}
+\]
+\[
+z_2-z_1=12\text{ ft}
+\]
+Commercial steel pipe:
+\[
+\varepsilon=0.00015\text{ ft}
+\]
+Inlet:
+\[
+K_L=0.78
+\]
+Two standard elbows, each with equivalent length:
+\[
+\frac{L_e}{D}=30
+\]
+The pump cannot operate if its inlet pressure falls below:
+\[
+\frac{p_{2,\min}}{\rho g}=-20\text{ ft}
+\]
+\textbf{Find:} Minimum acceptable pipe diameter.
+\newpage
+\textbf{Solution:}\\
+\underline{Establish known values}
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+\textbf{Variable} & \textbf{Point 1} & \textbf{Point 2} \\
+\hline
+$p\, ({\text{gage}})$ & 0 & $-20\rho g$ \\
+$V$ & $\approx 0$ & $4Q/(\pi D^2)$ \\
+$z$ & 0 & $12$ ft \\
+\hline
+\end{tabular}
+\end{center}
+\textit{Note: even though there is a pump, it is outside the selected endpoints, therefore we do not need to account for its head.}\\\\
+\underline{Apply the Mechanical Energy Equation}\\
+Between the pond surface (1) and the pump inlet (2):
+\[
+\left(\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1\right)
+-
+\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)
+=h_L
+\]
+Simplifying via our assumptions:
+\begin{itemize}
+    \item Negligible velocity at the pond surface: $V_1\approx 0$.
+    \item Turbulent flow: $\alpha_1\approx\alpha_2\approx 1$.
+\end{itemize}
+Plugging for the known values:
+\[
+(0+0+0)
+-
+\left(-20+\frac{V_2^2}{2g}+12\right)
+=h_L
+\]
+Simplifying:
+\[
+\boxed{8=\frac{V_2^2}{2g}+h_L}
+\]
+\underline{Determine the head loss expression}\\
+The total head loss consists of three contributions:
+\begin{itemize}
+    \item Major loss along the straight pipe:\[
+h_{L,\text{pipe}}=f\frac{27}{D}\frac{V_2^2}{2g}
+\]
+    \item Minor loss at the inlet:\[
+h_{L,\text{entrance}}=0.78\frac{V_2^2}{2g}
+\]
+    \item Minor loss at the two elbows:\\\\
+    Using the equivalent length method:\[
+h_{L,\text{elbows}}
+=2f\frac{L_e}{D}\frac{V_2^2}{2g}
+=60f\frac{V_2^2}{2g}
+\]
+\end{itemize}
+Summing these head losses:
+\[
+\boxed{
+h_L=\left[f\left(\frac{27}{D}+60\right)+0.78\right]
+\frac{V_2^2}{2g}
+}
+\]
+Substituting into the mechanical energy equation:
+\[
+\boxed{
+8=\left[1.78+f\left(\frac{27}{D}+60\right)\right]
+\frac{V_2^2}{2g}
+}
+\]
+\textit{We now need to express \(V_2\) and \(f\) in terms of \(D\) and test candidate pipe diameters.}\\\\
+\underline{Determine the Minimum Pipe Diameter}\\
+Convert the given flow rate:
+\[
+Q=100\text{ gpm}=0.2228\text{ ft}^3/\text{s}
+\]
+Express the velocity in terms of diameter:
+\[
+V_2=\frac{4Q}{\pi D^2}
+\]
+Substituting into the equation previously derived:
+\[
+\boxed{
+8=\left[1.78+f\left(\frac{27}{D}+60\right)\right]
+\frac{8Q^2}{g\pi^2D^4}
+}
+\]
+The friction factor also depends on $D$, so we will need to iterate to find the minimum acceptable diameter.\\\\
+\underline{Testing standard pipe diameters}\\
+Assuming Schedule 40 steel pipes, water with \(\nu\approx1.08\times10^{-5}\text{ ft}^2/\text{s}\), and using the Colebrook equation:
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+\textbf{Nominal size} & \textbf{Internal diameter} & $f$ (approx.) & \textbf{Required head} & \textbf{Acceptable?} \\
+\hline
+1.5 in & 1.610 in & 0.0210 & 33.4 ft & No \\
+2 in   & 2.067 in & 0.0203 & 10.3 ft & No \\
+2.5 in & 2.469 in & 0.0200 & 4.5 ft  & Yes \\
+\hline
+\end{tabular}
+\end{center}
+The acceptance criterion is:
+\[
+\boxed{
+\left[1.78+f\left(\frac{27}{D}+60\right)\right]
+\frac{V_2^2}{2g}\leq8\text{ ft}
+}
+\]
+Therefore, under these assumptions:
+\[
+\boxed{D_{\text{nominal}}=2.5\text{ in}}
+\]
+\end{examplebox}
+\begin{notebox}[Pump Curve, System Curve, and Operating Point]
+Unlike the previous examples, the head supplied by a pump is not necessarily given as a constant. Instead, it is generally a function of the volumetric flow rate:
+\[
+h_p=h_p(Q)
+\]
+Similarly, the head required to drive fluid through a pipe system depends on the flow rate \hl{because the head losses depend on velocity}:
+\[
+h_L=h_L(Q)
+\]
+Therefore, the actual flow rate must satisfy both the pump performance characteristics and the mechanical energy equation of the pipe system.
+
+\textbf{Finding the operating point}\\
+Consider a single-path system containing a pump. Applying the mechanical energy equation:
+\[
+\left(\frac{p_1}{\rho g}+\alpha_1\frac{V_1^2}{2g}+z_1\right)-\left(\frac{p_2}{\rho g}+\alpha_2\frac{V_2^2}{2g}+z_2\right)=h_L-h_p
+\]
+Rearranging for the required pump head:
+\[
+\boxed{
+h_p=
+\frac{p_2-p_1}{\rho g}
++\frac{\alpha_2V_2^2-\alpha_1V_1^2}{2g}
++(z_2-z_1)+h_L
+}
+\]
+The right-hand side defines the system curve, representing the required pump head at a given flow rate.
+\img[0.7]{pump curve.png}
+\end{notebox}
+\subsection*{Multiple-Path Systems}
+Multiple-path systems are analyzed using the same mechanical energy equation as single-path systems, \hl{but with two additional constraints}.
+
+\textbf{1. The net flow out of any node (junction) is zero
+}\\
+For steady, incompressible flow:
+\[
+\boxed{\sum Q_{\text{in}}=\sum Q_{\text{out}}}
+\]
+\textbf{2. Each node has a unique pressure head (HGL)}\\
+Each junction has a unique hydraulic grade line (HGL) value:
+\[
+\boxed{\mathrm{HGL}=\frac{p}{\rho g}+z}
+\]
+This provides a common boundary condition when applying the mechanical energy equation to individual branches.
+\begin{examplebox}[Pipes in parallel]
+\img[0.5]{parallel pipes.png}
+From conservation of mass at either node:
+\[
+\boxed{Q=Q_1+Q_2}
+\]
+Note that flow rates through each branch can be different (due to different diameters, losses, etc.).\\\\
+Applying the Engineering Bernoulli equation along branch 1:
+\[
+\left(\frac{p_A}{\rho g}+\alpha_A\frac{V_A^2}{2g}+z_A\right)
+-
+\left(\frac{p_B}{\rho g}+\alpha_B\frac{V_B^2}{2g}+z_B\right)
+=h_{L,1}
+\]
+similarly for branch 2:
+\[
+\left(\frac{p_A}{\rho g}+\alpha_A\frac{V_A^2}{2g}+z_A\right)
+-
+\left(\frac{p_B}{\rho g}+\alpha_B\frac{V_B^2}{2g}+z_B\right)
+=h_{L,2}
+\]
+Since both paths share the same endpoints:
+\[
+\boxed{h_{L,1}=h_{L,2}}
+\]
+This assumes no pumps and minor losses are accounted for at the nodes.\\\\
+\underline{Express the individual head losses}\\
+For each constant-diameter branch:
+\[
+h_{L,i}=
+\left(f_i\frac{L_i}{D_i}+\sum K_{L,i}\right)
+\frac{V_i^2}{2g}
+\]
+Using \(V_i=Q_i/A_i\), each head loss can be expressed as a function of its respective flow rate.
+
+Therefore, solve the following equations simultaneously:
+\[
+\boxed{
+\begin{aligned}
+Q_1+Q_2&=Q\\
+h_{L,1}(Q_1)&=h_{L,2}(Q_2)
+\end{aligned}
+}
+\]
+Iteration may be necessary since the friction factor in each branch depends on its respective Reynolds number.\\\\
+\textit{Physical intuition: The flow distributes itself between the branches such that the mechanical energy loss between their common endpoints is equal. More flow generally passes through the branch offering less resistance.}
+\end{examplebox}
+\begin{examplebox}[Parallel Pool Filtration System]
+Goal: Determine how the total flow rate is distributed between a filter branch and a bypass branch, and determine the required pump outlet pressure.\\\\
+Unlike our previous parallel pipe configuration, the two branches discharge separately rather than reconnecting at a common downstream junction.
+\img[0.6]{pool filter.png}
+\textbf{Given:}
+\[
+Q=30\text{ gpm},\qquad D=0.824\text{ in}
+\]
+\[
+L_f=20\text{ ft},\quad L_b=40\text{ ft}
+\]
+\[
+L_{\text{common}}=10\text{ ft}
+\]
+Water temperature: \(75^\circ\text{F}\).\\\\
+The pressure loss through the filter is given empirically by:
+\[
+\boxed{\Delta p_{\text{filter}}=0.6Q_f^2}
+\]
+where pressure is in psi and flow rate is in gpm.\\\\
+\textbf{Find:} \(Q_f,\ Q_b,\ p_1\).\\\\
+\textbf{Solution:}\\
+\underline{Apply conservation of mass}\\
+At node \(J\):
+\[
+\boxed{Q_f+Q_b=30\text{ gpm}}
+\]
+\underline{Establish known values}\\
+Defining the outlet evelvation as the datum.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Variable} & \textbf{Pump discharge (1)} & \textbf{Filter outlet (2)} & \textbf{Bypass outlet (3)} \\
+\hline
+$p\,({\text{gage}})$ & $p_1$ & $0$ & $0$ \\
+$V$ & $Q/A$ & $Q_f/A$ & $Q_b/A$ \\
+$z$ & $z_1$ & $0$ & $0$ \\
+\hline
+\end{tabular}
+\end{center}
+Note that while the outlets have the same pressure and elevation, their velocities may differ due to different flow rates, thus we cannot equate head losses like for the parallel pipe example.\\\\
+\underline{Apply the Engineering Bernoulli equation}\\
+Assuming turbulent flow, $\alpha\approx 1$.\\\\
+Filter path (1 → 2):
+\[
+\left(\frac{p_1}{\rho g}+\frac{V_1^2}{2g}+z_1\right)
+-
+\left(\frac{V_f^2}{2g}\right)
+=h_{L,c}+h_{L,f}
+\]
+Bypass path (1 → 3):
+\[
+\left(\frac{p_1}{\rho g}+\frac{V_1^2}{2g}+z_1\right)
+-
+\left(\frac{V_b^2}{2g}\right)
+=h_{L,c}+h_{L,b}
+\]
+Where:
+\begin{itemize}
+    \item $h_{L,c}$: Major head loss through the common 10-ft pipe.
+    \item $h_{L,f}$: Sum of major and minor head losses through the filter branch, including the loss due to the filter itself.
+    \item $h_{L,b}$: Sum of major and minor head losses through the bypass branch.
+\end{itemize}
+Subtracting the two equations simplifies to:
+\[
+-\frac{V_f^2}{2g}+\frac{V_b^2}{2g}
+=h_{L,f}-h_{L,b}
+\]
+Rearranging:
+\[
+\frac{V_f^2}{2g}+h_{L,f}
+=
+\frac{V_b^2}{2g}+h_{L,b}
+\]
+We now have two governing equations:
+\[
+\boxed{
+\begin{aligned}
+Q_f+Q_b&=30\text{ gpm}\\[6pt]
+\frac{V_f^2}{2g}+h_{L,f}
+&=\frac{V_b^2}{2g}+h_{L,b}
+\end{aligned}
+}
+\]
+\underline{Express the head losses}
+\begin{itemize}
+    \item Filter branch:\\
+    The total head loss consists of major pipe losses, minor fitting losses, and the pressure loss through the filter:
+\[
+h_{L,f}=
+\left(f_f\frac{L_f}{D}+\sum K_{L,f}\right)
+\frac{V_f^2}{2g}
++\frac{\Delta p_{\text{filter}}}{\rho g}
+\]
+where
+\[
+\Delta p_{\text{filter}}=0.6Q_f^2
+\]
+    \item Bypass branch:\\
+\[
+h_{L,b}=
+\left(f_b\frac{L_b}{D}+\sum K_{L,b}\right)
+\frac{V_b^2}{2g}
+\]
+\end{itemize}
+\underline{Substituting the head loss expressions into the governing equations}
+\[
+\left(1+f_f\frac{L_f}{D}+\sum K_{L,f}\right)
+\frac{V_f^2}{2g}
++\frac{\Delta p_{\text{filter}}}{\rho g}
+=\left(1+f_b\frac{L_b}{D}+\sum K_{L,b}\right)
+\frac{V_b^2}{2g}
+\]
+Writing the velocities in terms of flow rates:
+\[
+V_f=\frac{Q_f}{A},\qquad V_b=\frac{Q_b}{A}
+\]
+We now have two equations and two unknowns, \(Q_f\) and \(Q_b\). We can solve these equations iteratively, since the friction factors depend on the Reynolds numbers of each branch.\\\\
+Note that the pressure loss through the filter requries $Q_f$ in gpm and gives pressure in psi. We need to convert to consistent units.\\\\
+\underline{Finally find the pump outlet pressure}\\
+After finding the flow rates $Q_f$ and $Q_b$, we can use the mechanical energy equation along either branch to determine the required pump outlet pressure \(p_1\).
+\end{examplebox}
 
 \section*{\fbox{8.6 Pipe Flowrate Measurement}}
 \addcontentsline{toc}{section}{8.6 Pipe Flowrate Measurement}
+This section introduces different techniques for experimentally determining fluid velocity and volumetric flow rate.
 
+Given the lecture material, I will focus on restriction flow meters which uses the same techniques as dicussed in section 8.5.
+\subsection*{Direct Methods}
+The volumetric flow rate can be measured directly by collecting a known volume of fluid over a measured time interval:
+\[
+\boxed{Q_{\text{avg}}=\frac{\Delta\mathcal{V}}{\Delta t}}
+\]
+Examples include:
+\begin{itemize}
+    \item Collecting air in a bag from a fan
+    \item Positive displacement meters (piston, gear, or diaphragm)
+\end{itemize}
+\subsection*{Restriction Flow Meters}
+Restriction flow meters determine the volumetric flow rate by measuring the pressure difference induced by a reduction in cross-sectional area.
+\img[0.8]{flow meter.png}
+\textbf{Fundamental operating principle}
+As the cross-sectional area decreases, continuity requires the velocity to increase:
+\[
+A_1>A_2
+\quad\Rightarrow\quad
+V_1<V_2
+\]
+From Bernoulli's equation, for ideal horizontal flow:
+\[
+V_1<V_2
+\quad\Rightarrow\quad
+p_1>p_2
+\]
+Therefore, measuring the pressure difference
+\[
+\boxed{\Delta p=p_1-p_2}
+\]
+allows us to infer the flow rate through the pipe.
+
+This is essentially an application of the Venturi effect covered in chapter 3.
+
+Assuming steady, incompressible, horizontal flow. Using continuity and Bernoulli's equation, the ideal volumetric flow rate is:
+\[
+Q_{\text{ideal}}=A_2\sqrt{
+\frac{2(p_1-p_2)}
+{\rho[1-(A_2/A_1)^2]}
+}
+\]
+To account for nonideal flow, introduce the discharge coefficient \(C_d\):
+\[
+\boxed{
+Q=C_d A_2\sqrt{\frac{2\Delta p}{\rho(1-\beta^4)}}
+}
+\]
+where
+\[
+\beta=\frac{D_2}{D_1},
+\qquad
+C_d=\frac{Q_{\text{actual}}}{Q_{\text{ideal}}}
+\]
+\section*{\fbox{Chapter 9: External Flow (Lift and Drag)}}
+\addcontentsline{toc}{section}{Chapter 9: External Flow (Lift and Drag)}
+This is just a \textit{brief} summary of lift and drag equations.
+
+When a fluid flows around a body, the resultant fluid force arises from the surface pressure \(p\) and viscous wall shear stress \(\tau_w\) distributions.
+\img[0.8]{lift and drag.png}
+\subsection*{Lift and drag coefficients}
+Since the pressure and shear stress distributions are often difficult to determine, dimensionless coefficients are introduced:
+\[
+\boxed{C_D=\frac{\mathcal{D}}{\frac12\rho U^2A}}
+\]
+\[
+\boxed{C_L=\frac{\mathcal{L}}{\frac12\rho U^2A}}
+\]
+Where:
+\begin{itemize}
+    \item $U$: Upstream fluid velocity.
+    \item $\rho$: Fluid density.
+    \item $A$: Characteristic reference area.
+    \item $\frac{1}{2}\rho U^2$: Dynamic pressure.
+\end{itemize}
+The characteristic area is typically defined as either the frontal area (projected perpendicular to the flow) or the planform area (projected as viewed from above). The chosen reference area must be specified.
+\subsection*{Lift and drag forces}
+The resultant forces are obtained by integrating the pressure and wall shear stress contributions over the body surface.
+\[
+\boxed{
+\mathcal{D}=\int_A p\cos\theta\,dA
++\int_A\tau_w\sin\theta\,dA
+}
+\]
+\[
+\boxed{
+\mathcal{L}=-\int_A p\sin\theta\,dA
++\int_A\tau_w\cos\theta\,dA
+}
+\]
+Where \(p\) is the surface pressure, \(\tau_w\) is the wall shear stress, and \(\theta\) defines the local surface orientation.
+\img[0.8]{lift force}
+Alternatively, using the dimensionless lift and drag coefficients:
+\[
+\boxed{\mathcal{D}=\frac12\rho U^2AC_D}
+\]
+
+\[
+\boxed{\mathcal{L}=\frac12\rho U^2AC_L}
+\]
 \end{document}
