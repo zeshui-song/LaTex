@@ -1,0 +1,568 @@
+﻿\documentclass[12pt]{article}
+\usepackage{amssymb, amsmath, amsfonts, bm, graphicx, geometry}
+\usepackage{tabularx, booktabs, float, enumitem, multicol, mathtools}
+\usepackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}
+\setlist[itemize,2]{label=--}
+\setlist[itemize,3]{label=$\circ$}
+\setlist[itemize,4]{label=$\cdot$}
+\usepackage{parskip} % Auto-manages paragraph spacing and removes indentations
+\usepackage{siunitx}  % Eases typesetting of numbers and units
+\usepackage[hidelinks]{hyperref}
+
+% US customary units
+\DeclareSIUnit{\inch}{in}
+\DeclareSIUnit{\foot}{ft}
+\DeclareSIUnit{\yard}{yd}
+\DeclareSIUnit{\mile}{mi}
+
+\DeclareSIUnit{\slug}{slug}
+\DeclareSIUnit{\lbm}{lbm}
+\DeclareSIUnit{\lbf}{lbf}
+
+\DeclareSIUnit{\psi}{psi}
+\DeclareSIUnit{\psf}{psf}
+
+\DeclareSIUnit{\gallon}{gal}
+\DeclareSIUnit{\quart}{qt}
+\DeclareSIUnit{\fahrenheit}{F}
+\DeclareSIUnit{\rankine}{R}
+\sisetup{
+    per-mode = fraction
+}
+\usepackage{soul}
+\usepackage{mathrsfs}
+
+\geometry{margin=1in}
+
+% Uppercase Volume with thicker, higher line
+\newcommand{\vol}{\mathord{\text{\ooalign{\hidewidth $V$\hidewidth\cr\kern-0.5pt\raisebox{0.8ex}{\rule[0pt]{1em}{0.5pt}}}}}}
+
+% Lowercase Volume with built-in shifts
+\newcommand{\svol}{%
+  \mathord{\text{\ooalign{%
+    \hfil$v$\hfil\cr
+    \hfil\rule[0.6ex]{0.8em}{0.5pt}\hfil
+  }}}%
+}
+
+\usepackage[most]{tcolorbox}
+
+% Minimal boxes: no colored title bars or rounded corners
+\newtcolorbox{examplebox}[1][Example]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=black!30,
+    boxrule=0.4pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textbf{Example: #1}\par\smallskip}
+}
+
+\newtcolorbox{notebox}[1][Side Note]{
+    enhanced,
+    breakable,
+    colback=black!2,
+    colframe=black!20,
+    boxrule=0.3pt,
+    arc=0pt,
+    left=7pt, right=7pt,
+    top=5pt, bottom=5pt,
+    before upper={\textit{Side Note:} \textbf{#1}\par\smallskip}
+}
+% Default image width is 0.8\textwidth, can be overridden by optional argument \img[0.5]{overview.png}
+\newcommand{\img}[2][0.8]{%
+    \begin{center}
+        \includegraphics[width=#1\textwidth]{#2}
+    \end{center}
+}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\begin{document}
+
+\begin{center}
+{\LARGE ESC-340 Fluid Mechanics \& Flow Systems Notes\par}
+\end{center}
+\hrule
+\vspace{1.5em}
+\begin{center}
+    {\LARGE\bfseries General Approach to Fluid Mechanics Problems\par}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        inner sep=8pt,
+        text width=6cm
+    },
+    wide/.style={
+        box,
+        text width=13cm,
+        fill=gray!10
+    },
+    arrow/.style={-Stealth, thick}
+]
+
+\node[wide] (start) {
+    \textbf{Read the problem and identify the unknowns}
+};
+
+\node[wide, below=of start] (decision1) {
+    \textbf{Is the fluid undergoing relative motion or deformation?}
+};
+
+\node[box, below=1cm of decision1, xshift=-3.5cm] (statics) {
+    \textbf{Fluid Statics / Rigid-Body Motion}\\
+    Chapter 2
+};
+
+\node[box, below=1cm of decision1, xshift=3.5cm] (dynamics) {
+    \textbf{Fluid Dynamics}\\
+    Chapters 3--8
+};
+
+\node[wide, below=of dynamics, xshift=-3.5cm] (decision2) {
+    \textbf{Do we need local flow properties or overall behavior?}
+};
+
+\node[box, below=1cm of decision2, xshift=-3.5cm] (differential) {
+    \textbf{Differential Analysis}\\[4pt]
+    Velocity fields, pressure fields, deformation, shear stress.\\[4pt]
+    Chapters 4 and 6
+};
+
+\node[box, below=1cm of decision2, xshift=3.5cm] (integral) {
+    \textbf{Integral / Overall Analysis}\\[4pt]
+    Forces, torques, flow rates, energy losses.\\[4pt]
+    Chapters 3, 5 and 8
+};
+
+\node[wide, below=of differential, xshift=3.5cm] (scaling) {
+    \textbf{Separate Category: Scaling and Experimental Modeling}\\[4pt]
+    Chapter 7: Dimensional Analysis and Similitude
+};
+
+\draw[arrow] (start) -- (decision1);
+\draw[arrow] (decision1.south) -- ++(0,-0.4)
+    -| node[pos=0.75,left]{No} (statics.north);
+\draw[arrow] (decision1.south) -- ++(0,-0.4)
+    -| node[pos=0.75,right]{Yes} (dynamics.north);
+
+\draw[arrow] (dynamics.south) -- (dynamics.south |- decision2.north);
+
+\draw[arrow] (decision2.south) -- ++(0,-0.4)
+    -| node[pos=0.75,left]{Local} (differential.north);
+\draw[arrow] (decision2.south) -- ++(0,-0.4)
+    -| node[pos=0.75,right]{Overall} (integral.north);
+
+\end{tikzpicture}
+\end{center}
+\newpage
+\section*{Procedure for Closing a System of Equations}
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.7cm,
+    box/.style={
+        draw,
+        rounded corners=3pt,
+        text width=0.85\textwidth,
+        align=center,
+        inner sep=8pt
+    },
+    arrow/.style={-{Stealth}, thick}
+]
+
+\node[box] (governing) {
+    Select the governing equation based on the desired unknown.
+};
+
+\node[box, below=of governing] (assumptions) {
+    Apply assumptions and simplify.
+};
+
+\node[box, below=of assumptions] (unknowns) {
+    Identify remaining unknowns.
+};
+
+\node[box, below=of unknowns] (relationships) {
+    \textbf{Obtain additional relationships}\\[6pt]
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{
+        p{0.35\textwidth}
+        p{0.43\textwidth}
+    }
+        \hline
+        \textbf{Unknown} & \textbf{Relationship} \\
+        \hline
+        Velocity / flow rate & Continuity \\
+        Pressure & Bernoulli / hydrostatics \\
+        Shear stress & Constitutive equations \\
+        Body motion & Rigid-body mechanics \\
+        Energy losses & Chapter 8 correlations \\
+        \hline
+    \end{tabular}
+};
+
+\node[box, below=of relationships] (repeat) {
+    Repeat until there are sufficient equations
+    to solve for the unknowns.
+};
+
+\draw[arrow] (governing) -- (assumptions);
+\draw[arrow] (assumptions) -- (unknowns);
+\draw[arrow] (unknowns) -- (relationships);
+\draw[arrow] (relationships) -- (repeat);
+
+\end{tikzpicture}
+\end{center}
+\newpage
+\begin{center}
+    {\LARGE\bfseries Summary of Governing Equations\par}
+\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{2pt}
+\begin{tabularx}{\textwidth}{XXc}
+\toprule
+\textbf{What am I trying to find?} &
+\textbf{Where should I start?} &
+\textbf{Ch.} \\
+\midrule
+
+Viscous drag or fluid viscosity & Newton's law of viscosity + force balance & 1 \\
+\midrule
+
+Pressure in stationary fluid & Hydrostatic pressure equation & 2 \\
+Force on submerged object & Hydrostatic force balance & 2 \\
+Location of resultant pressure force & Center of pressure / pressure prism & 2 \\
+Buoyancy or flotation & Archimedes' principle + equilibrium & 2 \\
+Free surface shape in accelerating container & Pressure field equation & 2 \\
+Pressure or velocity from measuring devices & Hydrostatics / Bernoulli & 2, 3 \\
+\midrule
+
+Pressure and velocity at different points & Bernoulli equation & 3 \\
+Pressure variation across curved streamlines & Normal equation of motion & 3 \\
+\midrule
+
+Particle acceleration & Material derivative & 4 \\
+\midrule
+
+Flow rate or accumulation of fluid & Conservation of mass & 5 \\
+Flow rate from a velocity profile & $Q=\int_A \vec{V}\cdot\hat{n}\,dA$ & 5, 6 \\
+Force, thrust or equilibrium position involving moving fluid & Linear momentum RTT + body mechanics & 5 \\
+Torque or rotational speed & Angular momentum RTT & 5 \\
+Heat, work, and energy transfer & Conservation of energy & 5 \\
+\midrule
+
+Whether a velocity field satisfies mass conservation & Differential continuity & 6 \\
+Rotation or deformation of fluid elements & Velocity gradients & 6 \\
+Streamlines of a given velocity field & Stream function or streamline equation & 4, 6 \\
+Shear stress from a velocity field & Stress-deformation relationships & 6 \\
+Unknown velocity profile & Continuity + Navier--Stokes + boundary conditions & 6 \\
+Pressure field given a velocity field & Navier--Stokes or Euler equations & 6 \\
+\midrule
+
+Experimental scaling & Buckingham Pi and similitude & 7 \\
+\midrule
+
+Pressure drop, flow rate, pipe diameter or pump requirements & Mechanical energy equation + continuity + loss correlations & 8 \\
+
+\bottomrule
+\end{tabularx}
+\end{center}
+\newpage
+\begin{center}
+    {\LARGE\bfseries Summary of Assumptions\par}
+\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Assumption} & \textbf{Mathematical consequence} \\
+\midrule
+
+Steady & $\partial()/\partial t=0$ \\
+
+Incompressible & $\nabla\cdot\vec{V}=0$ \\
+
+Constant density & $\rho=\text{constant}$ \\
+
+Inviscid & Neglect viscous stresses \\
+
+Irrotational & $\nabla\times\vec{V}=0$ \\
+
+Fully developed & Velocity profile independent of streamwise position \\
+
+Unidirectional & Only one nonzero velocity component \\
+
+Two-dimensional flow in $xy$ & $w=0,\quad \partial()/\partial z=0$ \\
+
+Axisymmetric & $\partial()/\partial\theta=0$ \\
+
+No swirl & $V_\theta=0$ \\
+
+Symmetric velocity profile & Normal velocity gradient vanishes at symmetry plane \\
+
+Fixed control volume & $\vec{V}_{\text{rel}}=\vec{V}$ \\
+
+Steady flow in a fixed CV & Accumulation terms vanish \\
+
+Stationary wall, no slip & $\vec{V}=0$ at the wall \\
+
+Moving wall, no slip & $\vec{V}=\vec{V}_{\text{wall}}$ \\
+
+Impermeable boundary & $\vec{V}_{\text{rel}}\cdot\hat{n}=0$ \\
+
+Uniform cross-sectional velocity & Simplify surface integrals to algebraic terms \\
+
+Horizontal flow & $\Delta z=0$ \\
+
+Open to atmosphere & $p_{\text{gage}}=0$ at exposed surface \\
+
+Free jet with negligible surface tension & $p_{\text{jet}}=p_{\text{surroundings}}$ \\
+
+Large reservoir & Surface velocity $V\approx 0$ \\
+
+Stagnation point & $V=0$ \\
+
+Straight streamlines, steady inviscid flow & Hydrostatic pressure variation normal to flow \\
+
+No shaft work & $h_p=h_t=0$ \\
+
+Negligible mechanical energy losses & $h_L=0$ \\
+
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\begin{center}
+    {\LARGE\bfseries Flowchart for Chapter 8 Pipe Flow\par}
+\end{center}
+\begin{center}
+\resizebox{!}{0.95\textheight}{%
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    every node/.style={font=\small},
+    block/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        text width=15.5cm,
+        inner sep=5pt
+    },
+    branch/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        text width=7.3cm,
+        inner sep=5pt
+    },
+    regime/.style={
+        draw,
+        rounded corners=3pt,
+        align=center,
+        text width=4.7cm,
+        minimum height=3cm,
+        inner sep=5pt
+    },
+    group/.style={
+        inner sep=0pt,
+        outer sep=0pt
+    },
+    arrow/.style={-{Stealth}, thick}
+]
+
+% Establish system
+\node[block] (start) {
+    \textbf{1. Establish the Pipe System}\\
+    Select endpoints, identify known pressures,
+    elevations, velocities, and shaft work.
+};
+
+\node[block, below=of start] (path) {
+    \textbf{Single-Path or Multiple-Path System?}
+};
+
+% Single and multiple paths
+\node[branch, below=of path, xshift=-4cm,
+    minimum height=1.6cm] (single) {
+    \textbf{Single Path}\\
+    $Q=A_1V_1=A_2V_2=\cdots$\\
+    Same flow rate throughout.
+};
+
+\node[branch, below=of path, xshift=4cm,
+    minimum height=1.6cm] (multiple) {
+    \textbf{Multiple Paths}\\
+    $\sum Q_{\mathrm{in}}=\sum Q_{\mathrm{out}}$\\
+    Energy equation along each path.
+};
+
+\node[group, fit=(single)(multiple)] (pathgroup) {};
+
+% Engineering Bernoulli
+\node[block, below=0.7cm of pathgroup] (energy) {
+    \textbf{2. Apply the Engineering Bernoulli Equation}\\[3pt]
+    $\displaystyle
+    \left(\frac{p_1}{\gamma}
+    +\alpha_1\frac{V_1^2}{2g}+z_1\right)
+    -
+    \left(\frac{p_2}{\gamma}
+    +\alpha_2\frac{V_2^2}{2g}+z_2\right)
+    =h_L-h_p+h_t$
+};
+
+% Head losses
+\node[block, below=of energy] (loss) {
+    \textbf{3. Identify Relevant Energy Losses}\\
+    $h_L=h_{\mathrm{major}}+h_{\mathrm{minor}}$
+};
+
+\node[branch, below=of loss, xshift=-4cm,
+    minimum height=2cm] (major) {
+    \textbf{Major Losses}\\[3pt]
+    $\displaystyle
+    h_{\mathrm{major}}
+    =\sum_i f_i\frac{L_i}{D_i}\frac{V_i^2}{2g}$\\[3pt]
+    Friction along pipes.
+};
+
+\node[branch, below=of loss, xshift=4cm,
+    minimum height=2cm] (minor) {
+    \textbf{Minor Losses}\\[3pt]
+    $\displaystyle
+    h_{\mathrm{minor}}
+    =\sum_j K_{L,j}\frac{V_j^2}{2g}$\\[3pt]
+    Fittings, entrances, exits, area changes.
+};
+
+\node[group, fit=(major)(minor)] (lossgroup) {};
+
+% Reynolds number
+\node[block, below=0.7cm of lossgroup] (reynolds) {
+    \textbf{4. Determine the Flow Regime}\\[3pt]
+    $\displaystyle Re=\frac{\rho VD}{\mu}$
+};
+
+\node[regime, below=of reynolds, xshift=-5.3cm] (laminar) {
+    \textbf{Laminar}\\
+    $Re<2300$\\[3pt]
+    $\displaystyle f=\frac{64}{Re}$\\
+    $\alpha=2$\\[3pt]
+    Fully developed circular pipe.
+};
+
+\node[regime, below=of reynolds] (transition) {
+    \textbf{Transitional}\\
+    $2300<Re<4000$\\[3pt]
+    Uncertain flow regime and friction factor.
+};
+
+\node[regime, below=of reynolds, xshift=5.3cm] (turbulent) {
+    \textbf{Turbulent}\\
+    $Re>4000$\\[3pt]
+    $f=f(Re,\epsilon/D)$\\
+    $\alpha\approx1$\\[3pt]
+    Moody diagram / Colebrook equation.
+};
+
+\node[group, fit=(laminar)(transition)(turbulent)]
+    (regimegroup) {};
+
+% Direct or iterative
+\node[block, below=0.7cm of regimegroup] (determine) {
+    \textbf{5. Is the Friction Factor Determinable
+    from Known Quantities?}
+};
+
+\node[branch, below=of determine, xshift=-4cm,
+    minimum height=2.7cm] (direct) {
+    \textbf{Yes: Direct Solution}\\[3pt]
+    Typically finding:\\
+    Pressure drop $\Delta p$\\
+    Pipe length $L$\\
+    Pump head $h_p$
+};
+
+\node[branch, below=of determine, xshift=4cm,
+    minimum height=2.7cm] (iterative) {
+    \textbf{No: Iterative Solution}\\[3pt]
+    Typically finding $Q$ or $D$.\\
+    Assume $\rightarrow$ Calculate $\rightarrow$ Update\\
+    Repeat until convergence.\\
+    Laminar flow may permit a direct solution.
+};
+
+\node[group, fit=(direct)(iterative)] (solutiongroup) {};
+
+% Verify
+\node[block, below=0.7cm of solutiongroup] (verify) {
+    \textbf{6. Verify Solution and Assumed Flow Regime}
+};
+
+% Connections
+\draw[arrow] (start) -- (path);
+
+% Split into paths
+\coordinate (p1) at ($(path.south)+(0,-0.25cm)$);
+\draw (path.south) -- (p1);
+\draw[arrow] (p1) -| (single.north);
+\draw[arrow] (p1) -| (multiple.north);
+
+% Merge paths
+\coordinate (p2) at ($(pathgroup.south)+(0,-0.3cm)$);
+\draw (single.south) |- (p2);
+\draw (multiple.south) |- (p2);
+\draw[arrow] (p2) -- (energy.north);
+
+\draw[arrow] (energy) -- (loss);
+
+% Split into losses
+\coordinate (p3) at ($(loss.south)+(0,-0.25cm)$);
+\draw (loss.south) -- (p3);
+\draw[arrow] (p3) -| (major.north);
+\draw[arrow] (p3) -| (minor.north);
+
+% Merge losses
+\coordinate (p4) at ($(lossgroup.south)+(0,-0.3cm)$);
+\draw (major.south) |- (p4);
+\draw (minor.south) |- (p4);
+\draw[arrow] (p4) -- (reynolds.north);
+
+% Split into flow regimes
+\coordinate (p5) at ($(reynolds.south)+(0,-0.25cm)$);
+\draw (reynolds.south) -- (p5);
+\draw[arrow] (p5) -| (laminar.north);
+\draw[arrow] (p5) -- (transition.north);
+\draw[arrow] (p5) -| (turbulent.north);
+
+% Merge flow regimes
+\coordinate (p6) at ($(regimegroup.south)+(0,-0.3cm)$);
+\draw (laminar.south) |- (p6);
+\draw (transition.south) -- (p6);
+\draw (turbulent.south) |- (p6);
+\draw[arrow] (p6) -- (determine.north);
+
+% Split into solution methods
+\coordinate (p7) at ($(determine.south)+(0,-0.25cm)$);
+\draw (determine.south) -- (p7);
+\draw[arrow] (p7) -| (direct.north);
+\draw[arrow] (p7) -| (iterative.north);
+
+% Merge solution methods
+\coordinate (p8) at ($(solutiongroup.south)+(0,-0.3cm)$);
+\draw (direct.south) |- (p8);
+\draw (iterative.south) |- (p8);
+\draw[arrow] (p8) -- (verify.north);
+
+\end{tikzpicture}%
+}
+\end{center}
+\end{document}
