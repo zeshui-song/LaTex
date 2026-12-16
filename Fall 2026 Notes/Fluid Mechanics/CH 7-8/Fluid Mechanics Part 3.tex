@@ -922,7 +922,23 @@ Dividing the mechanical energy equation by $g$:
 \]
 Where $h_L$ is the mechanical energy loss per unit weight (m),
 also known as the total head loss.
-
+\begin{notebox}[Relationship between head and power]
+Since head represents mechanical energy per unit weight [J/N], multiplying by $g$ gives the energy per unit mass:
+\[gh \quad\text{[J/kg]}\]
+Then multiplying by the mass flow rate gives the rate of energy transfer (power):
+\[
+\dot W=\dot m gh
+\]
+From conservation of mass,
+\[
+\dot m=\rho Q
+\]
+Therefore,
+\[
+\boxed{\dot W=\rho gQh=\gamma Qh}
+\]
+Note that this relationship is valid for any energy transfer, including head loss, pump work, and turbine work, where $h$ is the head associated with that energy transfer.
+\end{notebox}
 The goal of this section is to determine the total head loss term $h_L$, which consists of two contributions:
 \[
 \boxed{h_L=h_{L,\text{major}}+h_{L,\text{minor}}}
