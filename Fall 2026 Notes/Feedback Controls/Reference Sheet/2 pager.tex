@@ -385,22 +385,271 @@ Rule 3: All asymptotes intersect at the centroid $\alpha$ with direction $\theta
 \quad q=0,\ldots,r-1}
 \]
 }
-
-
-
-
-
-
-
-
-
-
 \end{multicols*}
+\newpage
+\begin{multicols*}{2}
+\textbf{Pole Locations and Transient Performance}
 
+For an underdamped second-order system,
+\[
+s_{1,2}=-\sigma\pm\hat{\imath}\omega_d,\qquad
+|s_{1,2}|=\omega_n,\qquad
+\cos\phi=\zeta
+\]
 
+\underline{Rise Time (10--90\%):}
+\[
+t_r\leq t_{r,\max}
+\implies |s|\geq\frac{1.8}{t_{r,\max}}
+\]
+Poles must lie outside the circle of radius 
+$1.8/t_{r,\max}$.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{../rise time spec.png}
+\end{center}
 
+\underline{Settling Time (2\%):}
+\[
+t_s\leq t_{s,\max}
+\implies \operatorname{Re}(s)\leq-\frac{4}{t_{s,\max}}
+\]
+Poles must lie to the left of the vertical line.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{../settle time spec.png}
+\end{center}
 
+\underline{Maximum Overshoot:}
+\[
+M_p\leq M_{p,\max}
+\implies \zeta\geq\zeta_{\min}
+\]
+\[
+\zeta_{\min}=
+\frac{-\ln(M_{p,\max})}
+{\sqrt{\pi^2+[\ln(M_{p,\max})]^2}}
+\]
+\[
+\phi\leq\cos^{-1}(\zeta_{\min})
+\]
+Poles must lie within the angular region about the 
+negative real axis. Use $M_p$ as a fraction.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{../overshoot spec.png}
+\end{center}
 
+\underline{Peak Time:}
+\[
+t_p\leq t_{p,\max}
+\implies |\operatorname{Im}(s)|\geq\frac{\pi}{t_{p,\max}}
+\]
+Poles must lie outside the two horizontal boundaries.
+\begin{center}
+    \includegraphics[width=0.4\linewidth]{../peak time spec.png}
+\end{center}
+
+The intersection of these regions defines the allowable
+closed-loop pole locations.
+
+\section*{Frequency Response and Bode Plots}
+\vspace{-1em}
+
+\textbf{Frequency Response}
+
+For a stable LTI system subjected to a sinusoidal input,
+the steady-state output has the same frequency but a
+different amplitude and phase:
+\[
+u(t)=A\cos(\omega t)
+\]
+\[
+y_{ss}(t)=A|G(\hat{\imath}\omega)|
+\cos(\omega t+\angle G(\hat{\imath}\omega))
+\]
+
+A Bode plot represents the frequency response of a system
+using two plots against logarithmic frequency:
+\[
+\boxed{M_{dB}=20\log_{10}|G(\hat{\imath}\omega)|}
+\]
+\[
+\boxed{\phi=\angle G(\hat{\imath}\omega)}
+\]
+
+\textbf{Bode Plot Sketching Rules}
+
+\begin{enumerate}[leftmargin=*]
+    \item Start from the DC gain:
+    \[
+    M_{dB}(0)=20\log_{10}|G(0)|
+    \]
+    If the system has poles or zeros at the origin,
+    use the low-frequency approximation instead.
+
+    \item Identify the corner frequencies based on the
+    locations of the poles and zeros.
+
+    \item Add the individual magnitude and phase
+    contributions of each pole and zero.
+\end{enumerate}
+
+\textbf{Poles and Zeros at the Origin}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Factor & Slope (dB/dec) & Phase \\
+\midrule
+Integrator ($1/s$) & $-20$ & $-90^\circ$ \\
+Derivative ($s$) & $+20$ & $+90^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These contributions apply over the entire frequency range.
+For $G(s)\approx Ks^m$ at low frequencies,
+\[
+M_{dB}\approx20\log_{10}|K|+20m\log_{10}\omega
+\]
+
+\textbf{Poles and Zeros at Finite Frequencies}
+
+For a real pole or zero at $s=-a$, the corner frequency
+is $\omega_c=a$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Factor & $\omega_c$ & $\Delta$Slope & $\Delta$Phase \\
+\midrule
+Zero ($1+s/a$) & $a$ & $+20$ & $+90^\circ$ \\
+Pole ($1+s/a)^{-1}$ & $a$ & $-20$ & $-90^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[leftmargin=*]
+    \item Magnitude: slope changes at $\omega=\omega_c$.
+    \item Phase: transition occurs approximately between
+    $0.1\omega_c$ and $10\omega_c$, with half of the total
+    phase contribution at $\omega=\omega_c$.
+    \item RHP poles and zeros have identical magnitude
+    contributions but opposite phase contributions.
+\end{itemize}
+\textbf{Second-Order Bode Plots}
+\[
+G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}
+\]
+For a complex conjugate pole pair:
+\begin{itemize}[leftmargin=*,nosep]
+    \item Corner frequency: $\omega_c=\omega_n$.
+    \item Slope changes by $-40$ dB/decade.
+    \item Phase: $0^\circ\to-180^\circ$, passing through
+    $-90^\circ$ at $\omega_n$.
+    \item Smaller $\zeta$ gives a more pronounced resonant peak.
+\end{itemize}
+For LHP complex conjugate zeros, reverse the magnitude
+and phase contributions.
+
+\subsection*{Nyquist Plot}
+
+Represents the frequency response $L(\hat{\imath}\omega)$
+on the complex plane:
+\begin{itemize}[leftmargin=*,nosep]
+    \item Distance from origin: $|L(\hat{\imath}\omega)|$.
+    \item Angle from real axis: $\angle L(\hat{\imath}\omega)$.
+    \item Unit circle intersection: $\omega_{gc}$.
+    \item Negative real axis intersection: $\omega_{pc}$.
+\end{itemize}
+
+\textbf{Nyquist Stability Criterion}
+\[
+\boxed{Z=N+P}
+\]
+\begin{itemize}[leftmargin=*,nosep]
+    \item $Z$: number of RHP zeros of $1+L(s)$
+    (closed-loop poles).
+    \item $N$: net clockwise encirclements of $(-1,0)$
+    (counterclockwise negative).
+    \item $P$: number of RHP poles of $L(s)$.
+\end{itemize}
+For stability, require $Z=0\implies\boxed{N=-P}$
+and no imaginary-axis closed-loop poles.
+
+\textbf{Effect of Varying Gain}
+
+Increasing positive gain scales the Nyquist plot radially
+without changing phase. Crossing $(-1,0)$ indicates
+imaginary-axis closed-loop poles.
+
+\textbf{Relative Degree from Nyquist Plot}
+
+For $r=n-m$ and $K>0$, as $\omega\to\infty$:
+\[
+L(\hat{\imath}\omega)\approx K(\hat{\imath}\omega)^{-r}
+\implies
+\boxed{\angle L(\hat{\imath}\omega)\to-r(90^\circ)}
+\]
+
+\newcolumn
+\subsection*{Lead/Lag Compensation}
+
+Introduce a pole and zero to shape the frequency response:
+\[
+\boxed{C(s)=K_c\frac{s+z}{s+p}},\qquad z,p>0
+\]
+\[
+C(0)=K_c\frac{z}{p},\qquad C(\infty)=K_c
+\]
+
+\underline{Lead Compensator ($z<p$):}
+\begin{itemize}[leftmargin=*,nosep]
+    \item Zero is closer to the origin than the pole.
+    \item Adds positive phase near $\omega_{gc}$.
+    \item Allows higher $\omega_{gc}$ while maintaining PM.
+    \item Maximum phase lead at $\omega_m=\sqrt{zp}$.
+\end{itemize}
+
+\underline{Lag Compensator ($p<z$):}
+\begin{itemize}[leftmargin=*,nosep]
+    \item Pole is closer to the origin than the zero.
+    \item Increases relative low-frequency gain by $z/p$,
+    improving steady-state tracking.
+    \item Place $p,z\ll\omega_{gc}$ to minimize PM loss.
+\end{itemize}
+
+Increasing $K_c$ shifts the magnitude plot upward without
+changing phase, thus changing $\omega_{gc}$ and PM.
+
+\textbf{Gain Crossover Frequency ($\omega_{gc}$):}
+\[
+|L(\hat{\imath}\omega_{gc})|=1\quad(0\text{ dB})
+\]
+Used to determine PM. Higher $\omega_{gc}$ generally
+corresponds to faster response.
+
+\textbf{Phase Crossover Frequency ($\omega_{pc}$):}
+\[
+\angle L(\hat{\imath}\omega_{pc})=-180^\circ
+\]
+Used to determine GM.
+
+\textbf{Infinite Gain Margin:}
+If phase never reaches $-180^\circ$, increasing positive
+gain cannot satisfy both conditions for marginal stability.
+An initially stable system cannot be destabilized by
+increasing gain alone.
+\end{multicols*}
+\begin{center}
+    \includegraphics[width=0.8\linewidth]
+    {../../Procon Lab/In class freq response workshop/ex bode.png}
+\end{center}
+
+\begin{center}
+    \includegraphics[width=0.9\linewidth]
+    {../../Procon Lab/In class freq response workshop/lead lag comp.png}
+\end{center}
 
 
 
