@@ -66,22 +66,64 @@
 \rhead{Project: Lifting Diffuser Optimization}
 \cfoot{\thepage}
 
-\title{\textbf{ESC 340 Project}\\[0.5ex]\Large Lifting Diffuser Optimization}
-\author{Zeshui Song}
-\date{Fall 2026}
+
 
 \begin{document}
-\maketitle
-\vspace{-1em}
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
 
-\section*{Overview}
-For our project we have chosen to redesign and analyze the lifting diffuser. Our new design will optimize lifting force (pressure difference produced) compared to the basic diffuser model, and result in a more efficient device. We plan on using CAD to design and prototype possible diffuser variations and to analyze a new mathematical model for this design.\\\\
-We will explore two designs: 
-\begin{itemize}
-    \item \textbf{Constant-gap lifting diffuser:} Optimizing the geometry of a lifting diffuser with a central air inlet and a constant gap between the diffuser and surface, similar to the design shown in class. We will analyze how parameters such as gap height, inlet diameter, and diffuser radius impact the resulting pressure distribution. Potentially use non-dimensionalization to reduce the number of parameters to optimize. 
-    \item \textbf{Vortex-based lifting diffuser:} developing a model for a lifting diffuser that uses a circumferential velocity air flow in addition to radial flow to improve the pressure difference. 
-\end{itemize}
-\section*{Constant Gap Lifting Diffuser}
+    {\Large The Cooper Union\par}
+    \vspace{0.5cm}
+    {\large Albert Nerken School of Engineering\par}
+    {\large ESC 340M: Fluid Mechanics\par}
+
+    \vfill
+
+    \rule{\textwidth}{0.8pt}\\[0.5cm]
+    {\Large\textbf{Final Project Report}\par}
+    \vspace{0.5cm}
+    {\Huge\textbf{Lifting Diffuser Optimization}\par}
+    \vspace{0.5cm}
+    \rule{\textwidth}{0.8pt}
+
+    \vspace{1cm}
+
+    \includegraphics[width=0.85\textwidth,
+        height=0.35\textheight,
+        keepaspectratio]{title.png}
+
+    \vspace{1cm}
+
+    {\large\textbf{Team: 5 Degrees of Freedom}\par}
+    \vspace{0.3cm}
+    {\large
+        Zeshui Song\\
+        Aleks Szetela\\
+        Alja Forcey-Rodriguez
+    \par}
+
+    \vfill
+
+    {\large Fall 2026\par}
+    {\large December 16, 2026\par}
+
+\end{titlepage}
+
+\setcounter{page}{1}
+\section*{Abstract}
+The main purpose of a lifting diffuser is to direct a jet of air towards a surface, pushing downwards in the center and causing the low pressure inside of the diffuser's gap to produce an upward force. The purpose of this project is to see what the optimal dimensions for a lifting diffuser would be under certain restrictions.
+
+In order to find these dimensions, the force was derived through hand calculations and then the equation was run with a combination of 256,000 dimensions in MATLAB with a flow rate of \(0.02\,\mathrm{m^3/s}\) and an inlet pressure of \(1{,}471\,\mathrm{Pa}\). In the end, the maximum force was found to be \(89.55\,\mathrm{N}\) with dimensions \(R_1 = 5\,\mathrm{mm}\), \(R_{\mathrm{out}} = 88.9\,\mathrm{mm}\) and \(h = 1\,\mathrm{mm}\). The mathematical absolute maximum force could not be determined due to the limitations put on the design. Future work would include the viscous losses inside the diffuser and testing of the prototype.
+\newpage
+\section*{Introduction}
+For our project, we have chosen to redesign and analyze the lifting diffuser, a device that generates a lifting force through pressure differences created by radial airflow between the diffuser and a surface. This system is interesting because relatively small changes in geometry can significantly influence the pressure distribution and resulting lifting force, with potential applications in non-contact material handling.
+
+Our goal is to optimize the lifting force compared to the basic diffuser model, resulting in a more efficient device. We plan to use CAD to design and prototype possible diffuser variations and develop a mathematical model to understand the relationship between geometry, airflow, and lifting force.
+
+We will explore the following design:
+
+\textbf{Constant-gap lifting diffuser:} Optimizing the geometry of a lifting diffuser with a central air inlet and a constant gap between the diffuser and surface, similar to the design shown in class. We will analyze how parameters such as gap height, inlet diameter, and diffuser radius impact the resulting pressure distribution. We will also explore nondimensionalization to reduce the number of parameters required for optimization.
 \begin{center}
     \includegraphics[width=0.9\textwidth]{constant gap.png}
 \end{center}
@@ -95,7 +137,8 @@ We will explore two designs:
     \item $h$: gap height between the diffuser and the surface
     \item $r$: radial distance from the center of the diffuser
 \end{itemize}
-\subsection*{Approach}
+\newpage
+\section*{Methods}
 There are two main flow regions in the lifting diffuser:
 \begin{itemize}
     \item $0<r<R_1$: Central jet region where the airflow hits the surface and turns radially outward.
@@ -396,7 +439,8 @@ R1_opt = Pi3_opt*Rin;
 Rout_opt = Pi4_opt*Rin;
 h_opt = Pi5_opt*Rin;
 \end{lstlisting}
-This results in the following optimal geometry:
+\section*{Results}
+The MatLab optimization approach results in the following optimal geometry:
 \[
 \boxed{
 \begin{gathered}
@@ -414,4 +458,14 @@ Plotting the dimensionless lifting force $\Pi_1$ as a function of $\Pi_3$ and $\
     \includegraphics[width=0.8\textwidth]{contour plot.png}
 \end{center}
 This shows a general trend that the "optimal" geometry tends towards the smallest possible $R_1$ and largest possible $R_{\mathrm{out}}$ within the bounds of our model. Although not shown, the optimal gap height $h$ is also at its smallest possible value. This suggests a general trend, but may not necessarily be very helpful in designing a diffuser, since testing at the smallest possible gap height may be difficult.
+\section*{Discussion}
+From the MATLAB code, we determined that the largest lifting force of \(89.55\,\mathrm{N}\) would occur with a nozzle exit radius of \(R_1 = 5\,\mathrm{mm}\), outer radius of \(88.9\,\mathrm{mm}\), and a gap height of \(1\,\mathrm{mm}\). These may not be the most mathematically optimized dimensions for the diffuser however they are the ones that fit in the boundary conditions and limits stated above.
+
+The contour plot in the MATLAB Optimization section of the report supports this, as the trend upwards is cut off by the edge of the plot and never actually shows where the force starts to fall off. Given the already relatively small nozzle size of \(5\,\mathrm{mm}\), it would be increasingly difficult to produce a nozzle with smaller dimensions. This can also be seen in the final equation for \(F_{\mathrm{annular}}\) where decreasing \(R_1\) to a smaller magnitude would continue to increase the force while increasing \(R_{\mathrm{out}}\) would continue to increase the force. Therefore, while it is mathematically not the greatest force that could be produced through optimizing the dimensions it is still one that fits within the boundaries the project has set.
+
+As stated above, the optimized dimension for the gap was \(h = 1\,\mathrm{mm}\) however this would be incredibly difficult to keep constant on a real prototype of the diffuser as things are usually not perfectly parallel. The other assumptions made were about constant volumetric flow rate and inlet pressure while neglecting viscous losses to ensure that we would be able to compare geometries without possibly confounding variables being added.
+\section*{Conclusion}
+The MATLAB model and the hand calculations both supported the idea that a smaller exit radius and larger outer radius led to a greater lifting force produced by the diffuser. Given that the greatest value occurred at the limitations set for the design, that was the starting point used to make the first prototype of the diffuser. Due to not having access to the correct equipment to test it, the diffuser has not been tested yet and while the \(89.55\,\mathrm{N}\) lifting force wasn't verified, it still gives insight into what the best geometry for a diffuser may be.
+
+For future work, it would be best to model the viscous loss inside of the diffuser and try to run the MATLAB model with that in mind and create multiple prototypes for testing with the proper equipment. With these steps, the theoretical force provided by the diffuser could be tested and it would be possible to see how much the actual force differs from the theoretical force, leading to analysis of what may have caused the difference.
 \end{document}
